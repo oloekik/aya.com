@@ -1,53 +1,170 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Aya's Website</title>
     <style>
         body {
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             color: white;
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background particles */
+        .particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: float 8s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Top Bar with Aya */
+        .top-bar {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
             text-align: center;
-            padding-top: 10vh;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        .header-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin: 0;
         }
-        .header-box {
-            background: rgba(255, 255, 255, 0.1);
-            border: 2px solid white;
-            border-radius: 12px;
-            display: inline-block;
-            padding: 15px 30px;
-            margin-bottom: 30px;
-            font-size: 2.5rem;
-            font-weight: bold;
+
+        /* Main Content Layout */
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: left;
         }
+
         h2 {
-            font-size: 1.5rem;
+            font-size: 2rem;
+            color: #00dbde;
+            margin-bottom: 10px;
+        }
+
+        .bio-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 80px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Clickable Button with Effects */
+        .btn-container {
             margin-top: 20px;
         }
-        .btn-box {
-            background-color: #ff7e5f;
+        .cool-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
             color: white;
-            padding: 12px 25px;
-            font-size: 1.2rem;
-            font-weight: bold;
             border: none;
-            border-radius: 8px;
+            padding: 15px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
             cursor: pointer;
-            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn-box:hover {
-            background-color: #feb47b;
+        .cool-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 10px rgba(255, 65, 108, 0.4);
+        }
+
+        /* Ripple effect on click */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            border-radius: 50%;
+            animation: ripple-anim 0.6s linear;
+        }
+        @keyframes ripple-anim {
+            0% { width: 0px; height: 0px; opacity: 0.8; }
+            100% { width: 300px; height: 300px; opacity: 0; }
         }
     </style>
 </head>
 <body>
-    <div class="header-box">Aya</div>
-    
-    <h2>abt-aya:</h2>
-    <p></p>
 
-    <button class="btn-box" onclick="alert('You clicked it!')">cool!</button>
+    <!-- Background Particles Generator -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <h1 class="header-title">Aya</h1>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content">
+        <h2>abt-aya:</h2>
+        <div class="bio-box"></div>
+
+        <div class="btn-container">
+            <button class="cool-btn" onclick="createRipple(event)">cool!</button>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating particles automatically
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (Math.random() * 6 + 4) + 'px';
+            p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            p.style.animationDelay = (Math.random() * 5) + 's';
+            particleContainer.appendChild(p);
+        }
+
+        // Button click ripple effect
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            
+            const rect = button.getBoundingClientRect();
+            ripple.style.left = `${event.clientX - rect.left}px`;
+            ripple.style.top = `${event.clientY - rect.top}px`;
+            
+            button.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+    </script>
 </body>
 </html>
-
