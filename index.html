@@ -24,7 +24,7 @@
         /* Top Blue Frame Header with Flowers */
         .hero-header {
             width: 100%;
-            padding: 35px 0;
+            padding: 45px 0;
             text-align: center;
             background: #f8fafc;
             border-bottom: 3px solid #3b82f6;
@@ -33,19 +33,19 @@
         }
 
         .hero-title {
-            font-size: 3.5rem;
+            font-size: 5rem;
             font-weight: 700;
-            letter-spacing: 5px;
+            letter-spacing: 6px;
             margin: 0;
             color: #1e3a8a;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 20px;
         }
 
         .flower-icon {
-            font-size: 2rem;
+            font-size: 2.5rem;
             color: #3b82f6;
             animation: spin-slow 8s linear infinite;
         }
@@ -116,11 +116,10 @@
             transform: scale(0.96);
         }
 
-        /* Pixel Cat Styling */
+        /* Guaranteed Built-in Pixel Cat */
         .pixel-cat {
-            width: 55px;
-            height: 55px;
-            image-rendering: pixelated;
+            width: 50px;
+            height: 50px;
             animation: float-cat 2s infinite alternate ease-in-out;
         }
 
@@ -136,7 +135,7 @@
 </head>
 <body>
 
-    <!-- Header with Flowers & Blue Accent -->
+    <!-- Header with Big Name & Flowers -->
     <div class="hero-header">
         <h1 class="hero-title">
             <span class="flower-icon">✿</span> 
@@ -152,13 +151,17 @@
 
         <div class="interactive-area">
             <!-- Left Pixel Cat -->
-            <img class="pixel-cat" src="https://i.ibb.co/689L3h0/pixel-cat.png" alt="pixel cat" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'55\' height=\'55\' viewBox=\'0 0 24 24\' fill=\'%233b82f6\'><path d=\'M5 3h3v2H5V3zm11 0h3v2h-3V3zM3 6h18v2H3V6zm1 3h16v12H4V9zm3 3h2v2H7v-2zm8 0h2v2h-2v-2zm-5 4h2v3h-2v-3z\'/></svg>'">
+            <svg class="pixel-cat" viewBox="0 0 24 24" fill="#3b82f6">
+                <path d="M5 3h3v2H5V3zm11 0h3v2h-3V3zM3 6h18v2H3V6zm1 3h16v12H4V9zm3 3h2v2H7v-2zm8 0h2v2h-2v-2zm-5 4h2v3h-2v-3z"/>
+            </svg>
 
             <!-- Button -->
             <button class="cool-btn" onclick="triggerConfetti()">cool!</button>
 
             <!-- Right Pixel Cat -->
-            <img class="pixel-cat right" src="https://i.ibb.co/689L3h0/pixel-cat.png" alt="pixel cat" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'55\' height=\'55\' viewBox=\'0 0 24 24\' fill=\'%233b82f6\'><path d=\'M5 3h3v2H5V3zm11 0h3v2h-3V3zM3 6h18v2H3V6zm1 3h16v12H4V9zm3 3h2v2H7v-2zm8 0h2v2h-2v-2zm-5 4h2v3h-2v-3z\'/></svg>'">
+            <svg class="pixel-cat right" viewBox="0 0 24 24" fill="#3b82f6">
+                <path d="M5 3h3v2H5V3zm11 0h3v2h-3V3zM3 6h18v2H3V6zm1 3h16v12H4V9zm3 3h2v2H7v-2zm8 0h2v2h-2v-2zm-5 4h2v3h-2v-3z"/>
+            </svg>
         </div>
     </div>
 
