@@ -33,7 +33,7 @@
         }
 
         .hero-title {
-            font-size: 5rem;
+            font-size: 5.5rem;
             font-weight: 700;
             letter-spacing: 6px;
             margin: 0;
@@ -45,7 +45,7 @@
         }
 
         .flower-icon {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             color: #3b82f6;
             animation: spin-slow 8s linear infinite;
         }
@@ -89,7 +89,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 25px;
             width: 100%;
         }
 
@@ -116,14 +116,15 @@
             transform: scale(0.96);
         }
 
-        /* Guaranteed Built-in Pixel Cat */
-        .pixel-cat {
-            width: 50px;
-            height: 50px;
+        /* Real Cat PNG Styling */
+        .real-cat {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
             animation: float-cat 2s infinite alternate ease-in-out;
         }
 
-        .pixel-cat.right {
+        .real-cat.right {
             transform: scaleX(-1);
         }
 
@@ -135,7 +136,7 @@
 </head>
 <body>
 
-    <!-- Header with Big Name & Flowers -->
+    <!-- Header with Bigger Name & Flowers -->
     <div class="hero-header">
         <h1 class="hero-title">
             <span class="flower-icon">✿</span> 
@@ -150,18 +151,14 @@
         <div class="bio-box"></div>
 
         <div class="interactive-area">
-            <!-- Left Pixel Cat -->
-            <svg class="pixel-cat" viewBox="0 0 24 24" fill="#3b82f6">
-                <path d="M5 3h3v2H5V3zm11 0h3v2h-3V3zM3 6h18v2H3V6zm1 3h16v12H4V9zm3 3h2v2H7v-2zm8 0h2v2h-2v-2zm-5 4h2v3h-2v-3z"/>
-            </svg>
+            <!-- Left Cat PNG -->
+            <img class="real-cat" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f408.png" alt="cat">
 
             <!-- Button -->
             <button class="cool-btn" onclick="triggerConfetti()">cool!</button>
 
-            <!-- Right Pixel Cat -->
-            <svg class="pixel-cat right" viewBox="0 0 24 24" fill="#3b82f6">
-                <path d="M5 3h3v2H5V3zm11 0h3v2h-3V3zM3 6h18v2H3V6zm1 3h16v12H4V9zm3 3h2v2H7v-2zm8 0h2v2h-2v-2zm-5 4h2v3h-2v-3z"/>
-            </svg>
+            <!-- Right Cat PNG -->
+            <img class="real-cat right" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f408.png" alt="cat">
         </div>
     </div>
 
