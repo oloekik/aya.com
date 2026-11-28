@@ -58,7 +58,7 @@
         /* Main Content Frame (Aligned Left) */
         .main-container {
             width: 85%;
-            max-width: 500px;
+            max-width: 520px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -77,20 +77,59 @@
             background: #f0f7ff;
             border: 2.5px solid #3b82f6;
             border-radius: 16px;
-            padding: 25px;
-            min-height: 120px;
-            margin-bottom: 35px;
+            padding: 22px;
+            margin-bottom: 30px;
             box-sizing: border-box;
             box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bio-row {
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 12px;
+            padding: 12px 15px;
+            min-height: 44px;
+            box-sizing: border-box;
+        }
+
+        .bio-label {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e3a8a;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .bio-space {
+            min-height: 22px;
+            user-select: text;
+        }
+
+        /* Divider Line */
+        .section-divider {
+            width: 100%;
+            border: none;
+            border-top: 2px solid #93c5fd;
+            margin: 0 0 25px 0;
         }
 
         /* Interactive Area */
         .interactive-area {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 25px;
+            justify-content: space-around;
             width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 20px 15px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            background-image: radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
         }
 
         .cool-btn {
@@ -116,21 +155,41 @@
             transform: scale(0.96);
         }
 
-        /* Real Cat PNG Styling */
+        /* Pixel Cat Styling */
         .real-cat {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
+            width: 72px;
+            height: 72px;
+            image-rendering: pixelated;
+            cursor: pointer;
             animation: float-cat 2s infinite alternate ease-in-out;
         }
 
         .real-cat.right {
-            transform: scaleX(-1);
+            animation: float-cat-right 2s infinite alternate ease-in-out;
         }
 
         @keyframes float-cat {
             from { transform: translateY(0); }
             to { transform: translateY(-6px); }
+        }
+
+        @keyframes float-cat-right {
+            from { transform: scaleX(-1) translateY(0); }
+            to { transform: scaleX(-1) translateY(-6px); }
+        }
+
+        .meow-pop {
+            position: fixed;
+            pointer-events: none;
+            font-weight: 700;
+            color: #2563eb;
+            font-size: 1.1rem;
+            animation: pop-up 0.9s ease-out forwards;
+        }
+
+        @keyframes pop-up {
+            0% { opacity: 1; transform: translateY(0) scale(0.9); }
+            100% { opacity: 0; transform: translateY(-35px) scale(1.1); }
         }
     </style>
 </head>
@@ -148,17 +207,54 @@
     <!-- Main Content -->
     <div class="main-container">
         <h2>abt-aya:</h2>
-        <div class="bio-box"></div>
+        <div class="bio-box">
+            <div class="bio-row">
+                <span class="bio-label">✿ about me:</span>
+                <div class="bio-space"></div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ loves:</span>
+                <div class="bio-space"></div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ current obsession:</span>
+                <div class="bio-space"></div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ currently listening to:</span>
+                <div class="bio-space"></div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ dni / note:</span>
+                <div class="bio-space"></div>
+            </div>
+        </div>
+
+        <hr class="section-divider">
 
         <div class="interactive-area">
-            <!-- Left Cat PNG -->
-            <img class="real-cat" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f408.png" alt="cat">
+            <!-- Left Pixel Cat -->
+            <svg class="real-cat" onclick="petCat(event)" viewBox="0 0 18 18" shape-rendering="crispEdges">
+                <path fill="#1e3a8a" d="M3 2h1v1h1v1h6V3h1V2h1v4h1v4h-1v4h-2v-2H9v2H7v-2H5v2H3v-4H2V6h1V2zm12 6h1v3h-1v1h-2v-1h2V8z"/>
+                <path fill="#60a5fa" d="M4 4h1v1h6V4h1v6H4V4zm1 7h6v1H5v-1z"/>
+                <path fill="#93c5fd" d="M5 5h6v4H5V5z"/>
+                <path fill="#dbeafe" d="M6 7h4v2H6V7z"/>
+                <path fill="#1e3a8a" d="M5 6h1v1H5V6zm5 0h1v1h-1V6zM7 7h2v1H7V7z"/>
+                <path fill="#f472b6" d="M4 7h1v1H4V7zm7 0h1v1h-1V7z"/>
+            </svg>
 
             <!-- Button -->
             <button class="cool-btn" onclick="triggerConfetti()">cool!</button>
 
-            <!-- Right Cat PNG -->
-            <img class="real-cat right" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f408.png" alt="cat">
+            <!-- Right Pixel Cat -->
+            <svg class="real-cat right" onclick="petCat(event)" viewBox="0 0 18 18" shape-rendering="crispEdges">
+                <path fill="#1e3a8a" d="M3 2h1v1h1v1h6V3h1V2h1v4h1v4h-1v4h-2v-2H9v2H7v-2H5v2H3v-4H2V6h1V2zm12 6h1v3h-1v1h-2v-1h2V8z"/>
+                <path fill="#60a5fa" d="M4 4h1v1h6V4h1v6H4V4zm1 7h6v1H5v-1z"/>
+                <path fill="#93c5fd" d="M5 5h6v4H5V5z"/>
+                <path fill="#dbeafe" d="M6 7h4v2H6V7z"/>
+                <path fill="#1e3a8a" d="M5 6h1v1H5V6zm5 0h1v1h-1V6zM7 7h2v1H7V7z"/>
+                <path fill="#f472b6" d="M4 7h1v1H4V7zm7 0h1v1h-1V7z"/>
+            </svg>
         </div>
     </div>
 
@@ -170,6 +266,17 @@
                 origin: { y: 0.75 },
                 colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#ffffff']
             });
+        }
+
+        function petCat(e) {
+            const notes = ['meow~', 'purr ♡', 'nya!', '✿'];
+            const pop = document.createElement('div');
+            pop.className = 'meow-pop';
+            pop.textContent = notes[Math.floor(Math.random() * notes.length)];
+            pop.style.left = (e.clientX - 15) + 'px';
+            pop.style.top = (e.clientY - 20) + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 900);
         }
     </script>
 </body>
