@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -371,6 +370,11 @@
             background: #2563eb;
         }
 
+        .post-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .comment-list {
             display: flex;
             flex-direction: column;
@@ -553,7 +557,7 @@
             <form class="comment-form" onsubmit="addComment(event)">
                 <div class="comment-row-top">
                     <input type="text" id="commentName" class="comment-input" placeholder="your name (optional)" maxlength="25">
-                    <button type="submit" class="post-btn">post ✿</button>
+                    <button type="submit" id="postBtn" class="post-btn">post ✿</button>
                 </div>
                 <textarea id="commentText" class="comment-textarea" placeholder="write something nice..." maxlength="250" required></textarea>
             </form>
@@ -603,9 +607,10 @@
             setTimeout(() => pop.remove(), 1000);
         }
 
-        // No-login guestbook comments
+        // Shared KV guestbook comments
         const commentList = document.getElementById('commentList');
-        let comments = JSON.parse(localStorage.getItem('aya_comments') || '[]');
+        const postBtn = document.getElementById('postBtn');
+        let comments = [];
 
         function renderComments() {
             if (comments.length === 0) {
@@ -616,42 +621,61 @@
                 <div class="comment-item">
                     <div class="comment-header">
                         <span>✿ ${escapeHTML(c.name || 'anon')}</span>
-                        <span>${c.date}</span>
+                        <span>${escapeHTML(c.date || '')}</span>
                     </div>
                     <div class="comment-text">${escapeHTML(c.text)}</div>
                 </div>
             `).join('');
         }
 
-        function addComment(e) {
+        async function loadComments() {
+            commentList.innerHTML = '<div class="empty-comments">loading notes... ✿</div>';
+            try {
+                const res = await fetch('/api/notes');
+                if (!res.ok) throw new Error('Failed to load notes');
+                comments = await res.json();
+            } catch (err) {
+                comments = [];
+            }
+            renderComments();
+        }
+
+        async function addComment(e) {
             e.preventDefault();
             const nameInput = document.getElementById('commentName');
             const textInput = document.getElementById('commentText');
             const text = textInput.value.trim();
             if (!text) return;
 
-            const now = new Date();
-            const dateStr = now.toLocaleDateString([], { month: 'short', day: 'numeric' });
-
-            comments.unshift({
-                name: nameInput.value.trim() || 'anon',
-                text: text,
-                date: dateStr
-            });
-            localStorage.setItem('aya_comments', JSON.stringify(comments));
-            textInput.value = '';
-            renderComments();
+            postBtn.disabled = true;
+            try {
+                const res = await fetch('/api/notes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: nameInput.value.trim() || 'anon',
+                        text
+                    })
+                });
+                if (!res.ok) throw new Error('Failed to post note');
+                const savedNote = await res.json();
+                comments.unshift(savedNote);
+                textInput.value = '';
+                renderComments();
+            } catch (err) {
+                alert('Could not post note right now. Please try again!');
+            } finally {
+                postBtn.disabled = false;
+            }
         }
 
         function escapeHTML(str) {
-            return str.replace(/[&<>"']/g, m => ({
+            return String(str).replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[m]));
         }
 
-        renderComments();
+        loadComments();
     </script>
 </body>
 </html>
-
-```
