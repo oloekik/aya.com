@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,10 +88,53 @@
             gap: 12px;
         }
 
+        .bio-top-split {
+            display: flex;
+            gap: 14px;
+            align-items: stretch;
+        }
+
+        .pic-card {
+            width: 150px;
+            min-width: 150px;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 12px;
+            padding: 10px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .pic-placeholder {
+            width: 100%;
+            height: 112px;
+            border: 1.5px dashed #93c5fd;
+            border-radius: 10px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .pic-caption {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
         /* Quick Facts Grid at the Top */
         .basics-grid {
+            flex: 1;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 10px;
         }
 
@@ -113,6 +157,8 @@
 
         .bio-space {
             min-height: 20px;
+            font-size: 0.94rem;
+            line-height: 1.45;
             user-select: text;
         }
 
@@ -355,6 +401,16 @@
             text-align: center;
             padding: 8px 0;
         }
+
+        @media (max-width: 560px) {
+            .bio-top-split {
+                flex-direction: column;
+            }
+            .pic-card {
+                width: 100%;
+                min-width: 0;
+            }
+        }
     </style>
 </head>
 <body>
@@ -372,54 +428,45 @@
     <div class="main-container">
         <h2>abt-aya:</h2>
         <div class="bio-box">
-            <!-- Top Basics Grid -->
-            <div class="basics-grid">
-                <div class="bio-row">
-                    <span class="bio-label">✿ name:</span>
-                    <div class="bio-space"></div>
+            <!-- Top Basics Grid + Picture Slot -->
+            <div class="bio-top-split">
+                <div class="pic-card">
+                    <div class="pic-placeholder">unavailable</div>
+                    <div class="pic-caption">✿ pic: unavailable</div>
                 </div>
-                <div class="bio-row">
-                    <span class="bio-label">✿ nickname:</span>
-                    <div class="bio-space"></div>
-                </div>
-                <div class="bio-row">
-                    <span class="bio-label">✿ age / bday:</span>
-                    <div class="bio-space"></div>
-                </div>
-                <div class="bio-row">
-                    <span class="bio-label">✿ height:</span>
-                    <div class="bio-space"></div>
-                </div>
-                <div class="bio-row">
-                    <span class="bio-label">✿ fav color:</span>
-                    <div class="bio-space"></div>
-                </div>
-                <div class="bio-row">
-                    <span class="bio-label">✿ mbti / zodiac:</span>
-                    <div class="bio-space"></div>
+
+                <div class="basics-grid">
+                    <div class="bio-row">
+                        <span class="bio-label">✿ name:</span>
+                        <div class="bio-space"></div>
+                    </div>
+                    <div class="bio-row">
+                        <span class="bio-label">✿ nickname:</span>
+                        <div class="bio-space">ava★</div>
+                    </div>
+                    <div class="bio-row">
+                        <span class="bio-label">✿ age:</span>
+                        <div class="bio-space">turning 20 in early 2027</div>
+                    </div>
+                    <div class="bio-row">
+                        <span class="bio-label">✿ style:</span>
+                        <div class="bio-space">modern, sneakers, natural nails</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Longer Third-Person Rows -->
+            <!-- Minimal Mentioned Rows -->
             <div class="bio-row">
-                <span class="bio-label">✿ about aya:</span>
-                <div class="bio-space"></div>
+                <span class="bio-label">✿ about:</span>
+                <div class="bio-space">university student, crochet, drawing, sketching, painting, volleyball, boxing or karate for fun, wants a 256 GB phone</div>
             </div>
             <div class="bio-row">
-                <span class="bio-label">✿ loves:</span>
-                <div class="bio-space"></div>
+                <span class="bio-label">✿ likes:</span>
+                <div class="bio-space">cats, ducks, rabbits, dinosaurs, baking/cookies, anime, webtoons, The Mentalist, Genshin Impact, horror with friends</div>
             </div>
             <div class="bio-row">
-                <span class="bio-label">✿ current obsession:</span>
-                <div class="bio-space"></div>
-            </div>
-            <div class="bio-row">
-                <span class="bio-label">✿ currently listening to:</span>
-                <div class="bio-space"></div>
-            </div>
-            <div class="bio-row">
-                <span class="bio-label">✿ notes:</span>
-                <div class="bio-space"></div>
+                <span class="bio-label">✿ dislikes:</span>
+                <div class="bio-space">dishwashers, gossip, insincerity, iPhones</div>
             </div>
         </div>
 
@@ -517,8 +564,8 @@
 
         function petCat(e, which) {
             const lines = which === 'duo'
-                ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!']
-                : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
+                ? ['purr purr ♡', 'meow~ ✿', 'cuddle time!']
+                : ['*fluffy stare*', 'mrrp? ✿', 'pet me more~'];
 
             const pop = document.createElement('div');
             pop.className = 'meow-pop';
@@ -579,3 +626,7 @@
     </script>
 </body>
 </html>
+
+```
+
+Send any picture whenever you want and I can drop it right in.
