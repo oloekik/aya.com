@@ -117,6 +117,59 @@
             user-select: text;
         }
 
+        /* Mood / Vibe Switcher Bar */
+        .vibe-bar {
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-bottom: 28px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .vibe-label {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #1e3a8a;
+        }
+
+        .vibe-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vibe-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 20px;
+            padding: 5px 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .vibe-btn:hover {
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .vibe-btn.active {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
         /* Divider Line */
         .section-divider {
             width: 100%;
@@ -377,7 +430,7 @@
             <div class="basics-grid">
                 <div class="bio-row">
                     <span class="bio-label">✿ name:</span>
-                    <div class="bio-space"></div>
+                    <div class="bio-space">Aya</div>
                 </div>
                 <div class="bio-row">
                     <span class="bio-label">✿ nickname:</span>
@@ -393,7 +446,7 @@
                 </div>
                 <div class="bio-row">
                     <span class="bio-label">✿ fav color:</span>
-                    <div class="bio-space"></div>
+                    <div class="bio-space">blue</div>
                 </div>
                 <div class="bio-row">
                     <span class="bio-label">✿ mbti / zodiac:</span>
@@ -412,7 +465,7 @@
             </div>
             <div class="bio-row">
                 <span class="bio-label">✿ current obsession:</span>
-                <div class="bio-space"></div>
+                <div class="bio-space">Patrick Jane (The Mentalist)</div>
             </div>
             <div class="bio-row">
                 <span class="bio-label">✿ currently listening to:</span>
@@ -421,6 +474,16 @@
             <div class="bio-row">
                 <span class="bio-label">✿ notes:</span>
                 <div class="bio-space"></div>
+            </div>
+        </div>
+
+        <!-- Mood / Vibe Switcher -->
+        <div class="vibe-bar">
+            <span class="vibe-label">✿ current mood: <span id="vibeStatus">cozy blue</span></span>
+            <div class="vibe-buttons">
+                <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', '#ffffff', '#f0f7ff', this)">cozy blue</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', '#f0f9ff', '#e0f2fe', this)">mentalist tea</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('cat nap', '#eff6ff', '#dbeafe', this)">cat nap</button>
             </div>
         </div>
 
@@ -502,6 +565,16 @@
         let clicks = Number(localStorage.getItem('aya_cool_clicks') || 0);
         const countEl = document.getElementById('coolCount');
         countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
+
+        function setVibe(label, bgColor, boxColor, btnEl) {
+            document.getElementById('vibeStatus').textContent = label;
+            document.body.style.backgroundColor = bgColor;
+            document.querySelectorAll('.bio-box, .vibe-bar, .interactive-area, .comments-box').forEach(el => {
+                el.style.backgroundColor = boxColor;
+            });
+            document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
 
         function triggerConfetti() {
             clicks++;
