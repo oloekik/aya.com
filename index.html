@@ -301,6 +301,109 @@
             100% { opacity: 0; transform: translateY(-40px) scale(1.08); }
         }
 
+        /* Drag Fish to New Cat Area */
+        .fish-cat-box {
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin-bottom: 32px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .fish-tray {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 14px;
+            padding: 10px 16px;
+        }
+
+        .fish-sprite {
+            width: 56px;
+            height: 36px;
+            image-rendering: pixelated;
+            cursor: grab;
+            touch-action: none;
+            filter: drop-shadow(0 3px 6px rgba(30, 58, 138, 0.18));
+            transition: transform 0.15s ease;
+        }
+
+        .fish-sprite:hover {
+            transform: scale(1.08);
+        }
+
+        .fish-sprite.dragging {
+            position: fixed;
+            z-index: 120;
+            cursor: grabbing;
+            transform: scale(1.15) rotate(-8deg);
+            pointer-events: none;
+        }
+
+        .new-cat-dropzone {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #ffffff;
+            border: 2px dashed #93c5fd;
+            border-radius: 14px;
+            padding: 10px 18px;
+            min-width: 240px;
+            justify-content: center;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .new-cat-dropzone.over {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .new-cat-sprite {
+            height: 76px;
+            width: auto;
+            image-rendering: pixelated;
+            animation: float-cat 2.2s infinite alternate ease-in-out;
+        }
+
+        .new-cat-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-start;
+        }
+
+        .new-cat-status {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .next-cat-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #3b82f6;
+            border: none;
+            border-radius: 10px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .next-cat-btn:hover {
+            background: #2563eb;
+        }
+
         /* No-Login Comment Section */
         .comments-box {
             width: 100%;
@@ -549,6 +652,28 @@
             </svg>
         </div>
 
+        <!-- Drag Fish to a New Cat -->
+        <div class="fish-cat-box">
+            <div class="fish-tray">
+                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" shape-rendering="crispEdges" title="drag me to the cat!">
+                    <path fill="#1e3a8a" d="M18 3h2v2h2v4h-2v2h-2V9h-1v1h-2v1H7v-1H5V9H3V8H1V6h2V5h2V4h2V3h8v1h2V3z"/>
+                    <path fill="#60a5fa" d="M7 4h8v1h2v4h-2v1H7V9H5V5h2V4z"/>
+                    <path fill="#93c5fd" d="M8 5h6v1H8V5z"/>
+                    <path fill="#3b82f6" d="M18 5h2v4h-2V5z"/>
+                    <path fill="#ffffff" d="M5 6h1v1H5V6z"/>
+                </svg>
+                <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
+            </div>
+
+            <div id="newCatDropzone" class="new-cat-dropzone">
+                <svg id="newCatSvg" class="new-cat-sprite" viewBox="0 0 28 28" shape-rendering="crispEdges"></svg>
+                <div class="new-cat-meta">
+                    <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
+                    <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
+                </div>
+            </div>
+        </div>
+
         <hr class="section-divider">
 
         <!-- No-Login Comment Section -->
@@ -573,7 +698,7 @@
         function setVibe(label, bgColor, boxColor, btnEl) {
             document.getElementById('vibeStatus').textContent = label;
             document.body.style.backgroundColor = bgColor;
-            document.querySelectorAll('.bio-box, .vibe-bar, .interactive-area, .comments-box').forEach(el => {
+            document.querySelectorAll('.bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .comments-box').forEach(el => {
                 el.style.backgroundColor = boxColor;
             });
             document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
@@ -606,6 +731,98 @@
             document.body.appendChild(pop);
             setTimeout(() => pop.remove(), 1000);
         }
+
+        // Draggable fish + new cat spawner
+        const catStyles = [
+            { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
+            { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' },
+            { body: '#e0e7ff', shade: '#a5b4fc', trim: '#4f46e5', eye: '#1e3a8a' }
+        ];
+        let catIndex = 0;
+        let catFed = false;
+
+        const newCatSvg = document.getElementById('newCatSvg');
+        const newCatStatus = document.getElementById('newCatStatus');
+        const dropzone = document.getElementById('newCatDropzone');
+        const fishEl = document.getElementById('draggableFish');
+
+        function renderNewCat(happy = false) {
+            const c = catStyles[catIndex % catStyles.length];
+            const eyes = happy
+                ? `<path fill="${c.eye}" d="M9 8h2v1H9V8zm5 0h2v1h-2V8z"/>`
+                : `<path fill="${c.eye}" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>`;
+            newCatSvg.innerHTML = `
+                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
+                <path fill="${c.body}" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
+                <path fill="${c.shade}" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
+                <path fill="${c.trim}" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm21 14h4v6h-4v-6z"/>
+                <path fill="${c.trim}" d="M21 14h4v6h-4v-6z"/>
+                ${eyes}
+                <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
+            `;
+        }
+
+        function spawnNewCat() {
+            catIndex++;
+            catFed = false;
+            newCatStatus.textContent = 'drop fish on new cat!';
+            renderNewCat(false);
+        }
+
+        function showCatPopup(x, y, text) {
+            const pop = document.createElement('div');
+            pop.className = 'meow-pop';
+            pop.textContent = text;
+            pop.style.left = (x - 25) + 'px';
+            pop.style.top = (y - 25) + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 1000);
+        }
+
+        let isDragging = false;
+
+        fishEl.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            fishEl.setPointerCapture(e.pointerId);
+            fishEl.classList.add('dragging');
+            moveFish(e.clientX, e.clientY);
+        });
+
+        fishEl.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            moveFish(e.clientX, e.clientY);
+            const rect = dropzone.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                           e.clientY >= rect.top && e.clientY <= rect.bottom;
+            dropzone.classList.toggle('over', inside);
+        });
+
+        fishEl.addEventListener('pointerup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            fishEl.classList.remove('dragging');
+            fishEl.style.left = '';
+            fishEl.style.top = '';
+            dropzone.classList.remove('over');
+
+            const rect = dropzone.getBoundingClientRect();
+            const droppedOnCat = e.clientX >= rect.left && e.clientX <= rect.right &&
+                                 e.clientY >= rect.top && e.clientY <= rect.bottom;
+
+            if (droppedOnCat) {
+                catFed = true;
+                renderNewCat(true);
+                newCatStatus.textContent = 'yum! happy cat ✿';
+                showCatPopup(e.clientX, e.clientY, 'nom nom! ♡');
+            }
+        });
+
+        function moveFish(x, y) {
+            fishEl.style.left = (x - 28) + 'px';
+            fishEl.style.top = (y - 18) + 'px';
+        }
+
+        renderNewCat(false);
 
         // Shared KV guestbook comments
         const commentList = document.getElementById('commentList');
