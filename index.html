@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Aya's Page</title>
-    <!-- Cute Lofi Font & Confetti Library -->
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
@@ -557,6 +556,7 @@
             height: 76px;
             width: auto;
             image-rendering: pixelated;
+            cursor: pointer;
             animation: float-cat 2.2s infinite alternate ease-in-out;
         }
 
@@ -589,7 +589,6 @@
             background: var(--accent-strong);
         }
 
-        /* Butterfly Gacha & Vault (200x200 Pixel Butterflies) */
         .butterfly-box {
             width: 100%;
             background: var(--surface-bg);
@@ -716,6 +715,10 @@
             gap: 10px;
         }
 
+        .butterfly-vault-panel[hidden] {
+            display: none;
+        }
+
         .butterfly-vault-header {
             display: flex;
             align-items: center;
@@ -732,23 +735,17 @@
             overflow-y: auto;
         }
 
-        /* Dual 4x4 Cat Chess Row (Keeps 4x4 Square Exact & Adds Second Right Beside It) */
         .chess-row-wrapper {
             width: 100%;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
             gap: 16px;
             margin-bottom: 32px;
         }
 
-        @media (max-width: 660px) {
-            .chess-row-wrapper {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .mini-chess-box {
-            width: 100%;
             background: var(--surface-bg);
             border: 2.5px solid var(--accent);
             border-radius: var(--radius-box);
@@ -759,6 +756,16 @@
             flex-direction: column;
             gap: 12px;
             transition: all 0.25s ease;
+        }
+
+        .mini-chess-box.four-by-four {
+            width: 272px;
+            flex: 0 0 auto;
+        }
+
+        .mini-chess-box.real-chess {
+            flex: 1 1 360px;
+            min-width: 320px;
         }
 
         .mini-chess-top {
@@ -803,16 +810,37 @@
             align-self: center;
         }
 
+        .real-chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 42px);
+            grid-template-rows: repeat(8, 42px);
+            width: 336px;
+            height: 336px;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            overflow: hidden;
+            align-self: center;
+        }
+
         .chess-cell {
-            width: 58px;
-            height: 58px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.55rem;
             cursor: pointer;
             position: relative;
             color: #1e3a8a;
+        }
+
+        .mini-chess-board .chess-cell {
+            width: 58px;
+            height: 58px;
+            font-size: 1.55rem;
+        }
+
+        .real-chess-board .chess-cell {
+            width: 42px;
+            height: 42px;
+            font-size: 1.35rem;
         }
 
         .chess-cell.light {
@@ -831,13 +859,12 @@
 
         .chess-cell.valid-move::after {
             content: "";
-            width: 14px;
-            height: 14px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: color-mix(in srgb, var(--accent-strong) 55%, transparent);
         }
 
-        /* Extra Square Down + Surprise */
         .extra-square-box {
             width: 100%;
             background: var(--surface-bg);
@@ -913,7 +940,6 @@
             line-height: 1.4;
         }
 
-        /* No-Login Comment Section */
         .comments-box {
             width: 100%;
             background: var(--surface-bg);
@@ -1282,7 +1308,6 @@
             </svg>
         </div>
 
-        <!-- Butterfly Gacha & Vault (200x200 Pixel Butterflies) -->
         <div class="butterfly-box">
             <div class="butterfly-top">
                 <div>
@@ -1322,7 +1347,6 @@
             </div>
         </div>
 
-        <!-- Drag Fish to a New Cat -->
         <div class="fish-cat-box">
             <div class="fish-tray">
                 <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" shape-rendering="crispEdges" title="drag me to the cat!">
@@ -1344,26 +1368,24 @@
             </div>
         </div>
 
-        <!-- Two 4x4 Cat Chess Boards Side-by-Side -->
         <div class="chess-row-wrapper">
-            <div class="mini-chess-box">
+            <div class="mini-chess-box four-by-four">
                 <div class="mini-chess-top">
-                    <span id="miniChessStatus1" class="mini-chess-status">✿ board 1: capture 😾!</span>
-                    <button type="button" class="mini-chess-reset" onclick="resetChessBoard(1)">restart ✿</button>
+                    <span id="miniChessStatus4" class="mini-chess-status">✿ 4×4 cat chess: capture 😾!</span>
+                    <button type="button" class="mini-chess-reset" onclick="reset4x4Chess()">restart ✿</button>
                 </div>
-                <div id="miniChessBoard1" class="mini-chess-board"></div>
+                <div id="miniChessBoard4" class="mini-chess-board"></div>
             </div>
 
-            <div class="mini-chess-box">
+            <div class="mini-chess-box real-chess">
                 <div class="mini-chess-top">
-                    <span id="miniChessStatus2" class="mini-chess-status">✿ board 2: capture 😾!</span>
-                    <button type="button" class="mini-chess-reset" onclick="resetChessBoard(2)">restart ✿</button>
+                    <span id="realChessStatus8" class="mini-chess-status">✿ 8×8 chess: your turn (white)</span>
+                    <button type="button" class="mini-chess-reset" onclick="resetRealChess()">restart ✿</button>
                 </div>
-                <div id="miniChessBoard2" class="mini-chess-board"></div>
+                <div id="realChessBoard8" class="real-chess-board"></div>
             </div>
         </div>
 
-        <!-- One More Square Down + Surprise -->
         <div class="extra-square-box">
             <div class="extra-square-top">
                 <div class="meow-row">
@@ -1395,7 +1417,6 @@
 
         <hr class="section-divider">
 
-        <!-- No-Login Comment Section -->
         <h2>leave a note for aya:</h2>
         <div class="comments-box">
             <form class="comment-form" onsubmit="addComment(event)">
@@ -1480,13 +1501,12 @@
                 ? `<path fill="${c.eye}" d="M9 8h2v1H9V8zm5 0h2v1h-2V8z"/>`
                 : `<path fill="${c.eye}" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>`;
             newCatSvg.innerHTML = `
-                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
-                <path fill="${c.body}" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
-                <path fill="${c.shade}" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
-                <path fill="${c.trim}" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm21 14h4v6h-4v-6z"/>
-                <path fill="${c.trim}" d="M21 14h4v6h-4v-6z"/>
+                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v6h1v10H6V13h1V7H7V3z"/>
+                <path fill="${c.body}" d="M8 6h10v6h1v11H7V12h1V6z"/>
+                <path fill="${c.shade}" d="M9 13h8v5H9v-5zm-1 6h3v4H8v-4zm7 0h3v4h-3v-4z"/>
+                <path fill="${c.trim}" d="M8 4h1v2H8V4zm9 0h1v2h-1V4z"/>
                 ${eyes}
-                <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
+                <path fill="#f472b6" d="M12 11h2v1h-2v-1z"/>
             `;
         }
 
@@ -1540,7 +1560,6 @@
 
         renderNewCat(false);
 
-        /* Butterfly Gacha & Vault (200 Distinct 200x200 Pixel Butterflies) */
         const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_200_v1';
         const RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
         const RARITY_WEIGHTS = [
@@ -1619,23 +1638,17 @@
             ctx.imageSmoothingEnabled = false;
 
             const [mainColor, shadeColor, highlightColor, borderColor] = b.palette;
-            const cx = 100;
 
             ctx.fillStyle = b.rarity === 'mythic' ? '#1e1b4b' : '#f8fafc';
             ctx.fillRect(0, 0, size, size);
 
-            // Pixel-stepped wing silhouette helper (drawn on a 50x50 grid scaled to 200x200)
-            const grid = 50;
             const px = 4;
-
             function fillPixelRect(gx, gy, gw, gh, color) {
                 ctx.fillStyle = color;
                 ctx.fillRect(gx * px, gy * px, gw * px, gh * px);
             }
 
-            // Draw left & right upper + lower wings with distinct silhouettes
-            for (let gy = 8; gy <= 42; gy++) {
-                const dy = gy - 22;
+            for (let gy = 8; gy <= 41; gy++) {
                 let span = 0;
 
                 if (b.shape === 'swallowtail') {
@@ -1643,9 +1656,8 @@
                         span = Math.round(18 * Math.sin(((gy - 8) / 16) * Math.PI * 0.85));
                     } else if (gy > 23 && gy <= 35) {
                         span = Math.max(4, Math.round(13 - (gy - 23) * 0.7));
-                    } else if (gy > 35 && gy <= 42) {
-                        // Swallowtail lower tail extension
-                        span = (gy >= 37 && gy <= 41) ? 4 : 0;
+                    } else if (gy > 35 && gy <= 41) {
+                        span = (gy >= 37 && gy <= 40) ? 4 : 0;
                     }
                 } else if (b.shape === 'monarch') {
                     if (gy >= 9 && gy <= 24) {
@@ -1659,7 +1671,6 @@
                         span = Math.round(18 * Math.sin(norm * Math.PI));
                     }
                 } else {
-                    // Tiger / swept wings
                     if (gy >= 8 && gy <= 26) {
                         span = Math.round(17 * Math.sin(((gy - 7) / 20) * Math.PI * 0.88));
                     } else if (gy > 26 && gy <= 36) {
@@ -1669,20 +1680,17 @@
 
                 if (span > 0) {
                     const offsetX = (b.shape === 'swallowtail' && gy > 35) ? 9 : 2;
-                    // Right wing
                     fillPixelRect(25 + offsetX, gy, span, 1, borderColor);
                     if (span > 2) {
                         const innerTone = (gy + b.patternSeed) % 3 === 0 ? shadeColor : mainColor;
                         fillPixelRect(25 + offsetX + 1, gy, span - 2, 1, innerTone);
                     }
-                    // Left wing (mirrored)
                     fillPixelRect(25 - offsetX - span, gy, span, 1, borderColor);
                     if (span > 2) {
                         const innerTone = (gy + b.patternSeed) % 3 === 0 ? shadeColor : mainColor;
                         fillPixelRect(25 - offsetX - span + 1, gy, span - 2, 1, innerTone);
                     }
 
-                    // Wing spots & highlights
                     if ((gy + b.patternSeed) % 4 === 0 && span > 6) {
                         fillPixelRect(25 + offsetX + Math.floor(span * 0.45), gy, 2, 1, highlightColor);
                         fillPixelRect(25 - offsetX - Math.floor(span * 0.45) - 1, gy, 2, 1, highlightColor);
@@ -1694,10 +1702,8 @@
                 }
             }
 
-            // Center body & pixel antennae
             fillPixelRect(24, 11, 2, 26, '#0f172a');
             fillPixelRect(24, 10, 2, 2, '#334155');
-            // Antennae
             fillPixelRect(22, 6, 1, 3, '#0f172a');
             fillPixelRect(21, 5, 1, 1, highlightColor);
             fillPixelRect(27, 6, 1, 3, '#0f172a');
@@ -1765,7 +1771,7 @@
             pulls.forEach(b => stage.appendChild(createButterflyCard(b)));
 
             const vaultPanel = document.getElementById('butterflyVaultPanel');
-            if (vaultPanel && !vaultPanel.hidden) {
+            if (vaultPanel && !vaultPanel.hasAttribute('hidden')) {
                 renderButterflyVault();
             }
         }
@@ -1794,21 +1800,25 @@
         function toggleButterflyVault() {
             const panel = document.getElementById('butterflyVaultPanel');
             if (!panel) return;
-            panel.hidden = !panel.hidden;
-            if (!panel.hidden) {
+            const isHidden = panel.toggleAttribute('hidden');
+            if (!isHidden) {
                 renderButterflyVault();
             }
         }
 
         updateButterflyCounter();
 
-        /* Two Independent 4x4 Cat Chess Boards */
-        const pieceIcons = {
+        const miniBoardEl = document.getElementById('miniChessBoard4');
+        const miniStatusEl = document.getElementById('miniChessStatus4');
+        const miniIcons = {
             p_RK: '♖', p_KT: '♘', p_CT: '🐱',
             b_RK: '♜', b_KT: '♞', b_CT: '😾'
         };
+        let miniGrid = [];
+        let miniSelected = null;
+        let miniOver = false;
 
-        function initChessGrid() {
+        function initMiniGrid() {
             return [
                 ['b_RK', 'b_KT', 'b_CT', 'b_RK'],
                 [null, null, null, null],
@@ -1817,7 +1827,7 @@
             ];
         }
 
-        function getChessMoves(r, c, grid) {
+        function getMiniMoves(r, c, grid) {
             const piece = grid[r][c];
             if (!piece) return [];
             const side = piece[0];
@@ -1835,9 +1845,8 @@
                 for (const [dr, dc] of dirs) {
                     let nr = r + dr, nc = c + dc;
                     while (nr >= 0 && nr < 4 && nc >= 0 && nc < 4) {
-                        if (!grid[nr][nc]) {
-                            moves.push([nr, nc]);
-                        } else {
+                        if (!grid[nr][nc]) moves.push([nr, nc]);
+                        else {
                             if (grid[nr][nc][0] !== side) moves.push([nr, nc]);
                             break;
                         }
@@ -1862,133 +1871,290 @@
             return moves;
         }
 
-        const chessBoards = {
-            1: {
-                grid: initChessGrid(),
-                selected: null,
-                gameOver: false,
-                boardEl: document.getElementById('miniChessBoard1'),
-                statusEl: document.getElementById('miniChessStatus1'),
-                label: 'board 1'
-            },
-            2: {
-                grid: initChessGrid(),
-                selected: null,
-                gameOver: false,
-                boardEl: document.getElementById('miniChessBoard2'),
-                statusEl: document.getElementById('miniChessStatus2'),
-                label: 'board 2'
-            }
-        };
-
-        function renderChessBoard(id) {
-            const state = chessBoards[id];
-            const validList = state.selected ? getChessMoves(state.selected.r, state.selected.c, state.grid) : [];
-            state.boardEl.innerHTML = '';
-
+        function renderMiniChess() {
+            const validList = miniSelected ? getMiniMoves(miniSelected.r, miniSelected.c, miniGrid) : [];
+            miniBoardEl.innerHTML = '';
             for (let r = 0; r < 4; r++) {
                 for (let c = 0; c < 4; c++) {
                     const cell = document.createElement('div');
                     const isDark = (r + c) % 2 === 1;
                     cell.className = `chess-cell ${isDark ? 'dark' : 'light'}`;
-                    if (state.selected && state.selected.r === r && state.selected.c === c) {
+                    if (miniSelected && miniSelected.r === r && miniSelected.c === c) {
                         cell.classList.add('selected');
                     }
                     if (validList.some(([vr, vc]) => vr === r && vc === c)) {
                         cell.classList.add('valid-move');
                     }
-                    const p = state.grid[r][c];
-                    if (p) cell.textContent = pieceIcons[p];
-                    cell.onclick = () => handleChessClick(id, r, c);
-                    state.boardEl.appendChild(cell);
+                    const p = miniGrid[r][c];
+                    if (p) cell.textContent = miniIcons[p];
+                    cell.onclick = () => handleMiniClick(r, c);
+                    miniBoardEl.appendChild(cell);
                 }
             }
         }
 
-        function handleChessClick(id, r, c) {
-            const state = chessBoards[id];
-            if (state.gameOver) return;
-            const piece = state.grid[r][c];
-
-            if (state.selected) {
-                const moves = getChessMoves(state.selected.r, state.selected.c, state.grid);
+        function handleMiniClick(r, c) {
+            if (miniOver) return;
+            const piece = miniGrid[r][c];
+            if (miniSelected) {
+                const moves = getMiniMoves(miniSelected.r, miniSelected.c, miniGrid);
                 if (moves.some(([mr, mc]) => mr === r && mc === c)) {
-                    const captured = state.grid[r][c];
-                    state.grid[r][c] = state.grid[state.selected.r][state.selected.c];
-                    state.grid[state.selected.r][state.selected.c] = null;
-                    state.selected = null;
+                    const captured = miniGrid[r][c];
+                    miniGrid[r][c] = miniGrid[miniSelected.r][miniSelected.c];
+                    miniGrid[miniSelected.r][miniSelected.c] = null;
+                    miniSelected = null;
 
                     if (captured === 'b_CT') {
-                        state.gameOver = true;
-                        state.statusEl.textContent = `✿ ${state.label}: you beat cat bot!`;
-                        renderChessBoard(id);
+                        miniOver = true;
+                        miniStatusEl.textContent = '✿ you beat cat bot!';
+                        renderMiniChess();
                         return;
                     }
-
-                    renderChessBoard(id);
-                    state.statusEl.textContent = `✿ ${state.label}: bot thinking...`;
-                    setTimeout(() => botChessMove(id), 260);
+                    renderMiniChess();
+                    miniStatusEl.textContent = '✿ bot thinking...';
+                    setTimeout(miniBotMove, 250);
                     return;
                 }
             }
-
-            if (piece && piece.startsWith('p_')) {
-                state.selected = { r, c };
-            } else {
-                state.selected = null;
-            }
-            renderChessBoard(id);
+            miniSelected = (piece && piece.startsWith('p_')) ? { r, c } : null;
+            renderMiniChess();
         }
 
-        function botChessMove(id) {
-            const state = chessBoards[id];
-            if (state.gameOver) return;
+        function miniBotMove() {
+            if (miniOver) return;
             const allMoves = [];
             for (let r = 0; r < 4; r++) {
                 for (let c = 0; c < 4; c++) {
-                    if (state.grid[r][c] && state.grid[r][c].startsWith('b_')) {
-                        for (const [nr, nc] of getChessMoves(r, c, state.grid)) {
-                            const target = state.grid[nr][nc];
+                    if (miniGrid[r][c] && miniGrid[r][c].startsWith('b_')) {
+                        for (const [nr, nc] of getMiniMoves(r, c, miniGrid)) {
+                            const target = miniGrid[nr][nc];
                             const score = target === 'p_CT' ? 100 : (target ? 20 : Math.random() * 5);
                             allMoves.push({ r, c, nr, nc, score, target });
                         }
                     }
                 }
             }
-
-            if (allMoves.length === 0) {
-                state.gameOver = true;
-                state.statusEl.textContent = `✿ ${state.label}: you win!`;
+            if (!allMoves.length) {
+                miniOver = true;
+                miniStatusEl.textContent = '✿ you win!';
                 return;
             }
-
             allMoves.sort((a, b) => b.score - a.score);
             const pick = allMoves[0];
-            state.grid[pick.nr][pick.nc] = state.grid[pick.r][pick.c];
-            state.grid[pick.r][pick.c] = null;
+            miniGrid[pick.nr][pick.nc] = miniGrid[pick.r][pick.c];
+            miniGrid[pick.r][pick.c] = null;
 
             if (pick.target === 'p_CT') {
-                state.gameOver = true;
-                state.statusEl.textContent = `✿ ${state.label}: bot got 🐱!`;
+                miniOver = true;
+                miniStatusEl.textContent = '✿ bot got 🐱!';
             } else {
-                state.statusEl.textContent = `✿ ${state.label}: your turn!`;
+                miniStatusEl.textContent = '✿ 4×4 cat chess: your turn!';
             }
-            renderChessBoard(id);
+            renderMiniChess();
         }
 
-        function resetChessBoard(id) {
-            const state = chessBoards[id];
-            state.grid = initChessGrid();
-            state.selected = null;
-            state.gameOver = false;
-            state.statusEl.textContent = `✿ ${state.label}: capture 😾!`;
-            renderChessBoard(id);
+        function reset4x4Chess() {
+            miniGrid = initMiniGrid();
+            miniSelected = null;
+            miniOver = false;
+            miniStatusEl.textContent = '✿ 4×4 cat chess: capture 😾!';
+            renderMiniChess();
         }
 
-        renderChessBoard(1);
-        renderChessBoard(2);
+        miniGrid = initMiniGrid();
+        renderMiniChess();
 
-        /* Surprise Feature */
+        const realBoardEl = document.getElementById('realChessBoard8');
+        const realStatusEl = document.getElementById('realChessStatus8');
+        const chessGlyphs = {
+            wK: '♔', wQ: '♕', wR: '♖', wB: '♗', wN: '♘', wP: '♙',
+            bK: '♚', bQ: '♛', bR: '♜', bB: '♝', bN: '♞', bP: '♟'
+        };
+        let realGrid = [];
+        let realSelected = null;
+        let realTurn = 'w';
+        let realOver = false;
+
+        function initRealChess() {
+            return [
+                ['bR', 'bN', 'bB', 'bQ', 'bK', 'bB', 'bN', 'bR'],
+                ['bP', 'bP', 'bP', 'bP', 'bP', 'bP', 'bP', 'bP'],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                ['wP', 'wP', 'wP', 'wP', 'wP', 'wP', 'wP', 'wP'],
+                ['wR', 'wN', 'wB', 'wQ', 'wK', 'wB', 'wN', 'wR']
+            ];
+        }
+
+        function getRealMoves(r, c, grid) {
+            const piece = grid[r][c];
+            if (!piece) return [];
+            const side = piece[0];
+            const type = piece[1];
+            const moves = [];
+            const inBounds = (nr, nc) => nr >= 0 && nr < 8 && nc >= 0 && nc < 8;
+            const addSlide = (dirs) => {
+                for (const [dr, dc] of dirs) {
+                    let nr = r + dr, nc = c + dc;
+                    while (inBounds(nr, nc)) {
+                        const target = grid[nr][nc];
+                        if (!target) {
+                            moves.push([nr, nc]);
+                        } else {
+                            if (target[0] !== side) moves.push([nr, nc]);
+                            break;
+                        }
+                        nr += dr; nc += dc;
+                    }
+                }
+            };
+
+            if (type === 'P') {
+                const dir = side === 'w' ? -1 : 1;
+                const startRow = side === 'w' ? 6 : 1;
+                if (inBounds(r + dir, c) && !grid[r + dir][c]) {
+                    moves.push([r + dir, c]);
+                    if (r === startRow && !grid[r + dir * 2][c]) {
+                        moves.push([r + dir * 2, c]);
+                    }
+                }
+                for (const dc of [-1, 1]) {
+                    const nr = r + dir, nc = c + dc;
+                    if (inBounds(nr, nc) && grid[nr][nc] && grid[nr][nc][0] !== side) {
+                        moves.push([nr, nc]);
+                    }
+                }
+            } else if (type === 'R') {
+                addSlide([[1,0],[-1,0],[0,1],[0,-1]]);
+            } else if (type === 'B') {
+                addSlide([[1,1],[1,-1],[-1,1],[-1,-1]]);
+            } else if (type === 'Q') {
+                addSlide([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
+            } else if (type === 'N') {
+                for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) {
+                    const nr = r + dr, nc = c + dc;
+                    if (inBounds(nr, nc) && (!grid[nr][nc] || grid[nr][nc][0] !== side)) {
+                        moves.push([nr, nc]);
+                    }
+                }
+            } else if (type === 'K') {
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        if (dr === 0 && dc === 0) continue;
+                        const nr = r + dr, nc = c + dc;
+                        if (inBounds(nr, nc) && (!grid[nr][nc] || grid[nr][nc][0] !== side)) {
+                            moves.push([nr, nc]);
+                        }
+                    }
+                }
+            }
+            return moves;
+        }
+
+        function renderRealChess() {
+            const validList = realSelected ? getRealMoves(realSelected.r, realSelected.c, realGrid) : [];
+            realBoardEl.innerHTML = '';
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const cell = document.createElement('div');
+                    const isDark = (r + c) % 2 === 1;
+                    cell.className = `chess-cell ${isDark ? 'dark' : 'light'}`;
+                    if (realSelected && realSelected.r === r && realSelected.c === c) {
+                        cell.classList.add('selected');
+                    }
+                    if (validList.some(([vr, vc]) => vr === r && vc === c)) {
+                        cell.classList.add('valid-move');
+                    }
+                    const p = realGrid[r][c];
+                    if (p) cell.textContent = chessGlyphs[p];
+                    cell.onclick = () => handleRealClick(r, c);
+                    realBoardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function handleRealClick(r, c) {
+            if (realOver || realTurn !== 'w') return;
+            const piece = realGrid[r][c];
+
+            if (realSelected) {
+                const moves = getRealMoves(realSelected.r, realSelected.c, realGrid);
+                if (moves.some(([mr, mc]) => mr === r && mc === c)) {
+                    const captured = realGrid[r][c];
+                    let moving = realGrid[realSelected.r][realSelected.c];
+                    if (moving === 'wP' && r === 0) moving = 'wQ';
+                    realGrid[r][c] = moving;
+                    realGrid[realSelected.r][realSelected.c] = null;
+                    realSelected = null;
+
+                    if (captured === 'bK') {
+                        realOver = true;
+                        realStatusEl.textContent = '✿ 8×8 chess: white wins!';
+                        renderRealChess();
+                        return;
+                    }
+                    realTurn = 'b';
+                    renderRealChess();
+                    realStatusEl.textContent = '✿ 8×8 chess: black thinking...';
+                    setTimeout(realBotMove, 260);
+                    return;
+                }
+            }
+            realSelected = (piece && piece.startsWith('w')) ? { r, c } : null;
+            renderRealChess();
+        }
+
+        function realBotMove() {
+            if (realOver || realTurn !== 'b') return;
+            const valMap = { Q: 9, R: 5, B: 3, N: 3, P: 1, K: 100 };
+            const allMoves = [];
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (realGrid[r][c] && realGrid[r][c].startsWith('b')) {
+                        for (const [nr, nc] of getRealMoves(r, c, realGrid)) {
+                            const target = realGrid[nr][nc];
+                            const capScore = target ? (valMap[target[1]] || 1) * 10 : 0;
+                            allMoves.push({ r, c, nr, nc, score: capScore + Math.random() * 2, target });
+                        }
+                    }
+                }
+            }
+            if (!allMoves.length) {
+                realOver = true;
+                realStatusEl.textContent = '✿ 8×8 chess: white wins!';
+                return;
+            }
+            allMoves.sort((a, b) => b.score - a.score);
+            const pick = allMoves[0];
+            let moving = realGrid[pick.r][pick.c];
+            if (moving === 'bP' && pick.nr === 7) moving = 'bQ';
+            realGrid[pick.nr][pick.nc] = moving;
+            realGrid[pick.r][pick.c] = null;
+
+            if (pick.target === 'wK') {
+                realOver = true;
+                realStatusEl.textContent = '✿ 8×8 chess: black wins!';
+            } else {
+                realTurn = 'w';
+                realStatusEl.textContent = '✿ 8×8 chess: your turn (white)';
+            }
+            renderRealChess();
+        }
+
+        function resetRealChess() {
+            realGrid = initRealChess();
+            realSelected = null;
+            realTurn = 'w';
+            realOver = false;
+            realStatusEl.textContent = '✿ 8×8 chess: your turn (white)';
+            renderRealChess();
+        }
+
+        realGrid = initRealChess();
+        renderRealChess();
+
         const surprises = [
             {
                 title: '✦ Case File #019: Midnight Observation ✦',
@@ -2044,7 +2210,6 @@
             });
         }
 
-        /* Comments */
         const commentList = document.getElementById('commentList');
         const postBtn = document.getElementById('postBtn');
         let comments = [];
@@ -2114,7 +2279,6 @@
 
         loadComments();
 
-        /* Music Discs */
         const mpTracks = [
             { title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" },
             { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" },
