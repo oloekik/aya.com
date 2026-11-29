@@ -38,7 +38,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Default: cozy blue (exact original look) */
         body[data-vibe="cozy blue"] {
             --page-bg: #ffffff;
             --surface-bg: #f0f7ff;
@@ -55,7 +54,6 @@
             --radius-card: 12px;
         }
 
-        /* Mentalist tea: warm case-file paper, brass accents & editorial serif */
         body[data-vibe="mentalist tea"] {
             --page-bg: #f7f1e3;
             --surface-bg: #efe3c8;
@@ -72,7 +70,6 @@
             --radius-card: 6px;
         }
 
-        /* Cat nap: soft lavender cloud, plush rounded cards & gentle glow */
         body[data-vibe="cat nap"] {
             --page-bg: #faf5ff;
             --surface-bg: #f3e8ff;
@@ -89,7 +86,6 @@
             --radius-card: 18px;
         }
 
-        /* Goth: obsidian night, sharp edges & violet neon edge */
         body[data-vibe="goth"] {
             --page-bg: #09090b;
             --surface-bg: #18181b;
@@ -106,7 +102,6 @@
             --radius-card: 4px;
         }
 
-        /* Midnight rain: deep storm slate, sky-blue glow & crisp rain feel */
         body[data-vibe="midnight rain"] {
             --page-bg: #0b1320;
             --surface-bg: #132238;
@@ -123,7 +118,6 @@
             --radius-card: 10px;
         }
 
-        /* Crimson page: dramatic dark velvet, crimson border & bold contrast */
         body[data-vibe="crimson page"] {
             --page-bg: #2a070c;
             --surface-bg: #450a14;
@@ -140,7 +134,6 @@
             --radius-card: 8px;
         }
 
-        /* Slim Top Blue Frame Header with Flowers */
         .hero-header {
             width: 100%;
             padding: 16px 0;
@@ -176,7 +169,6 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Left-Aligned Page Container */
         .main-container {
             width: 90%;
             max-width: 720px;
@@ -194,7 +186,6 @@
             text-align: left;
         }
 
-        /* Blue Framed Bio Box */
         .bio-box {
             width: 100%;
             background: var(--surface-bg);
@@ -210,7 +201,6 @@
             transition: all 0.25s ease;
         }
 
-        /* Quick Facts Grid at the Top */
         .basics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -295,7 +285,6 @@
             border: 1.5px solid #818cf8;
         }
 
-        /* Mood / Vibe Switcher Bar */
         .vibe-bar {
             width: 100%;
             background: var(--surface-bg);
@@ -350,7 +339,6 @@
             box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
         }
 
-        /* Divider Line */
         .section-divider {
             width: 100%;
             border: none;
@@ -358,7 +346,6 @@
             margin: 0 0 25px 0;
         }
 
-        /* Interactive Area */
         .interactive-area {
             display: flex;
             align-items: center;
@@ -435,7 +422,6 @@
             border-radius: 20px;
         }
 
-        /* Edited Pixel Cats (Cuddled Duo Left + Fluffy Ragdoll Right) */
         .cat-sprite {
             height: 92px;
             width: auto;
@@ -456,6 +442,23 @@
 
         .cat-sprite.right {
             animation-delay: 0.6s;
+        }
+
+        .mini-meow-cat {
+            height: 44px;
+            width: auto;
+            image-rendering: pixelated;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+        }
+
+        .mini-meow-cat:hover {
+            transform: scale(1.1) translateY(-2px);
+        }
+
+        .mini-meow-cat:active {
+            transform: scale(0.92);
         }
 
         @keyframes float-cat {
@@ -483,7 +486,6 @@
             100% { opacity: 0; transform: translateY(-40px) scale(1.08); }
         }
 
-        /* Drag Fish to New Cat Area */
         .fish-cat-box {
             width: 100%;
             background: var(--surface-bg);
@@ -586,150 +588,171 @@
         .next-cat-btn:hover {
             background: var(--accent-strong);
         }
-/* Butterfly Gacha & Vault */
-.butterfly-box {
-  width: 100%;
-  background: var(--surface-bg);
-  border: 2.5px solid var(--accent);
-  border-radius: var(--radius-box);
-  padding: 18px 24px;
-  margin-bottom: 32px;
-  box-sizing: border-box;
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
 
-.butterfly-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.butterfly-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.butterfly-sub {
-  font-size: 0.85rem;
-  opacity: 0.85;
-}
-
-.vault-open-btn,
-.pull-btn,
-.vault-close-btn {
-  font-family: var(--font-main);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--accent);
-  border: none;
-  border-radius: 10px;
-  padding: 6px 12px;
-  cursor: pointer;
-}
-
-.vault-open-btn:hover,
-.pull-btn:hover,
-.vault-close-btn:hover {
-  background: var(--accent-strong);
-}
-
-.butterfly-pull-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.butterfly-pull-stage {
-  min-height: 84px;
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: 12px;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.butterfly-hint {
-  font-size: 0.88rem;
-  opacity: 0.8;
-}
-
-.butterfly-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.7);
-  min-width: 78px;
-}
-
-.butterfly-card svg {
-  width: 48px;
-  height: 48px;
-  image-rendering: pixelated;
-}
-
-.butterfly-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.butterfly-rarity {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 999px;
-}
-
-.rarity-common { background: #e5e7eb; color: #374151; }
-.rarity-rare { background: #dbeafe; color: #1d4ed8; }
-.rarity-epic { background: #ede9fe; color: #6d28d9; }
-.rarity-legendary { background: #fef3c7; color: #b45309; }
-.rarity-mythic { background: #fce7f3; color: #be185d; }
-
-.butterfly-vault-panel {
-  border-top: 2px dashed var(--accent);
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.butterfly-vault-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.butterfly-vault-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-  gap: 8px;
-  max-height: 260px;
-  overflow-y: auto;
-}
-        /* Mini Cat Chess */
-        .mini-chess-box {
+        /* Butterfly Gacha & Vault (200x200 Pixel Butterflies) */
+        .butterfly-box {
             width: 100%;
             background: var(--surface-bg);
             border: 2.5px solid var(--accent);
             border-radius: var(--radius-box);
             padding: 18px 24px;
             margin-bottom: 32px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .butterfly-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .butterfly-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .butterfly-sub {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .vault-open-btn,
+        .pull-btn,
+        .vault-close-btn {
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        .vault-open-btn:hover,
+        .pull-btn:hover,
+        .vault-close-btn:hover {
+            background: var(--accent-strong);
+        }
+
+        .butterfly-pull-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .butterfly-pull-stage {
+            min-height: 120px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .butterfly-hint {
+            font-size: 0.88rem;
+            opacity: 0.8;
+        }
+
+        .butterfly-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-soft);
+            min-width: 96px;
+        }
+
+        .butterfly-card canvas {
+            width: 84px;
+            height: 84px;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            border-radius: 6px;
+        }
+
+        .butterfly-name {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--ink);
+        }
+
+        .butterfly-rarity {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+
+        .rarity-common { background: #e5e7eb; color: #374151; }
+        .rarity-rare { background: #dbeafe; color: #1d4ed8; }
+        .rarity-epic { background: #ede9fe; color: #6d28d9; }
+        .rarity-legendary { background: #fef3c7; color: #b45309; }
+        .rarity-mythic { background: #fce7f3; color: #be185d; }
+
+        .butterfly-vault-panel {
+            border-top: 2px dashed var(--accent);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .butterfly-vault-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .butterfly-vault-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+            gap: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        /* Dual 4x4 Cat Chess Row (Keeps 4x4 Square Exact & Adds Second Right Beside It) */
+        .chess-row-wrapper {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 660px) {
+            .chess-row-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mini-chess-box {
+            width: 100%;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
+            padding: 16px 18px;
             box-sizing: border-box;
             box-shadow: var(--shadow-soft);
             display: flex;
@@ -742,25 +765,25 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .mini-chess-status {
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: var(--ink);
         }
 
         .mini-chess-reset {
             font-family: var(--font-main);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             color: #ffffff;
             background: var(--accent);
             border: none;
             border-radius: 10px;
-            padding: 5px 12px;
+            padding: 5px 11px;
             cursor: pointer;
         }
 
@@ -772,6 +795,8 @@
             display: grid;
             grid-template-columns: repeat(4, 58px);
             grid-template-rows: repeat(4, 58px);
+            width: 232px;
+            height: 232px;
             border: 2px solid var(--accent);
             border-radius: 12px;
             overflow: hidden;
@@ -810,6 +835,82 @@
             height: 14px;
             border-radius: 50%;
             background: color-mix(in srgb, var(--accent-strong) 55%, transparent);
+        }
+
+        /* Extra Square Down + Surprise */
+        .extra-square-box {
+            width: 100%;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: all 0.25s ease;
+        }
+
+        .extra-square-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meow-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            padding: 8px 14px;
+        }
+
+        .surprise-btn {
+            font-family: var(--font-main);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .surprise-stage {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            padding: 14px;
+            min-height: 76px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-banner {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .surprise-quote {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            line-height: 1.4;
         }
 
         /* No-Login Comment Section */
@@ -1037,7 +1138,6 @@
 </head>
 <body data-vibe="cozy blue">
 
-    <!-- Slim Header -->
     <div class="hero-header">
         <h1 class="hero-title">
             <span class="flower-icon">✿</span>
@@ -1046,11 +1146,9 @@
         </h1>
     </div>
 
-    <!-- Main Left-Aligned Content -->
     <div class="main-container">
         <h2>abt-aya:</h2>
         <div class="bio-box">
-            <!-- Top Basics Grid -->
             <div class="basics-grid">
                 <div class="bio-row">
                     <span class="bio-label">✿ name:</span>
@@ -1081,7 +1179,6 @@
                 </div>
             </div>
 
-            <!-- Longer Third-Person Rows -->
             <div class="bio-row">
                 <span class="bio-label">✿ about aya:</span>
                 <div class="bio-space"></div>
@@ -1101,7 +1198,15 @@
             </div>
             <div class="bio-row">
                 <span class="bio-label">✿ loves:</span>
-                <div class="bio-space">cats</div>
+                <div class="bio-space" style="justify-content: space-between;">
+                    <span>cats</span>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
+                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                        <path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
+                        <path fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
+                    </svg>
+                </div>
             </div>
             <div class="bio-row">
                 <span class="bio-label">✿ current obsession:</span>
@@ -1127,7 +1232,6 @@
             </div>
         </div>
 
-        <!-- Mood / Vibe Switcher -->
         <div class="vibe-bar">
             <span class="vibe-label">✿ current mood: <span id="vibeStatus">cozy blue</span></span>
             <div class="vibe-buttons">
@@ -1142,9 +1246,7 @@
 
         <hr class="section-divider">
 
-        <!-- Interactive Area with Both Edited Cat Groups -->
         <div class="interactive-area">
-            <!-- Left: Edited Cuddled Tabby & Cream Cat Duo (Blue-Tinted Palette) -->
             <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28" shape-rendering="crispEdges">
                 <path fill="#2d3748" d="M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z"/>
                 <path fill="#7c6f64" d="M8 5h1v1h4V5h1v13H7V7h1V5z"/>
@@ -1161,13 +1263,11 @@
                 <path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
             </svg>
 
-            <!-- Upgraded Cool Button + Counter -->
             <div class="cool-wrapper">
                 <button class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
                 <span class="cool-count" id="coolCount">clicked 0 times</span>
             </div>
 
-            <!-- Right: Edited Fluffy Blue-Eyed Ragdoll Cat (With Blue Bow) -->
             <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28" shape-rendering="crispEdges">
                 <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
                 <path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
@@ -1181,39 +1281,47 @@
                 <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
             </svg>
         </div>
-<!-- Butterfly Gacha & Vault -->
-<div class="butterfly-box">
-  <div class="butterfly-top">
-    <div>
-      <div class="butterfly-title">✿ butterfly gacha</div>
-      <div class="butterfly-sub" id="butterflyCount">0 / 100 collected</div>
-    </div>
-    <button type="button" class="vault-open-btn" onclick="toggleButterflyVault()">
-      vault ✿
-    </button>
-  </div>
 
-  <div class="butterfly-pull-row">
-    <button type="button" class="pull-btn" onclick="pullButterfly(1)">
-      catch 1 ✿
-    </button>
-    <button type="button" class="pull-btn pull-btn-multi" onclick="pullButterfly(5)">
-      catch 5 ✿
-    </button>
-  </div>
+        <!-- Butterfly Gacha & Vault (200x200 Pixel Butterflies) -->
+        <div class="butterfly-box">
+            <div class="butterfly-top">
+                <div>
+                    <div class="butterfly-title">✿ butterfly gacha (200×200 pixel sprites)</div>
+                    <div class="butterfly-sub" id="butterflyCount">0 / 200 collected</div>
+                </div>
+                <button type="button" class="vault-open-btn" onclick="toggleButterflyVault()">
+                    vault ✿
+                </button>
+            </div>
 
-  <div id="butterflyPullStage" class="butterfly-pull-stage">
-    <span class="butterfly-hint">click catch to find pixel butterflies!</span>
-  </div>
+            <div class="butterfly-pull-row">
+                <button type="button" class="pull-btn" onclick="pullButterfly(1)">
+                    catch 1 ✿
+                </button>
+                <button type="button" class="pull-btn pull-btn-multi" onclick="pullButterfly(5)">
+                    catch 5 ✿
+                </button>
+                <svg class="mini-meow-cat" onclick="meowCat(event, 'gacha')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
+                    <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                    <path fill="#fde68a" d="M8 7h12v12H8V7z"/>
+                    <path fill="#78350f" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                    <path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
+                </svg>
+            </div>
 
-  <div id="butterflyVaultPanel" class="butterfly-vault-panel" hidden>
-    <div class="butterfly-vault-header">
-      <span>✿ caught butterflies (rarest first)</span>
-      <button type="button" class="vault-close-btn" onclick="toggleButterflyVault()">✕</button>
-    </div>
-    <div id="butterflyVaultList" class="butterfly-vault-list"></div>
-  </div>
-</div>
+            <div id="butterflyPullStage" class="butterfly-pull-stage">
+                <span class="butterfly-hint">click catch to find 200×200 pixel butterflies!</span>
+            </div>
+
+            <div id="butterflyVaultPanel" class="butterfly-vault-panel" hidden>
+                <div class="butterfly-vault-header">
+                    <span>✿ caught butterflies (rarest first)</span>
+                    <button type="button" class="vault-close-btn" onclick="toggleButterflyVault()">✕</button>
+                </div>
+                <div id="butterflyVaultList" class="butterfly-vault-list"></div>
+            </div>
+        </div>
+
         <!-- Drag Fish to a New Cat -->
         <div class="fish-cat-box">
             <div class="fish-tray">
@@ -1228,7 +1336,7 @@
             </div>
 
             <div id="newCatDropzone" class="new-cat-dropzone">
-                <svg id="newCatSvg" class="new-cat-sprite" viewBox="0 0 28 28" shape-rendering="crispEdges"></svg>
+                <svg id="newCatSvg" class="new-cat-sprite" onclick="meowCat(event, 'newcat')" viewBox="0 0 28 28" shape-rendering="crispEdges"></svg>
                 <div class="new-cat-meta">
                     <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
                     <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
@@ -1236,13 +1344,53 @@
             </div>
         </div>
 
-        <!-- Mini 4x4 Cat Chess -->
-        <div class="mini-chess-box">
-            <div class="mini-chess-top">
-                <span id="miniChessStatus" class="mini-chess-status">✿ mini cat chess: capture bot's 🐱!</span>
-                <button type="button" class="mini-chess-reset" onclick="resetMiniChess()">restart ✿</button>
+        <!-- Two 4x4 Cat Chess Boards Side-by-Side -->
+        <div class="chess-row-wrapper">
+            <div class="mini-chess-box">
+                <div class="mini-chess-top">
+                    <span id="miniChessStatus1" class="mini-chess-status">✿ board 1: capture 😾!</span>
+                    <button type="button" class="mini-chess-reset" onclick="resetChessBoard(1)">restart ✿</button>
+                </div>
+                <div id="miniChessBoard1" class="mini-chess-board"></div>
             </div>
-            <div id="miniChessBoard" class="mini-chess-board"></div>
+
+            <div class="mini-chess-box">
+                <div class="mini-chess-top">
+                    <span id="miniChessStatus2" class="mini-chess-status">✿ board 2: capture 😾!</span>
+                    <button type="button" class="mini-chess-reset" onclick="resetChessBoard(2)">restart ✿</button>
+                </div>
+                <div id="miniChessBoard2" class="mini-chess-board"></div>
+            </div>
+        </div>
+
+        <!-- One More Square Down + Surprise -->
+        <div class="extra-square-box">
+            <div class="extra-square-top">
+                <div class="meow-row">
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
+                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                        <path fill="#ddd6fe" d="M8 7h12v12H8V7z"/>
+                        <path fill="#5b21b6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
+                    </svg>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
+                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                        <path fill="#fed7aa" d="M8 7h12v12H8V7z"/>
+                        <path fill="#9a3412" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                        <path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
+                    </svg>
+                    <span style="font-size: 0.88rem; font-weight: 700;">click the cats for meow ✿</span>
+                </div>
+
+                <button type="button" class="surprise-btn" onclick="triggerSurprise(event)">
+                    ✦ open surprise ✦
+                </button>
+            </div>
+
+            <div id="surpriseStage" class="surprise-stage">
+                <div class="surprise-banner">✿ hidden starlight & case-file vault</div>
+                <div class="surprise-quote">press "open surprise" for a secret note, chime, and cosmic burst~</div>
+            </div>
         </div>
 
         <hr class="section-divider">
@@ -1269,7 +1417,7 @@
         function setVibe(label, btnEl) {
             document.body.dataset.vibe = label;
             document.body.style.backgroundColor = '';
-            document.querySelectorAll('.bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .mini-chess-box, .comments-box').forEach(el => {
+            document.querySelectorAll('.bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .butterfly-box, .mini-chess-box, .extra-square-box, .comments-box').forEach(el => {
                 el.style.backgroundColor = '';
             });
             document.getElementById('vibeStatus').textContent = label;
@@ -1290,18 +1438,28 @@
             });
         }
 
+        function spawnPopupAt(x, y, text) {
+            const pop = document.createElement('div');
+            pop.className = 'meow-pop';
+            pop.textContent = text;
+            pop.style.left = (x - 25) + 'px';
+            pop.style.top = (y - 25) + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 1000);
+        }
+
+        function meowCat(e, tag = 'cat') {
+            const meows = ['meow~', 'meaow!', 'mrrp? ✿', 'meow♡', '*purr*'];
+            const msg = meows[(Math.abs(tag.charCodeAt(0) + Math.floor(Math.random() * 10))) % meows.length];
+            spawnPopupAt(e.clientX, e.clientY, msg);
+        }
+
         function petCat(e, which) {
             const lines = which === 'duo'
                 ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!']
                 : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
 
-            const pop = document.createElement('div');
-            pop.className = 'meow-pop';
-            pop.textContent = lines[Math.floor(Math.random() * lines.length)];
-            pop.style.left = (e.clientX - 25) + 'px';
-            pop.style.top = (e.clientY - 25) + 'px';
-            document.body.appendChild(pop);
-            setTimeout(() => pop.remove(), 1000);
+            spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
         }
 
         const catStyles = [
@@ -1310,7 +1468,6 @@
             { body: '#e0e7ff', shade: '#a5b4fc', trim: '#4f46e5', eye: '#1e3a8a' }
         ];
         let catIndex = 0;
-        let catFed = false;
 
         const newCatSvg = document.getElementById('newCatSvg');
         const newCatStatus = document.getElementById('newCatStatus');
@@ -1335,19 +1492,8 @@
 
         function spawnNewCat() {
             catIndex++;
-            catFed = false;
             newCatStatus.textContent = 'drop fish on new cat!';
             renderNewCat(false);
-        }
-
-        function showCatPopup(x, y, text) {
-            const pop = document.createElement('div');
-            pop.className = 'meow-pop';
-            pop.textContent = text;
-            pop.style.left = (x - 25) + 'px';
-            pop.style.top = (y - 25) + 'px';
-            document.body.appendChild(pop);
-            setTimeout(() => pop.remove(), 1000);
         }
 
         let isDragging = false;
@@ -1381,10 +1527,9 @@
                                  e.clientY >= rect.top && e.clientY <= rect.bottom;
 
             if (droppedOnCat) {
-                catFed = true;
                 renderNewCat(true);
                 newCatStatus.textContent = 'yum! happy cat ✿';
-                showCatPopup(e.clientX, e.clientY, 'nom nom! ♡');
+                spawnPopupAt(e.clientX, e.clientY, 'nom nom! ♡');
             }
         });
 
@@ -1395,15 +1540,273 @@
 
         renderNewCat(false);
 
-        const chessBoardEl = document.getElementById('miniChessBoard');
-        const chessStatusEl = document.getElementById('miniChessStatus');
+        /* Butterfly Gacha & Vault (200 Distinct 200x200 Pixel Butterflies) */
+        const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_200_v1';
+        const RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
+        const RARITY_WEIGHTS = [
+            { rarity: 'common', weight: 50 },
+            { rarity: 'rare', weight: 25 },
+            { rarity: 'epic', weight: 14 },
+            { rarity: 'legendary', weight: 8 },
+            { rarity: 'mythic', weight: 3 }
+        ];
+
+        const WING_PALETTES = [
+            ['#60a5fa', '#1d4ed8', '#dbeafe', '#0f172a'],
+            ['#f472b6', '#be185d', '#fce7f3', '#2a0818'],
+            ['#a78bfa', '#6d28d9', '#ede9fe', '#1e1038'],
+            ['#34d399', '#047857', '#d1fae5', '#06281e'],
+            ['#fbbf24', '#b45309', '#fef3c7', '#291504'],
+            ['#38bdf8', '#0369a1', '#e0f2fe', '#082032'],
+            ['#fb7185', '#be123c', '#ffe4e6', '#2b0912'],
+            ['#2dd4bf', '#0f766e', '#ccfbf1', '#062624'],
+            ['#f97316', '#c2410c', '#ffedd5', '#2c1104'],
+            ['#818cf8', '#4338ca', '#e0e7ff', '#13163b']
+        ];
+
+        const WING_SHAPES = ['swallowtail', 'monarch', 'morpho', 'tiger'];
+
+        const BUTTERFLY_NAMES = [
+            'Dewdrop Morpho', 'Pebble Skipper', 'Cloud Flitter', 'Mossy Wing', 'Breeze Dart',
+            'Petal Drift', 'Soft Fern', 'Puddle Hopper', 'Dusk Mothlet', 'Mist Skimmer',
+            'Clover Spot', 'Lilac Flicker', 'Sunbeam Dust', 'Acorn Wing', 'Willow Glider',
+            'Raindrop Pearl', 'Honeycomb Spark', 'Thistle Lace', 'Cinder Flit', 'Bramble Gem',
+            'Seafoam Swirl', 'Lavender Puff', 'Amber Speck', 'Frost Whisper', 'Meadow Charm',
+            'Starlight Fritillary', 'Cobalt Swallowtail', 'Rose Quartz Wing', 'Velvet Luna', 'Prism Monarch',
+            'Sapphire Admiral', 'Coral Hairstreak', 'Jade Empress', 'Violet Zephyr', 'Honey Opal',
+            'Glacier Blue', 'Peach Blossom', 'Indigo Sprite', 'Mint Dew', 'Twilight Ribbon',
+            'Moonlit Tiger', 'Gilded Atlas', 'Amethyst Morpho', 'Solar Flarewing', 'Aurora Glider',
+            'Crimson Sultan', 'Opaline Leafwing', 'Starry Peacock', 'Celestial Skipper', 'Velvet Dusk',
+            'Crown Jewelwing', 'Sunburst Monarch', 'Frostfire Swallowtail', 'Astral Silk', 'Golden Reverie',
+            'Nebula Clipper', 'Emerald Sovereign', 'Royal Prism', 'Dawn Chorus', 'Starfall Baron',
+            'Aetheria Crown', 'Infinity Gossamer', 'Dreamweaver Wing', 'Voidstar Morpho', 'Sovereign of Bloom'
+        ];
+
+        const BUTTERFLIES = Array.from({ length: 200 }, (_, i) => {
+            const id = i + 1;
+            let rarity = 'common';
+            if (id > 192) rarity = 'mythic';
+            else if (id > 174) rarity = 'legendary';
+            else if (id > 140) rarity = 'epic';
+            else if (id > 80) rarity = 'rare';
+
+            const palette = WING_PALETTES[i % WING_PALETTES.length];
+            const shape = WING_SHAPES[Math.floor(i / 3) % WING_SHAPES.length];
+            const patternSeed = (i * 7 + 3) % 11;
+            const baseName = BUTTERFLY_NAMES[i % BUTTERFLY_NAMES.length];
+            const name = i < BUTTERFLY_NAMES.length ? baseName : `${baseName} #${id}`;
+            return { id, name, rarity, palette, shape, patternSeed };
+        });
+
+        let caughtButterflies = (() => {
+            try {
+                const raw = JSON.parse(localStorage.getItem(BUTTERFLY_STORAGE_KEY) || '[]');
+                return Array.isArray(raw) ? raw.filter(n => typeof n === 'number' && n >= 1 && n <= 200) : [];
+            } catch {
+                return [];
+            }
+        })();
+
+        function saveCaughtButterflies() {
+            localStorage.setItem(BUTTERFLY_STORAGE_KEY, JSON.stringify(caughtButterflies));
+        }
+
+        function drawButterflyCanvas(canvas, b) {
+            const size = 200;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+
+            const [mainColor, shadeColor, highlightColor, borderColor] = b.palette;
+            const cx = 100;
+
+            ctx.fillStyle = b.rarity === 'mythic' ? '#1e1b4b' : '#f8fafc';
+            ctx.fillRect(0, 0, size, size);
+
+            // Pixel-stepped wing silhouette helper (drawn on a 50x50 grid scaled to 200x200)
+            const grid = 50;
+            const px = 4;
+
+            function fillPixelRect(gx, gy, gw, gh, color) {
+                ctx.fillStyle = color;
+                ctx.fillRect(gx * px, gy * px, gw * px, gh * px);
+            }
+
+            // Draw left & right upper + lower wings with distinct silhouettes
+            for (let gy = 8; gy <= 42; gy++) {
+                const dy = gy - 22;
+                let span = 0;
+
+                if (b.shape === 'swallowtail') {
+                    if (gy >= 9 && gy <= 23) {
+                        span = Math.round(18 * Math.sin(((gy - 8) / 16) * Math.PI * 0.85));
+                    } else if (gy > 23 && gy <= 35) {
+                        span = Math.max(4, Math.round(13 - (gy - 23) * 0.7));
+                    } else if (gy > 35 && gy <= 42) {
+                        // Swallowtail lower tail extension
+                        span = (gy >= 37 && gy <= 41) ? 4 : 0;
+                    }
+                } else if (b.shape === 'monarch') {
+                    if (gy >= 9 && gy <= 24) {
+                        span = Math.round(19 * Math.sin(((gy - 8) / 17) * Math.PI * 0.9));
+                    } else if (gy > 24 && gy <= 37) {
+                        span = Math.round(14 * Math.sin(((gy - 24) / 14) * Math.PI * 0.85));
+                    }
+                } else if (b.shape === 'morpho') {
+                    const norm = (gy - 9) / 27;
+                    if (norm >= 0 && norm <= 1) {
+                        span = Math.round(18 * Math.sin(norm * Math.PI));
+                    }
+                } else {
+                    // Tiger / swept wings
+                    if (gy >= 8 && gy <= 26) {
+                        span = Math.round(17 * Math.sin(((gy - 7) / 20) * Math.PI * 0.88));
+                    } else if (gy > 26 && gy <= 36) {
+                        span = Math.round(11 * Math.cos(((gy - 26) / 12) * Math.PI * 0.45));
+                    }
+                }
+
+                if (span > 0) {
+                    const offsetX = (b.shape === 'swallowtail' && gy > 35) ? 9 : 2;
+                    // Right wing
+                    fillPixelRect(25 + offsetX, gy, span, 1, borderColor);
+                    if (span > 2) {
+                        const innerTone = (gy + b.patternSeed) % 3 === 0 ? shadeColor : mainColor;
+                        fillPixelRect(25 + offsetX + 1, gy, span - 2, 1, innerTone);
+                    }
+                    // Left wing (mirrored)
+                    fillPixelRect(25 - offsetX - span, gy, span, 1, borderColor);
+                    if (span > 2) {
+                        const innerTone = (gy + b.patternSeed) % 3 === 0 ? shadeColor : mainColor;
+                        fillPixelRect(25 - offsetX - span + 1, gy, span - 2, 1, innerTone);
+                    }
+
+                    // Wing spots & highlights
+                    if ((gy + b.patternSeed) % 4 === 0 && span > 6) {
+                        fillPixelRect(25 + offsetX + Math.floor(span * 0.45), gy, 2, 1, highlightColor);
+                        fillPixelRect(25 - offsetX - Math.floor(span * 0.45) - 1, gy, 2, 1, highlightColor);
+                    }
+                    if ((gy + b.id) % 6 === 0 && span > 8) {
+                        fillPixelRect(25 + offsetX + Math.floor(span * 0.7), gy, 1, 1, '#ffffff');
+                        fillPixelRect(25 - offsetX - Math.floor(span * 0.7), gy, 1, 1, '#ffffff');
+                    }
+                }
+            }
+
+            // Center body & pixel antennae
+            fillPixelRect(24, 11, 2, 26, '#0f172a');
+            fillPixelRect(24, 10, 2, 2, '#334155');
+            // Antennae
+            fillPixelRect(22, 6, 1, 3, '#0f172a');
+            fillPixelRect(21, 5, 1, 1, highlightColor);
+            fillPixelRect(27, 6, 1, 3, '#0f172a');
+            fillPixelRect(28, 5, 1, 1, highlightColor);
+        }
+
+        function rollOneButterfly() {
+            const totalWeight = RARITY_WEIGHTS.reduce((sum, item) => sum + item.weight, 0);
+            let r = Math.random() * totalWeight;
+            let chosenRarity = 'common';
+            for (const item of RARITY_WEIGHTS) {
+                r -= item.weight;
+                if (r <= 0) {
+                    chosenRarity = item.rarity;
+                    break;
+                }
+            }
+            const pool = BUTTERFLIES.filter(b => b.rarity === chosenRarity);
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function updateButterflyCounter() {
+            const countEl = document.getElementById('butterflyCount');
+            if (countEl) {
+                countEl.textContent = `${caughtButterflies.length} / 200 collected`;
+            }
+        }
+
+        function createButterflyCard(b) {
+            const card = document.createElement('div');
+            card.className = 'butterfly-card';
+
+            const canvas = document.createElement('canvas');
+            drawButterflyCanvas(canvas, b);
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'butterfly-name';
+            nameDiv.textContent = b.name;
+
+            const rarityDiv = document.createElement('div');
+            rarityDiv.className = `butterfly-rarity rarity-${b.rarity}`;
+            rarityDiv.textContent = b.rarity;
+
+            card.appendChild(canvas);
+            card.appendChild(nameDiv);
+            card.appendChild(rarityDiv);
+            return card;
+        }
+
+        function pullButterfly(count) {
+            const stage = document.getElementById('butterflyPullStage');
+            if (!stage) return;
+            const pulls = [];
+            for (let i = 0; i < count; i++) {
+                const b = rollOneButterfly();
+                pulls.push(b);
+                if (!caughtButterflies.includes(b.id)) {
+                    caughtButterflies.push(b.id);
+                }
+            }
+            saveCaughtButterflies();
+            updateButterflyCounter();
+
+            stage.innerHTML = '';
+            pulls.forEach(b => stage.appendChild(createButterflyCard(b)));
+
+            const vaultPanel = document.getElementById('butterflyVaultPanel');
+            if (vaultPanel && !vaultPanel.hidden) {
+                renderButterflyVault();
+            }
+        }
+
+        function renderButterflyVault() {
+            const listEl = document.getElementById('butterflyVaultList');
+            if (!listEl) return;
+
+            const sorted = caughtButterflies
+                .map(id => BUTTERFLIES.find(b => b.id === id))
+                .filter(Boolean)
+                .sort((a, b) => {
+                    const diff = (RARITY_ORDER[b.rarity] || 0) - (RARITY_ORDER[a.rarity] || 0);
+                    return diff !== 0 ? diff : a.id - b.id;
+                });
+
+            listEl.innerHTML = '';
+            if (sorted.length === 0) {
+                listEl.innerHTML = `<div class="butterfly-hint">no butterflies caught yet!</div>`;
+                return;
+            }
+
+            sorted.forEach(b => listEl.appendChild(createButterflyCard(b)));
+        }
+
+        function toggleButterflyVault() {
+            const panel = document.getElementById('butterflyVaultPanel');
+            if (!panel) return;
+            panel.hidden = !panel.hidden;
+            if (!panel.hidden) {
+                renderButterflyVault();
+            }
+        }
+
+        updateButterflyCounter();
+
+        /* Two Independent 4x4 Cat Chess Boards */
         const pieceIcons = {
             p_RK: '♖', p_KT: '♘', p_CT: '🐱',
             b_RK: '♜', b_KT: '♞', b_CT: '😾'
         };
-        let chessGrid = [];
-        let selectedChess = null;
-        let chessGameOver = false;
 
         function initChessGrid() {
             return [
@@ -1459,70 +1862,93 @@
             return moves;
         }
 
-        function renderMiniChess() {
-            const validList = selectedChess ? getChessMoves(selectedChess.r, selectedChess.c, chessGrid) : [];
-            chessBoardEl.innerHTML = '';
+        const chessBoards = {
+            1: {
+                grid: initChessGrid(),
+                selected: null,
+                gameOver: false,
+                boardEl: document.getElementById('miniChessBoard1'),
+                statusEl: document.getElementById('miniChessStatus1'),
+                label: 'board 1'
+            },
+            2: {
+                grid: initChessGrid(),
+                selected: null,
+                gameOver: false,
+                boardEl: document.getElementById('miniChessBoard2'),
+                statusEl: document.getElementById('miniChessStatus2'),
+                label: 'board 2'
+            }
+        };
+
+        function renderChessBoard(id) {
+            const state = chessBoards[id];
+            const validList = state.selected ? getChessMoves(state.selected.r, state.selected.c, state.grid) : [];
+            state.boardEl.innerHTML = '';
+
             for (let r = 0; r < 4; r++) {
                 for (let c = 0; c < 4; c++) {
                     const cell = document.createElement('div');
                     const isDark = (r + c) % 2 === 1;
                     cell.className = `chess-cell ${isDark ? 'dark' : 'light'}`;
-                    if (selectedChess && selectedChess.r === r && selectedChess.c === c) {
+                    if (state.selected && state.selected.r === r && state.selected.c === c) {
                         cell.classList.add('selected');
                     }
                     if (validList.some(([vr, vc]) => vr === r && vc === c)) {
                         cell.classList.add('valid-move');
                     }
-                    const p = chessGrid[r][c];
+                    const p = state.grid[r][c];
                     if (p) cell.textContent = pieceIcons[p];
-                    cell.onclick = () => handleChessClick(r, c);
-                    chessBoardEl.appendChild(cell);
+                    cell.onclick = () => handleChessClick(id, r, c);
+                    state.boardEl.appendChild(cell);
                 }
             }
         }
 
-        function handleChessClick(r, c) {
-            if (chessGameOver) return;
-            const piece = chessGrid[r][c];
+        function handleChessClick(id, r, c) {
+            const state = chessBoards[id];
+            if (state.gameOver) return;
+            const piece = state.grid[r][c];
 
-            if (selectedChess) {
-                const moves = getChessMoves(selectedChess.r, selectedChess.c, chessGrid);
+            if (state.selected) {
+                const moves = getChessMoves(state.selected.r, state.selected.c, state.grid);
                 if (moves.some(([mr, mc]) => mr === r && mc === c)) {
-                    const captured = chessGrid[r][c];
-                    chessGrid[r][c] = chessGrid[selectedChess.r][selectedChess.c];
-                    chessGrid[selectedChess.r][selectedChess.c] = null;
-                    selectedChess = null;
+                    const captured = state.grid[r][c];
+                    state.grid[r][c] = state.grid[state.selected.r][state.selected.c];
+                    state.grid[state.selected.r][state.selected.c] = null;
+                    state.selected = null;
 
                     if (captured === 'b_CT') {
-                        chessGameOver = true;
-                        chessStatusEl.textContent = 'you beat cat bot! meow~ ✿';
-                        renderMiniChess();
+                        state.gameOver = true;
+                        state.statusEl.textContent = `✿ ${state.label}: you beat cat bot!`;
+                        renderChessBoard(id);
                         return;
                     }
 
-                    renderMiniChess();
-                    chessStatusEl.textContent = 'cat bot is thinking...';
-                    setTimeout(botChessMove, 260);
+                    renderChessBoard(id);
+                    state.statusEl.textContent = `✿ ${state.label}: bot thinking...`;
+                    setTimeout(() => botChessMove(id), 260);
                     return;
                 }
             }
 
             if (piece && piece.startsWith('p_')) {
-                selectedChess = { r, c };
+                state.selected = { r, c };
             } else {
-                selectedChess = null;
+                state.selected = null;
             }
-            renderMiniChess();
+            renderChessBoard(id);
         }
 
-        function botChessMove() {
-            if (chessGameOver) return;
+        function botChessMove(id) {
+            const state = chessBoards[id];
+            if (state.gameOver) return;
             const allMoves = [];
             for (let r = 0; r < 4; r++) {
                 for (let c = 0; c < 4; c++) {
-                    if (chessGrid[r][c] && chessGrid[r][c].startsWith('b_')) {
-                        for (const [nr, nc] of getChessMoves(r, c, chessGrid)) {
-                            const target = chessGrid[nr][nc];
+                    if (state.grid[r][c] && state.grid[r][c].startsWith('b_')) {
+                        for (const [nr, nc] of getChessMoves(r, c, state.grid)) {
+                            const target = state.grid[nr][nc];
                             const score = target === 'p_CT' ? 100 : (target ? 20 : Math.random() * 5);
                             allMoves.push({ r, c, nr, nc, score, target });
                         }
@@ -1531,36 +1957,94 @@
             }
 
             if (allMoves.length === 0) {
-                chessGameOver = true;
-                chessStatusEl.textContent = 'cat bot out of moves — you win! ✿';
+                state.gameOver = true;
+                state.statusEl.textContent = `✿ ${state.label}: you win!`;
                 return;
             }
 
             allMoves.sort((a, b) => b.score - a.score);
             const pick = allMoves[0];
-            chessGrid[pick.nr][pick.nc] = chessGrid[pick.r][pick.c];
-            chessGrid[pick.r][pick.c] = null;
+            state.grid[pick.nr][pick.nc] = state.grid[pick.r][pick.c];
+            state.grid[pick.r][pick.c] = null;
 
             if (pick.target === 'p_CT') {
-                chessGameOver = true;
-                chessStatusEl.textContent = 'cat bot got your 🐱! try again~';
+                state.gameOver = true;
+                state.statusEl.textContent = `✿ ${state.label}: bot got 🐱!`;
             } else {
-                chessStatusEl.textContent = 'your turn! move a piece ✿';
+                state.statusEl.textContent = `✿ ${state.label}: your turn!`;
             }
-            renderMiniChess();
+            renderChessBoard(id);
         }
 
-        function resetMiniChess() {
-            chessGrid = initChessGrid();
-            selectedChess = null;
-            chessGameOver = false;
-            chessStatusEl.textContent = "✿ mini cat chess: capture bot's 😾!";
-            renderMiniChess();
+        function resetChessBoard(id) {
+            const state = chessBoards[id];
+            state.grid = initChessGrid();
+            state.selected = null;
+            state.gameOver = false;
+            state.statusEl.textContent = `✿ ${state.label}: capture 😾!`;
+            renderChessBoard(id);
         }
 
-        chessGrid = initChessGrid();
-        renderMiniChess();
+        renderChessBoard(1);
+        renderChessBoard(2);
 
+        /* Surprise Feature */
+        const surprises = [
+            {
+                title: '✦ Case File #019: Midnight Observation ✦',
+                note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.'
+            },
+            {
+                title: '✦ Secret Starlight Blessing ✦',
+                note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!'
+            },
+            {
+                title: '✦ Cat Council Decree ✦',
+                note: 'All pixel cats officially declare this page 100% certified cozy.'
+            }
+        ];
+        let surpriseIdx = 0;
+
+        function playGentleChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.08);
+                    osc.stop(ctx.currentTime + i * 0.08 + 0.36);
+                });
+            } catch {}
+        }
+
+        function triggerSurprise(e) {
+            const item = surprises[surpriseIdx % surprises.length];
+            surpriseIdx++;
+            const stage = document.getElementById('surpriseStage');
+            stage.innerHTML = `
+                <div class="surprise-banner">${escapeHTML(item.title)}</div>
+                <div class="surprise-quote">${escapeHTML(item.note)}</div>
+            `;
+            playGentleChime();
+            spawnPopupAt(e.clientX, e.clientY, 'surprise! ✦');
+            confetti({
+                particleCount: 85,
+                spread: 95,
+                origin: { y: 0.78 },
+                colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff']
+            });
+        }
+
+        /* Comments */
         const commentList = document.getElementById('commentList');
         const postBtn = document.getElementById('postBtn');
         let comments = [];
@@ -1630,6 +2114,7 @@
 
         loadComments();
 
+        /* Music Discs */
         const mpTracks = [
             { title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" },
             { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" },
@@ -1698,167 +2183,6 @@
         mpScrub.onchange = endSeek;
         mpAudio.onended = () => selectMp(mpIdx + 1, true);
         selectMp(0, false);
-        // Butterfly Gacha & Vault (100 Pixel Butterflies)
-const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_v1';
-const RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
-const RARITY_WEIGHTS = [
-  { rarity: 'common', weight: 52 },
-  { rarity: 'rare', weight: 25 },
-  { rarity: 'epic', weight: 13 },
-  { rarity: 'legendary', weight: 7 },
-  { rarity: 'mythic', weight: 3 }
-];
-
-const WING_PALETTES = [
-  ['#60a5fa', '#1d4ed8', '#dbeafe'],
-  ['#f472b6', '#be185d', '#fce7f3'],
-  ['#a78bfa', '#6d28d9', '#ede9fe'],
-  ['#34d399', '#047857', '#d1fae5'],
-  ['#fbbf24', '#b45309', '#fef3c7'],
-  ['#38bdf8', '#0369a1', '#e0f2fe'],
-  ['#fb7185', '#be123c', '#ffe4e6'],
-  ['#2dd4bf', '#0f766e', '#ccfbf1']
-];
-
-const BUTTERFLY_NAMES = [
-  'Dewdrop Morpho', 'Pebble Skipper', 'Cloud Flitter', 'Mossy Wing', 'Breeze Dart',
-  'Petal Drift', 'Soft Fern', 'Puddle Hopper', 'Dusk Mothlet', 'Mist Skimmer',
-  'Clover Spot', 'Lilac Flicker', 'Sunbeam Dust', 'Acorn Wing', 'Willow Glider',
-  'Raindrop Pearl', 'Honeycomb Spark', 'Thistle Lace', 'Cinder Flit', 'Bramble Gem',
-  'Seafoam Swirl', 'Lavender Puff', 'Amber Speck', 'Frost Whisper', 'Meadow Charm',
-  'Starlight Fritillary', 'Cobalt Swallowtail', 'Rose Quartz Wing', 'Velvet Luna', 'Prism Monarch',
-  'Sapphire Admiral', 'Coral Hairstreak', 'Jade Empress', 'Violet Zephyr', 'Honey Opal',
-  'Glacier Blue', 'Peach Blossom', 'Indigo Sprite', 'Mint Dew', 'Twilight Ribbon',
-  'Moonlit Tiger', 'Gilded Atlas', 'Amethyst Morpho', 'Solar Flarewing', 'Aurora Glider',
-  'Crimson Sultan', 'Opaline Leafwing', 'Starry Peacock', 'Celestial Skipper', 'Velvet Dusk',
-  'Crown Jewelwing', 'Sunburst Monarch', 'Frostfire Swallowtail', 'Astral Silk', 'Golden Reverie',
-  'Nebula Clipper', 'Emerald Sovereign', 'Royal Prism', 'Dawn Chorus', 'Starfall Baron',
-  'Aetheria Crown', 'Infinity Gossamer', 'Dreamweaver Wing', 'Voidstar Morpho', 'Sovereign of Bloom'
-];
-
-const BUTTERFLIES = Array.from({ length: 100 }, (_, i) => {
-  const id = i + 1;
-  let rarity = 'common';
-  if (id > 95) rarity = 'mythic';
-  else if (id > 85) rarity = 'legendary';
-  else if (id > 65) rarity = 'epic';
-  else if (id > 35) rarity = 'rare';
-
-  const palette = WING_PALETTES[i % WING_PALETTES.length];
-  const baseName = BUTTERFLY_NAMES[i % BUTTERFLY_NAMES.length];
-  const name = i < BUTTERFLY_NAMES.length ? baseName : `${baseName} #${id}`;
-  return { id, name, rarity, palette };
-});
-
-let caughtButterflies = (() => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(BUTTERFLY_STORAGE_KEY) || '[]');
-    return Array.isArray(raw) ? raw.filter(n => typeof n === 'number' && n >= 1 && n <= 100) : [];
-  } catch {
-    return [];
-  }
-})();
-
-function saveCaughtButterflies() {
-  localStorage.setItem(BUTTERFLY_STORAGE_KEY, JSON.stringify(caughtButterflies));
-}
-
-function renderButterflySvg(b) {
-  const [mainColor, shadeColor, highlightColor] = b.palette;
-  return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">
-    <path fill="${shadeColor}" d="M2 3h4v4H2V3zm8 0h4v4h-4V3zM3 8h3v4H3V8zm7 0h3v4h-3V8z"/>
-    <path fill="${mainColor}" d="M3 4h3v2H3V4zm7 0h3v2h-3V4zM4 8h2v3H4V8zm6 0h2v3h-2V8z"/>
-    <path fill="${highlightColor}" d="M4 4h1v1H4V4zm7 0h1v1h-1V4z"/>
-    <path fill="#1e293b" d="M7 3h1v1H7V3zm1 0h1v1H8V3zM7 4h2v9H7V4zM6 2h1v1H6V2zm3 0h1v1H9V2z"/>
-  </svg>`;
-}
-
-function rollOneButterfly() {
-  const totalWeight = RARITY_WEIGHTS.reduce((sum, item) => sum + item.weight, 0);
-  let r = Math.random() * totalWeight;
-  let chosenRarity = 'common';
-  for (const item of RARITY_WEIGHTS) {
-    r -= item.weight;
-    if (r <= 0) {
-      chosenRarity = item.rarity;
-      break;
-    }
-  }
-  const pool = BUTTERFLIES.filter(b => b.rarity === chosenRarity);
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function updateButterflyCounter() {
-  const countEl = document.getElementById('butterflyCount');
-  if (countEl) {
-    countEl.textContent = `${caughtButterflies.length} / 100 collected`;
-  }
-}
-
-function pullButterfly(count) {
-  const stage = document.getElementById('butterflyPullStage');
-  if (!stage) return;
-  const pulls = [];
-  for (let i = 0; i < count; i++) {
-    const b = rollOneButterfly();
-    pulls.push(b);
-    if (!caughtButterflies.includes(b.id)) {
-      caughtButterflies.push(b.id);
-    }
-  }
-  saveCaughtButterflies();
-  updateButterflyCounter();
-
-  stage.innerHTML = pulls.map(b => `
-    <div class="butterfly-card">
-      ${renderButterflySvg(b)}
-      <div class="butterfly-name">${escapeHTML(b.name)}</div>
-      <div class="butterfly-rarity rarity-${b.rarity}">${b.rarity}</div>
-    </div>
-  `).join('');
-
-  const vaultPanel = document.getElementById('butterflyVaultPanel');
-  if (vaultPanel && !vaultPanel.hidden) {
-    renderButterflyVault();
-  }
-}
-
-function renderButterflyVault() {
-  const listEl = document.getElementById('butterflyVaultList');
-  if (!listEl) return;
-
-  const sorted = caughtButterflies
-    .map(id => BUTTERFLIES.find(b => b.id === id))
-    .filter(Boolean)
-    .sort((a, b) => {
-      const diff = (RARITY_ORDER[b.rarity] || 0) - (RARITY_ORDER[a.rarity] || 0);
-      return diff !== 0 ? diff : a.id - b.id;
-    });
-
-  if (sorted.length === 0) {
-    listEl.innerHTML = `<div class="butterfly-hint">no butterflies caught yet!</div>`;
-    return;
-  }
-
-  listEl.innerHTML = sorted.map(b => `
-    <div class="butterfly-card">
-      ${renderButterflySvg(b)}
-      <div class="butterfly-name">${escapeHTML(b.name)}</div>
-      <div class="butterfly-rarity rarity-${b.rarity}">${b.rarity}</div>
-    </div>
-  `).join('');
-}
-
-function toggleButterflyVault() {
-  const panel = document.getElementById('butterflyVaultPanel');
-  if (!panel) return;
-  panel.hidden = !panel.hidden;
-  if (!panel.hidden) {
-    renderButterflyVault();
-  }
-}
-
-updateButterflyCounter();
     </script>
 </body>
 </html>
