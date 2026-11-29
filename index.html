@@ -4,44 +4,140 @@
     <meta charset="UTF-8">
     <title>Aya's Page</title>
     <!-- Cute Lofi Font & Confetti Library -->
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
-        body[data-vibe="cozy blue"] { background: #eff6ff; color: #1e3a8a; }
-body[data-vibe="cozy blue"] .hero-header,
-body[data-vibe="cozy blue"] .card { background: #ffffff; border-color: #3b82f6; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.14); }
+        :root {
+            --page-bg: #ffffff;
+            --surface-bg: #f0f7ff;
+            --card-bg: #ffffff;
+            --header-bg: #f8fafc;
+            --ink: #1e3a8a;
+            --accent: #3b82f6;
+            --accent-strong: #2563eb;
+            --border-soft: #93c5fd;
+            --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15);
+            --font-main: 'Quicksand', sans-serif;
+            --font-display: 'Quicksand', sans-serif;
+            --radius-box: 16px;
+            --radius-card: 12px;
+        }
 
-body[data-vibe="mentalist tea"] { background: #fefce8; color: #78350f; }
-body[data-vibe="mentalist tea"] .hero-header,
-body[data-vibe="mentalist tea"] .card { background: #fffbeb; border-color: #b45309; box-shadow: 0 6px 18px rgba(180, 83, 9, 0.14); }
-
-body[data-vibe="cat nap"] { background: #f5f3ff; color: #4c1d95; }
-body[data-vibe="cat nap"] .hero-header,
-body[data-vibe="cat nap"] .card { background: #faf5ff; border-color: #8b5cf6; box-shadow: 0 6px 18px rgba(139, 92, 246, 0.14); }
-
-body[data-vibe="goth"] { background: #09090b; color: #f4f4f5; }
-body[data-vibe="goth"] .hero-header,
-body[data-vibe="goth"] .card { background: #18181b; border-color: #a855f7; box-shadow: 0 8px 24px rgba(168, 85, 247, 0.22); }
-
-body[data-vibe="midnight rain"] { background: #0f172a; color: #e2e8f0; }
-body[data-vibe="midnight rain"] .hero-header,
-body[data-vibe="midnight rain"] .card { background: #1e293b; border-color: #38bdf8; box-shadow: 0 8px 24px rgba(56, 189, 248, 0.18); }
-
-body[data-vibe="crimson page"] { background: #7f1d1d; color: #fef2f2; }
-body[data-vibe="crimson page"] .hero-header,
-body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a5; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
         body {
             margin: 0;
             min-height: 100vh;
-            background-color: #ffffff;
-            color: #1e3a8a;
-            font-family: 'Quicksand', sans-serif;
+            background-color: var(--page-bg);
+            color: var(--ink);
+            font-family: var(--font-main);
             display: flex;
             flex-direction: column;
             align-items: center;
             padding-bottom: 60px;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Default: cozy blue (exact original look) */
+        body[data-vibe="cozy blue"] {
+            --page-bg: #ffffff;
+            --surface-bg: #f0f7ff;
+            --card-bg: #ffffff;
+            --header-bg: #f8fafc;
+            --ink: #1e3a8a;
+            --accent: #3b82f6;
+            --accent-strong: #2563eb;
+            --border-soft: #93c5fd;
+            --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15);
+            --font-main: 'Quicksand', sans-serif;
+            --font-display: 'Quicksand', sans-serif;
+            --radius-box: 16px;
+            --radius-card: 12px;
+        }
+
+        /* Mentalist tea: warm case-file paper, brass accents & editorial serif */
+        body[data-vibe="mentalist tea"] {
+            --page-bg: #f7f1e3;
+            --surface-bg: #efe3c8;
+            --card-bg: #fffdf7;
+            --header-bg: #e7d5b0;
+            --ink: #451a03;
+            --accent: #b45309;
+            --accent-strong: #78350f;
+            --border-soft: #d97706;
+            --shadow-soft: 0 8px 22px rgba(120, 53, 15, 0.16);
+            --font-main: 'Courier Prime', monospace;
+            --font-display: 'Fraunces', serif;
+            --radius-box: 10px;
+            --radius-card: 6px;
+        }
+
+        /* Cat nap: soft lavender cloud, plush rounded cards & gentle glow */
+        body[data-vibe="cat nap"] {
+            --page-bg: #faf5ff;
+            --surface-bg: #f3e8ff;
+            --card-bg: #ffffff;
+            --header-bg: #ede9fe;
+            --ink: #4c1d95;
+            --accent: #8b5cf6;
+            --accent-strong: #7c3aed;
+            --border-soft: #c4b5fd;
+            --shadow-soft: 0 8px 24px rgba(139, 92, 246, 0.2);
+            --font-main: 'Quicksand', sans-serif;
+            --font-display: 'Fraunces', serif;
+            --radius-box: 24px;
+            --radius-card: 18px;
+        }
+
+        /* Goth: obsidian night, sharp edges & violet neon edge */
+        body[data-vibe="goth"] {
+            --page-bg: #09090b;
+            --surface-bg: #18181b;
+            --card-bg: #111115;
+            --header-bg: #141418;
+            --ink: #f4f4f5;
+            --accent: #a855f7;
+            --accent-strong: #9333ea;
+            --border-soft: #7e22ce;
+            --shadow-soft: 0 0 24px rgba(168, 85, 247, 0.28);
+            --font-main: 'Quicksand', sans-serif;
+            --font-display: 'Fraunces', serif;
+            --radius-box: 6px;
+            --radius-card: 4px;
+        }
+
+        /* Midnight rain: deep storm slate, sky-blue glow & crisp rain feel */
+        body[data-vibe="midnight rain"] {
+            --page-bg: #0b1320;
+            --surface-bg: #132238;
+            --card-bg: #182b46;
+            --header-bg: #0f1c2e;
+            --ink: #e0f2fe;
+            --accent: #38bdf8;
+            --accent-strong: #0284c7;
+            --border-soft: #0ea5e9;
+            --shadow-soft: 0 10px 26px rgba(14, 165, 233, 0.22);
+            --font-main: 'Courier Prime', monospace;
+            --font-display: 'Quicksand', sans-serif;
+            --radius-box: 14px;
+            --radius-card: 10px;
+        }
+
+        /* Crimson page: dramatic dark velvet, crimson border & bold contrast */
+        body[data-vibe="crimson page"] {
+            --page-bg: #2a070c;
+            --surface-bg: #450a14;
+            --card-bg: #1c0508;
+            --header-bg: #3b0811;
+            --ink: #ffe4e6;
+            --accent: #f43f5e;
+            --accent-strong: #e11d48;
+            --border-soft: #fb7185;
+            --shadow-soft: 0 10px 26px rgba(244, 63, 94, 0.24);
+            --font-main: 'Fraunces', serif;
+            --font-display: 'Fraunces', serif;
+            --radius-box: 12px;
+            --radius-card: 8px;
         }
 
         /* Slim Top Blue Frame Header with Flowers */
@@ -49,18 +145,20 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             width: 100%;
             padding: 16px 0;
             text-align: center;
-            background: #f8fafc;
-            border-bottom: 3px solid #3b82f6;
+            background: var(--header-bg);
+            border-bottom: 3px solid var(--accent);
             margin-bottom: 30px;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: background 0.25s ease, border-color 0.25s ease;
         }
 
         .hero-title {
+            font-family: var(--font-display);
             font-size: 3.2rem;
             font-weight: 700;
             letter-spacing: 5px;
             margin: 0;
-            color: #1e3a8a;
+            color: var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -69,7 +167,7 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
 
         .flower-icon {
             font-size: 2rem;
-            color: #3b82f6;
+            color: var(--accent);
             animation: spin-slow 8s linear infinite;
         }
 
@@ -88,8 +186,9 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         h2 {
+            font-family: var(--font-display);
             font-size: 1.65rem;
-            color: #1e3a8a;
+            color: var(--ink);
             margin: 0 0 12px 0;
             font-weight: 700;
             text-align: left;
@@ -98,16 +197,17 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         /* Blue Framed Bio Box */
         .bio-box {
             width: 100%;
-            background: #f0f7ff;
-            border: 2.5px solid #3b82f6;
-            border-radius: 16px;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
             padding: 22px;
             margin-bottom: 28px;
             box-sizing: border-box;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            box-shadow: var(--shadow-soft);
             display: flex;
             flex-direction: column;
             gap: 12px;
+            transition: all 0.25s ease;
         }
 
         /* Quick Facts Grid at the Top */
@@ -118,18 +218,19 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .bio-row {
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
-            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
             padding: 11px 14px;
             min-height: 44px;
             box-sizing: border-box;
+            transition: all 0.25s ease;
         }
 
         .bio-label {
             font-weight: 700;
             font-size: 0.98rem;
-            color: #1e3a8a;
+            color: var(--ink);
             display: block;
             margin-bottom: 4px;
         }
@@ -197,24 +298,25 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         /* Mood / Vibe Switcher Bar */
         .vibe-bar {
             width: 100%;
-            background: #f0f7ff;
-            border: 2.5px solid #3b82f6;
-            border-radius: 16px;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
             padding: 14px 20px;
             margin-bottom: 28px;
             box-sizing: border-box;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            box-shadow: var(--shadow-soft);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            transition: all 0.25s ease;
         }
 
         .vibe-label {
             font-weight: 700;
             font-size: 0.98rem;
-            color: #1e3a8a;
+            color: var(--ink);
         }
 
         .vibe-buttons {
@@ -224,12 +326,12 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .vibe-btn {
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             font-size: 0.88rem;
             font-weight: 700;
-            color: #1e3a8a;
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
+            color: var(--ink);
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
             border-radius: 20px;
             padding: 5px 13px;
             cursor: pointer;
@@ -237,21 +339,22 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .vibe-btn:hover {
-            border-color: #3b82f6;
+            border-color: var(--accent);
             transform: translateY(-1px);
         }
 
         .vibe-btn.active {
-            background: #3b82f6;
+            background: var(--accent);
             color: #ffffff;
-            border-color: #2563eb;
+            border-color: var(--accent-strong);
+            box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
         }
 
         /* Divider Line */
         .section-divider {
             width: 100%;
             border: none;
-            border-top: 2px solid #93c5fd;
+            border-top: 2px solid var(--border-soft);
             margin: 0 0 25px 0;
         }
 
@@ -261,15 +364,16 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            background: #f0f7ff;
-            border: 2.5px solid #3b82f6;
-            border-radius: 16px;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
             padding: 20px 28px;
             margin-bottom: 32px;
             box-sizing: border-box;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
-            background-image: radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
+            box-shadow: var(--shadow-soft);
+            background-image: radial-gradient(color-mix(in srgb, var(--accent) 28%, transparent) 1.5px, transparent 1.5px);
             background-size: 18px 18px;
+            transition: all 0.25s ease;
         }
 
         .cool-wrapper {
@@ -282,16 +386,16 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         .cool-btn {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
             color: white;
-            border: 2px solid #93c5fd;
+            border: 2px solid var(--border-soft);
             padding: 14px 38px;
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             font-size: 1.25rem;
             font-weight: 700;
             border-radius: 30px;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent);
             transition: transform 0.15s ease, box-shadow 0.2s ease;
             outline: none;
         }
@@ -314,7 +418,7 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
 
         .cool-btn:hover {
             transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+            box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 50%, transparent);
         }
 
         .cool-btn:active {
@@ -324,9 +428,9 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         .cool-count {
             font-size: 0.9rem;
             font-weight: 700;
-            color: #1e3a8a;
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
+            color: var(--ink);
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
             padding: 3px 12px;
             border-radius: 20px;
         }
@@ -337,13 +441,13 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             width: auto;
             image-rendering: pixelated;
             cursor: pointer;
-            filter: drop-shadow(0 4px 6px rgba(30, 58, 138, 0.18));
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
             transition: transform 0.15s ease;
             animation: float-cat 2.2s infinite alternate ease-in-out;
         }
 
         .cat-sprite:hover {
-            filter: drop-shadow(0 6px 10px rgba(59, 130, 246, 0.35));
+            filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--accent) 45%, transparent));
         }
 
         .cat-sprite:active {
@@ -363,13 +467,13 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             position: fixed;
             pointer-events: none;
             font-weight: 700;
-            color: #1e3a8a;
-            background: #ffffff;
-            border: 1.5px solid #3b82f6;
+            color: var(--ink);
+            background: var(--card-bg);
+            border: 1.5px solid var(--accent);
             padding: 3px 9px;
             border-radius: 12px;
             font-size: 0.95rem;
-            box-shadow: 0 3px 8px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
             animation: pop-up 1s ease-out forwards;
             z-index: 99;
         }
@@ -382,27 +486,28 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         /* Drag Fish to New Cat Area */
         .fish-cat-box {
             width: 100%;
-            background: #f0f7ff;
-            border: 2.5px solid #3b82f6;
-            border-radius: 16px;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
             padding: 18px 24px;
             margin-bottom: 32px;
             box-sizing: border-box;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            box-shadow: var(--shadow-soft);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
             flex-wrap: wrap;
+            transition: all 0.25s ease;
         }
 
         .fish-tray {
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
-            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
             padding: 10px 16px;
         }
 
@@ -412,7 +517,7 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             image-rendering: pixelated;
             cursor: grab;
             touch-action: none;
-            filter: drop-shadow(0 3px 6px rgba(30, 58, 138, 0.18));
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
             transition: transform 0.15s ease;
         }
 
@@ -432,9 +537,9 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             display: flex;
             align-items: center;
             gap: 14px;
-            background: #ffffff;
-            border: 2px dashed #93c5fd;
-            border-radius: 14px;
+            background: var(--card-bg);
+            border: 2px dashed var(--border-soft);
+            border-radius: var(--radius-card);
             padding: 10px 18px;
             min-width: 240px;
             justify-content: center;
@@ -442,8 +547,8 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .new-cat-dropzone.over {
-            border-color: #2563eb;
-            background: #eff6ff;
+            border-color: var(--accent-strong);
+            background: var(--surface-bg);
         }
 
         .new-cat-sprite {
@@ -463,15 +568,15 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         .new-cat-status {
             font-size: 0.9rem;
             font-weight: 700;
-            color: #1e3a8a;
+            color: var(--ink);
         }
 
         .next-cat-btn {
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             font-size: 0.82rem;
             font-weight: 700;
             color: #ffffff;
-            background: #3b82f6;
+            background: var(--accent);
             border: none;
             border-radius: 10px;
             padding: 4px 10px;
@@ -479,22 +584,23 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .next-cat-btn:hover {
-            background: #2563eb;
+            background: var(--accent-strong);
         }
 
         /* Mini Cat Chess */
         .mini-chess-box {
             width: 100%;
-            background: #f0f7ff;
-            border: 2.5px solid #3b82f6;
-            border-radius: 16px;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
             padding: 18px 24px;
             margin-bottom: 32px;
             box-sizing: border-box;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            box-shadow: var(--shadow-soft);
             display: flex;
             flex-direction: column;
             gap: 12px;
+            transition: all 0.25s ease;
         }
 
         .mini-chess-top {
@@ -508,15 +614,15 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         .mini-chess-status {
             font-size: 0.95rem;
             font-weight: 700;
-            color: #1e3a8a;
+            color: var(--ink);
         }
 
         .mini-chess-reset {
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             font-size: 0.85rem;
             font-weight: 700;
             color: #ffffff;
-            background: #3b82f6;
+            background: var(--accent);
             border: none;
             border-radius: 10px;
             padding: 5px 12px;
@@ -524,14 +630,14 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .mini-chess-reset:hover {
-            background: #2563eb;
+            background: var(--accent-strong);
         }
 
         .mini-chess-board {
             display: grid;
             grid-template-columns: repeat(4, 58px);
             grid-template-rows: repeat(4, 58px);
-            border: 2px solid #3b82f6;
+            border: 2px solid var(--accent);
             border-radius: 12px;
             overflow: hidden;
             align-self: center;
@@ -546,6 +652,7 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             font-size: 1.55rem;
             cursor: pointer;
             position: relative;
+            color: #1e3a8a;
         }
 
         .chess-cell.light {
@@ -553,13 +660,13 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .chess-cell.dark {
-            background: #dbeafe;
+            background: color-mix(in srgb, var(--border-soft) 45%, #ffffff);
         }
 
         .chess-cell.selected {
-            outline: 3px solid #2563eb;
+            outline: 3px solid var(--accent-strong);
             outline-offset: -3px;
-            background: #bfdbfe;
+            background: color-mix(in srgb, var(--accent) 25%, #ffffff);
         }
 
         .chess-cell.valid-move::after {
@@ -567,21 +674,22 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            background: rgba(37, 99, 235, 0.45);
+            background: color-mix(in srgb, var(--accent-strong) 55%, transparent);
         }
 
         /* No-Login Comment Section */
         .comments-box {
             width: 100%;
-            background: #f0f7ff;
-            border: 2.5px solid #3b82f6;
-            border-radius: 16px;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
             padding: 22px;
             box-sizing: border-box;
-            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            box-shadow: var(--shadow-soft);
             display: flex;
             flex-direction: column;
             gap: 14px;
+            transition: all 0.25s ease;
         }
 
         .comment-form {
@@ -596,20 +704,20 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .comment-input, .comment-textarea {
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             font-size: 0.98rem;
             font-weight: 500;
-            color: #1e3a8a;
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
-            border-radius: 12px;
+            color: var(--ink);
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
             padding: 10px 14px;
             outline: none;
             box-sizing: border-box;
         }
 
         .comment-input:focus, .comment-textarea:focus {
-            border-color: #3b82f6;
+            border-color: var(--accent);
         }
 
         .comment-input {
@@ -623,12 +731,12 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .post-btn {
-            background: #3b82f6;
+            background: var(--accent);
             color: #ffffff;
             border: none;
-            border-radius: 12px;
+            border-radius: var(--radius-card);
             padding: 10px 20px;
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
@@ -636,7 +744,7 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .post-btn:hover {
-            background: #2563eb;
+            background: var(--accent-strong);
         }
 
         .post-btn:disabled {
@@ -654,9 +762,9 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .comment-item {
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
-            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
             padding: 10px 14px;
         }
 
@@ -665,19 +773,19 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             justify-content: space-between;
             font-size: 0.88rem;
             font-weight: 700;
-            color: #2563eb;
+            color: var(--accent);
             margin-bottom: 4px;
         }
 
         .comment-text {
             font-size: 0.98rem;
-            color: #1e3a8a;
+            color: var(--ink);
             word-break: break-word;
         }
 
         .empty-comments {
             font-size: 0.95rem;
-            color: #60a5fa;
+            color: var(--accent);
             font-weight: 700;
             text-align: center;
             padding: 8px 0;
@@ -701,12 +809,12 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             flex-direction: column;
             align-items: center;
             gap: 6px;
-            background: #f8fafc;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
             padding: 8px 6px;
             cursor: pointer;
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
         }
 
@@ -747,7 +855,7 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         .mp-disc-name {
             font-size: 0.78rem;
             font-weight: 700;
-            color: #1e3a8a;
+            color: var(--ink);
             text-align: center;
             line-height: 1.2;
         }
@@ -756,18 +864,18 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #f8fafc;
-            border: 1.5px solid #93c5fd;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
             border-radius: 10px;
             padding: 8px 10px;
         }
 
         .mp-toggle {
-            font-family: 'Quicksand', sans-serif;
+            font-family: var(--font-main);
             font-size: 0.82rem;
             font-weight: 700;
             color: #ffffff;
-            background: #3b82f6;
+            background: var(--accent);
             border: none;
             border-radius: 8px;
             padding: 4px 10px;
@@ -775,24 +883,24 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         }
 
         .mp-toggle:hover {
-            background: #2563eb;
+            background: var(--accent-strong);
         }
 
         .mp-scrub {
             flex: 1;
             height: 6px;
             cursor: pointer;
-            accent-color: #3b82f6;
+            accent-color: var(--accent);
         }
 
         .mp-now {
             font-size: 0.82rem;
             font-weight: 700;
-            color: #1e3a8a;
+            color: var(--ink);
         }
     </style>
 </head>
-<body>
+<body data-vibe="cozy blue">
 
     <!-- Slim Header -->
     <div class="hero-header">
@@ -888,12 +996,12 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         <div class="vibe-bar">
             <span class="vibe-label">✿ current mood: <span id="vibeStatus">cozy blue</span></span>
             <div class="vibe-buttons">
-                <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', '#ffffff', '#f0f7ff', this)">cozy blue</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', '#f0f9ff', '#e0f2fe', this)">mentalist tea</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('cat nap', '#eff6ff', '#dbeafe', this)">cat nap</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('goth', '#18181b', '#27272a', this)">goth</button>
-<button type="button" class="vibe-btn" onclick="setVibe('midnight rain', '#f8fafc', '#e2e8f0', this)">midnight rain</button>
-<button type="button" class="vibe-btn" onclick="setVibe('crimson page', '#dc2626', '#b91c1c', this)">crimson page</button>
+                <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', this)">cozy blue</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', this)">mentalist tea</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('cat nap', this)">cat nap</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('goth', this)">goth</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('midnight rain', this)">midnight rain</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('crimson page', this)">crimson page</button>
             </div>
         </div>
 
@@ -903,28 +1011,18 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         <div class="interactive-area">
             <!-- Left: Edited Cuddled Tabby & Cream Cat Duo (Blue-Tinted Palette) -->
             <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28" shape-rendering="crispEdges">
-                <!-- Left Tabby Outline -->
                 <path fill="#2d3748" d="M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z"/>
-                <!-- Tabby Fur & Stripes -->
                 <path fill="#7c6f64" d="M8 5h1v1h4V5h1v13H7V7h1V5z"/>
                 <path fill="#a89984" d="M9 6h4v4H9V6zm0 6h4v5H9v-5z"/>
-                <!-- Cute Ginger Patch on Face & Chest -->
                 <path fill="#f6ad55" d="M11 6h3v3h-3V6zm-2 6h3v3H9v-3z"/>
-                <!-- Tabby Tail -->
                 <path fill="#7c6f64" d="M3 12h1v3h2v2H3v-5z"/>
-                <!-- Happy Squint Eyes & Smile -->
                 <path fill="#1a202c" d="M9 7h2v1H9V7zm3 0h2v1h-2V7zm-2 2h3v1h-3V9z"/>
 
-                <!-- Right Cream/Blue-Point Cat Outline -->
                 <path fill="#4a5568" d="M16 1h1v2h1v1h4V3h1V1h1v5h1v8h2v-2h2v1h1v5h-1v1H16V1z"/>
-                <!-- Cream Fur -->
                 <path fill="#edf2f7" d="M17 4h1v1h4V4h1v14h-6V4z"/>
                 <path fill="#cbd5e0" d="M18 5h4v3h-4V5zm1 8h4v5h-4v-5z"/>
-                <!-- Blue-Grey Tail -->
                 <path fill="#64748b" d="M24 13h4v4h-4v-4z"/>
-                <!-- Happy Squint Eyes & Smile -->
                 <path fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6zm-2 2h3v1h-3V8z"/>
-                <!-- Tiny Blue Ribbon Bow -->
                 <path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
             </svg>
 
@@ -936,20 +1034,14 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
 
             <!-- Right: Edited Fluffy Blue-Eyed Ragdoll Cat (With Blue Bow) -->
             <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28" shape-rendering="crispEdges">
-                <!-- Dark Outline -->
                 <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
-                <!-- Fluffy Cream Body -->
                 <path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
                 <path fill="#cbd5e1" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
-                <!-- Seal/Blue-Grey Face Mask, Ears & Paws -->
                 <path fill="#475569" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm-7 3h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z"/>
-                <!-- Bright Blue Ragdoll Eyes -->
                 <path fill="#3b82f6" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
                 <path fill="#93c5fd" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>
-                <!-- Fluffy Blue-Grey Tail -->
                 <path fill="#64748b" d="M21 14h4v6h-4v-6z"/>
                 <path fill="#94a3b8" d="M22 15h2v4h-2v-4z"/>
-                <!-- Tiny Blue Collar Bow -->
                 <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
                 <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
             </svg>
@@ -1007,12 +1099,13 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         const countEl = document.getElementById('coolCount');
         countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
 
-        function setVibe(label, bgColor, boxColor, btnEl) {
-            document.getElementById('vibeStatus').textContent = label;
-            document.body.style.backgroundColor = bgColor;
+        function setVibe(label, btnEl) {
+            document.body.dataset.vibe = label;
+            document.body.style.backgroundColor = '';
             document.querySelectorAll('.bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .mini-chess-box, .comments-box').forEach(el => {
-                el.style.backgroundColor = boxColor;
+                el.style.backgroundColor = '';
             });
+            document.getElementById('vibeStatus').textContent = label;
             document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
         }
@@ -1044,7 +1137,6 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
             setTimeout(() => pop.remove(), 1000);
         }
 
-        // Draggable fish + new cat spawner
         const catStyles = [
             { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
             { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' },
@@ -1136,8 +1228,6 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
 
         renderNewCat(false);
 
-        // Simple 4x4 Cat Chess against a cat bot
-        // Pieces: 'RK' (rook), 'KT' (knight), 'CT' (king cat)
         const chessBoardEl = document.getElementById('miniChessBoard');
         const chessStatusEl = document.getElementById('miniChessStatus');
         const pieceIcons = {
@@ -1304,7 +1394,6 @@ body[data-vibe="crimson page"] .card { background: #991b1b; border-color: #fca5a
         chessGrid = initChessGrid();
         renderMiniChess();
 
-        // Shared KV guestbook comments
         const commentList = document.getElementById('commentList');
         const postBtn = document.getElementById('postBtn');
         let comments = [];
