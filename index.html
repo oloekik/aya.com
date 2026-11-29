@@ -660,27 +660,86 @@
             padding: 8px 0;
         }
 
-        .mp-box {
+        .mp-wrap {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 10px;
         }
 
-        .mp-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #1e3a8a;
+        .mp-discs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 10px;
         }
 
-        .mp-controls {
+        .mp-disc-btn {
             display: flex;
+            flex-direction: column;
             align-items: center;
             gap: 6px;
-            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 6px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
         }
 
-        .mp-btn {
+        .mp-disc-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .mp-disc-btn.active {
+            background: var(--mood-bg);
+            border-color: var(--mood-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .mp-disc {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: conic-gradient(var(--mood-color) 0deg 95deg, #1e293b 95deg 185deg, var(--mood-color) 185deg 275deg, #334155 275deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--mood-color);
+        }
+
+        .mp-disc::after {
+            content: "";
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid var(--mood-color);
+        }
+
+        .mp-disc-btn.active .mp-disc {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        .mp-disc-name {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .mp-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1.5px solid #93c5fd;
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+
+        .mp-toggle {
             font-family: 'Quicksand', sans-serif;
             font-size: 0.82rem;
             font-weight: 700;
@@ -692,22 +751,21 @@
             cursor: pointer;
         }
 
-        .mp-btn:hover {
+        .mp-toggle:hover {
             background: #2563eb;
         }
 
-        .mp-scrubber {
-            width: 100%;
+        .mp-scrub {
+            flex: 1;
             height: 6px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
             cursor: pointer;
+            accent-color: #3b82f6;
         }
 
-        .mp-box:hover .mp-scrubber {
-            opacity: 1;
-            pointer-events: auto;
+        .mp-now {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #1e3a8a;
         }
     </style>
 </head>
@@ -786,15 +844,14 @@
             <div class="bio-row">
                 <span class="bio-label">✿ currently listening to:</span>
                 <div class="bio-space">
-                    <div class="mp-box">
-                        <div class="mp-title" id="mpTitle"></div>
-                        <div class="mp-controls">
-                            <button type="button" class="mp-btn" id="mpPrev">prev</button>
-                            <button type="button" class="mp-btn" id="mpPlay">play</button>
-                            <button type="button" class="mp-btn" id="mpNext">next</button>
+                    <div class="mp-wrap">
+                        <div class="mp-discs" id="mpDiscs"></div>
+                        <div class="mp-bar">
+                            <button type="button" class="mp-toggle" id="mpToggle">play</button>
+                            <input type="range" class="mp-scrub" id="mpScrub" min="0" max="1000" value="0" step="1">
+                            <span class="mp-now" id="mpNow">pick a disc</span>
                         </div>
-                        <input type="range" class="mp-scrubber" id="mpScrub" min="0" max="100" value="0">
-                        <audio id="mpAudio"></audio>
+                        <audio id="mpAudio" preload="metadata"></audio>
                     </div>
                 </div>
             </div>
@@ -1292,59 +1349,73 @@
         loadComments();
 
         const mpTracks = [
-            { title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3" },
-            { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3" },
-            { title: "Coldplay - Adventure Of A Lifetime", src: "Coldplay - Adventure Of A Lifetime (Lyrics).mp3" },
-            { title: "Alyssa Grace - bloodstream", src: "Alyssa Grace - bloodstream (Lyrics).mp3" }
+            { title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" },
+            { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" },
+            { title: "Coldplay - Adventure Of A Lifetime", src: "Coldplay - Adventure Of A Lifetime (Lyrics).mp3", color: "#f59e0b", bg: "#fffbeb" },
+            { title: "Alyssa Grace - bloodstream", src: "Alyssa Grace - bloodstream (Lyrics).mp3", color: "#0ea5e9", bg: "#f0f9ff" }
         ];
-        let mpIdx = 0;
         const mpAudio = document.getElementById("mpAudio");
-        const mpTitle = document.getElementById("mpTitle");
-        const mpPlay = document.getElementById("mpPlay");
-        const mpPrev = document.getElementById("mpPrev");
-        const mpNext = document.getElementById("mpNext");
+        const mpDiscs = document.getElementById("mpDiscs");
+        const mpToggle = document.getElementById("mpToggle");
         const mpScrub = document.getElementById("mpScrub");
+        const mpNow = document.getElementById("mpNow");
+        let mpIdx = 0;
+        let isSeeking = false;
 
-        function loadMp(i, playNow = false) {
-            mpIdx = (i + mpTracks.length) % mpTracks.length;
+        mpTracks.forEach((t, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mp-disc-btn";
+            btn.style.setProperty("--mood-color", t.color);
+            btn.style.setProperty("--mood-bg", t.bg);
+            btn.innerHTML = `<span class="mp-disc"></span><span class="mp-disc-name">${escapeHTML(t.title)}</span>`;
+            btn.onclick = () => selectMp(idx, true);
+            mpDiscs.appendChild(btn);
+        });
+
+        function highlightDisc() {
+            [...mpDiscs.children].forEach((el, i) => el.classList.toggle("active", i === mpIdx));
+            mpNow.textContent = mpTracks[mpIdx].title;
+            mpScrub.style.accentColor = mpTracks[mpIdx].color;
+        }
+
+        function selectMp(idx, autoplay) {
+            mpIdx = (idx + mpTracks.length) % mpTracks.length;
             mpAudio.src = mpTracks[mpIdx].src;
-            mpTitle.textContent = mpTracks[mpIdx].title;
             mpScrub.value = 0;
-            if (playNow) {
-                mpAudio.play();
-                mpPlay.textContent = "pause";
+            highlightDisc();
+            if (autoplay) {
+                mpAudio.play().catch(() => {});
             } else {
-                mpPlay.textContent = "play";
+                mpToggle.textContent = "play";
             }
         }
 
-        mpPlay.onclick = () => {
-            if (mpAudio.paused) {
-                mpAudio.play();
-                mpPlay.textContent = "pause";
-            } else {
-                mpAudio.pause();
-                mpPlay.textContent = "play";
-            }
-        };
-
-        mpPrev.onclick = () => loadMp(mpIdx - 1, !mpAudio.paused);
-        mpNext.onclick = () => loadMp(mpIdx + 1, !mpAudio.paused);
-
+        mpToggle.onclick = () => (mpAudio.paused ? mpAudio.play().catch(() => {}) : mpAudio.pause());
+        mpAudio.onplay = () => { mpToggle.textContent = "pause"; highlightDisc(); };
+        mpAudio.onpause = () => { mpToggle.textContent = "play"; };
         mpAudio.ontimeupdate = () => {
-            if (mpAudio.duration) {
-                mpScrub.value = (mpAudio.currentTime / mpAudio.duration) * 100;
+            if (!isSeeking && mpAudio.duration) {
+                mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000);
             }
         };
-
+        mpScrub.onpointerdown = () => { isSeeking = true; };
         mpScrub.oninput = () => {
             if (mpAudio.duration) {
-                mpAudio.currentTime = (mpScrub.value / 100) * mpAudio.duration;
+                mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration;
             }
         };
-
-        mpAudio.onended = () => loadMp(mpIdx + 1, true);
-        loadMp(0, false);
+        function endSeek() {
+            if (!isSeeking) return;
+            if (mpAudio.duration) {
+                mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration;
+            }
+            isSeeking = false;
+        }
+        mpScrub.onpointerup = endSeek;
+        mpScrub.onchange = endSeek;
+        mpAudio.onended = () => selectMp(mpIdx + 1, true);
+        selectMp(0, false);
     </script>
 </body>
 </html>
