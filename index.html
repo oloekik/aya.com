@@ -586,7 +586,142 @@
         .next-cat-btn:hover {
             background: var(--accent-strong);
         }
+/* Butterfly Gacha & Vault */
+.butterfly-box {
+  width: 100%;
+  background: var(--surface-bg);
+  border: 2.5px solid var(--accent);
+  border-radius: var(--radius-box);
+  padding: 18px 24px;
+  margin-bottom: 32px;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
+.butterfly-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.butterfly-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.butterfly-sub {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.vault-open-btn,
+.pull-btn,
+.vault-close-btn {
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.vault-open-btn:hover,
+.pull-btn:hover,
+.vault-close-btn:hover {
+  background: var(--accent-strong);
+}
+
+.butterfly-pull-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.butterfly-pull-stage {
+  min-height: 84px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.butterfly-hint {
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+
+.butterfly-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  min-width: 78px;
+}
+
+.butterfly-card svg {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}
+
+.butterfly-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.butterfly-rarity {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.rarity-common { background: #e5e7eb; color: #374151; }
+.rarity-rare { background: #dbeafe; color: #1d4ed8; }
+.rarity-epic { background: #ede9fe; color: #6d28d9; }
+.rarity-legendary { background: #fef3c7; color: #b45309; }
+.rarity-mythic { background: #fce7f3; color: #be185d; }
+
+.butterfly-vault-panel {
+  border-top: 2px dashed var(--accent);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.butterfly-vault-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.butterfly-vault-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
         /* Mini Cat Chess */
         .mini-chess-box {
             width: 100%;
