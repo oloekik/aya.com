@@ -868,7 +868,1427 @@
                 <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', '#ffffff', '#f0f7ff', this)">cozy blue</button>
                 <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', '#f0f9ff', '#e0f2fe', this)">mentalist tea</button>
                 <button type="button" class="vibe-btn" onclick="setVibe('cat nap', '#eff6ff', '#dbeafe', this)">cat nap</button>
+            </div><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aya's Page</title>
+    <!-- Cute Lofi Font & Confetti Library -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #ffffff;
+            color: #1e3a8a;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* Slim Top Blue Frame Header with Flowers */
+        .hero-header {
+            width: 100%;
+            padding: 16px 0;
+            text-align: center;
+            background: #f8fafc;
+            border-bottom: 3px solid #3b82f6;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin: 0;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .flower-icon {
+            font-size: 2rem;
+            color: #3b82f6;
+            animation: spin-slow 8s linear infinite;
+        }
+
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Left-Aligned Page Container */
+        .main-container {
+            width: 90%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            color: #1e3a8a;
+            margin: 0 0 12px 0;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        /* Blue Framed Bio Box */
+        .bio-box {
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 28px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Quick Facts Grid at the Top */
+        .basics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+        }
+
+        .bio-row {
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 12px;
+            padding: 11px 14px;
+            min-height: 44px;
+            box-sizing: border-box;
+        }
+
+        .bio-label {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #1e3a8a;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .bio-space {
+            min-height: 20px;
+            user-select: text;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nick-zombie {
+            background: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #4ade80;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .nick-avastar {
+            background: #dbeafe;
+            color: #1e3a8a;
+            border: 1.5px solid #60a5fa;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .hobby-chip {
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .hobby-drawing {
+            background: #fae8ff;
+            color: #86198f;
+            border: 1.5px solid #e879f9;
+        }
+
+        .hobby-photography {
+            background: #ffedd5;
+            color: #9a3412;
+            border: 1.5px solid #fb923c;
+        }
+
+        .hobby-nature {
+            background: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #4ade80;
+        }
+
+        .hobby-reading {
+            background: #e0e7ff;
+            color: #3730a3;
+            border: 1.5px solid #818cf8;
+        }
+
+        /* Mood / Vibe Switcher Bar */
+        .vibe-bar {
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-bottom: 28px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .vibe-label {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #1e3a8a;
+        }
+
+        .vibe-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vibe-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 20px;
+            padding: 5px 13px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .vibe-btn:hover {
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .vibe-btn.active {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        /* Divider Line */
+        .section-divider {
+            width: 100%;
+            border: none;
+            border-top: 2px solid #93c5fd;
+            margin: 0 0 25px 0;
+        }
+
+        /* Interactive Area */
+        .interactive-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 20px 28px;
+            margin-bottom: 32px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            background-image: radial-gradient(#bfdbfe 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+        }
+
+        .cool-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cool-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border: 2px solid #93c5fd;
+            padding: 14px 38px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            outline: none;
+        }
+
+        .cool-btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.35);
+            transform: rotate(25deg);
+            transition: left 0.45s ease;
+        }
+
+        .cool-btn:hover::after {
+            left: 130%;
+        }
+
+        .cool-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+        }
+
+        .cool-btn:active {
+            transform: scale(0.94);
+        }
+
+        .cool-count {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+
+        /* Edited Pixel Cats (Cuddled Duo Left + Fluffy Ragdoll Right) */
+        .cat-sprite {
+            height: 92px;
+            width: auto;
+            image-rendering: pixelated;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 6px rgba(30, 58, 138, 0.18));
+            transition: transform 0.15s ease;
+            animation: float-cat 2.2s infinite alternate ease-in-out;
+        }
+
+        .cat-sprite:hover {
+            filter: drop-shadow(0 6px 10px rgba(59, 130, 246, 0.35));
+        }
+
+        .cat-sprite:active {
+            transform: scale(0.92) !important;
+        }
+
+        .cat-sprite.right {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes float-cat {
+            from { transform: translateY(0); }
+            to { transform: translateY(-6px); }
+        }
+
+        .meow-pop {
+            position: fixed;
+            pointer-events: none;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #ffffff;
+            border: 1.5px solid #3b82f6;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            box-shadow: 0 3px 8px rgba(59, 130, 246, 0.2);
+            animation: pop-up 1s ease-out forwards;
+            z-index: 99;
+        }
+
+        @keyframes pop-up {
+            0% { opacity: 1; transform: translateY(0) scale(0.9); }
+            100% { opacity: 0; transform: translateY(-40px) scale(1.08); }
+        }
+
+        /* Drag Fish to New Cat Area */
+        .fish-cat-box {
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin-bottom: 32px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .fish-tray {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 14px;
+            padding: 10px 16px;
+        }
+
+        .fish-sprite {
+            width: 56px;
+            height: 36px;
+            image-rendering: pixelated;
+            cursor: grab;
+            touch-action: none;
+            filter: drop-shadow(0 3px 6px rgba(30, 58, 138, 0.18));
+            transition: transform 0.15s ease;
+        }
+
+        .fish-sprite:hover {
+            transform: scale(1.08);
+        }
+
+        .fish-sprite.dragging {
+            position: fixed;
+            z-index: 120;
+            cursor: grabbing;
+            transform: scale(1.15) rotate(-8deg);
+            pointer-events: none;
+        }
+
+        .new-cat-dropzone {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #ffffff;
+            border: 2px dashed #93c5fd;
+            border-radius: 14px;
+            padding: 10px 18px;
+            min-width: 240px;
+            justify-content: center;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .new-cat-dropzone.over {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .new-cat-sprite {
+            height: 76px;
+            width: auto;
+            image-rendering: pixelated;
+            animation: float-cat 2.2s infinite alternate ease-in-out;
+        }
+
+        .new-cat-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-start;
+        }
+
+        .new-cat-status {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .next-cat-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #3b82f6;
+            border: none;
+            border-radius: 10px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .next-cat-btn:hover {
+            background: #2563eb;
+        }
+
+        /* Mini Cat Chess */
+        .mini-chess-box {
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 18px 24px;
+            margin-bottom: 32px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mini-chess-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mini-chess-status {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .mini-chess-reset {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #3b82f6;
+            border: none;
+            border-radius: 10px;
+            padding: 5px 12px;
+            cursor: pointer;
+        }
+
+        .mini-chess-reset:hover {
+            background: #2563eb;
+        }
+
+        .mini-chess-board {
+            display: grid;
+            grid-template-columns: repeat(4, 58px);
+            grid-template-rows: repeat(4, 58px);
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+            overflow: hidden;
+            align-self: center;
+        }
+
+        .chess-cell {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chess-cell.light {
+            background: #ffffff;
+        }
+
+        .chess-cell.dark {
+            background: #dbeafe;
+        }
+
+        .chess-cell.selected {
+            outline: 3px solid #2563eb;
+            outline-offset: -3px;
+            background: #bfdbfe;
+        }
+
+        .chess-cell.valid-move::after {
+            content: "";
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.45);
+        }
+
+        /* No-Login Comment Section */
+        .comments-box {
+            width: 100%;
+            background: #f0f7ff;
+            border: 2.5px solid #3b82f6;
+            border-radius: 16px;
+            padding: 22px;
+            box-sizing: border-box;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .comment-row-top {
+            display: flex;
+            gap: 10px;
+        }
+
+        .comment-input, .comment-textarea {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: #1e3a8a;
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 12px;
+            padding: 10px 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .comment-input:focus, .comment-textarea:focus {
+            border-color: #3b82f6;
+        }
+
+        .comment-input {
+            flex: 1;
+        }
+
+        .comment-textarea {
+            width: 100%;
+            min-height: 68px;
+            resize: vertical;
+        }
+
+        .post-btn {
+            background: #3b82f6;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .post-btn:hover {
+            background: #2563eb;
+        }
+
+        .post-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 280px;
+            overflow-y: auto;
+            user-select: text;
+        }
+
+        .comment-item {
+            background: #ffffff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 4px;
+        }
+
+        .comment-text {
+            font-size: 0.98rem;
+            color: #1e3a8a;
+            word-break: break-word;
+        }
+
+        .empty-comments {
+            font-size: 0.95rem;
+            color: #60a5fa;
+            font-weight: 700;
+            text-align: center;
+            padding: 8px 0;
+        }
+
+        .mp-wrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mp-discs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 10px;
+        }
+
+        .mp-disc-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 6px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .mp-disc-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .mp-disc-btn.active {
+            background: var(--mood-bg);
+            border-color: var(--mood-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .mp-disc {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: conic-gradient(var(--mood-color) 0deg 95deg, #1e293b 95deg 185deg, var(--mood-color) 185deg 275deg, #334155 275deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--mood-color);
+        }
+
+        .mp-disc::after {
+            content: "";
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid var(--mood-color);
+        }
+
+        .mp-disc-btn.active .mp-disc {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        .mp-disc-name {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .mp-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1.5px solid #93c5fd;
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+
+        .mp-toggle {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #3b82f6;
+            border: none;
+            border-radius: 8px;
+            padding: 4px 10px;
+            cursor: pointer;
+        }
+
+        .mp-toggle:hover {
+            background: #2563eb;
+        }
+
+        .mp-scrub {
+            flex: 1;
+            height: 6px;
+            cursor: pointer;
+            accent-color: #3b82f6;
+        }
+
+        .mp-now {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slim Header -->
+    <div class="hero-header">
+        <h1 class="hero-title">
+            <span class="flower-icon">✿</span>
+            AYA
+            <span class="flower-icon">✿</span>
+        </h1>
+    </div>
+
+    <!-- Main Left-Aligned Content -->
+    <div class="main-container">
+        <h2>abt-aya:</h2>
+        <div class="bio-box">
+            <!-- Top Basics Grid -->
+            <div class="basics-grid">
+                <div class="bio-row">
+                    <span class="bio-label">✿ name:</span>
+                    <div class="bio-space">Aya</div>
+                </div>
+                <div class="bio-row">
+                    <span class="bio-label">✿ nickname:</span>
+                    <div class="bio-space">
+                        <span class="nick-zombie">zombie</span>
+                        <span class="nick-avastar">ava★</span>
+                    </div>
+                </div>
+                <div class="bio-row">
+                    <span class="bio-label">✿ age / bday:</span>
+                    <div class="bio-space">19</div>
+                </div>
+                <div class="bio-row">
+                    <span class="bio-label">✿ height:</span>
+                    <div class="bio-space"></div>
+                </div>
+                <div class="bio-row">
+                    <span class="bio-label">✿ fav color:</span>
+                    <div class="bio-space">blue</div>
+                </div>
+                <div class="bio-row">
+                    <span class="bio-label">✿ mbti / zodiac:</span>
+                    <div class="bio-space"></div>
+                </div>
             </div>
+
+            <!-- Longer Third-Person Rows -->
+            <div class="bio-row">
+                <span class="bio-label">✿ about aya:</span>
+                <div class="bio-space"></div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ occupation:</span>
+                <div class="bio-space">student</div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ hobbies:</span>
+                <div class="bio-space">
+                    <span class="hobby-chip hobby-drawing">drawing</span>
+                    <span class="hobby-chip hobby-photography">photography</span>
+                    <span class="hobby-chip hobby-nature">nature lover</span>
+                    <span class="hobby-chip hobby-reading">reading books</span>
+                </div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ loves:</span>
+                <div class="bio-space">cats</div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ current obsession:</span>
+                <div class="bio-space">Patrick Jane (The Mentalist)</div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ currently listening to:</span>
+                <div class="bio-space">
+                    <div class="mp-wrap">
+                        <div class="mp-discs" id="mpDiscs"></div>
+                        <div class="mp-bar">
+                            <button type="button" class="mp-toggle" id="mpToggle">play</button>
+                            <input type="range" class="mp-scrub" id="mpScrub" min="0" max="1000" value="0" step="1">
+                            <span class="mp-now" id="mpNow">pick a disc</span>
+                        </div>
+                        <audio id="mpAudio" preload="metadata"></audio>
+                    </div>
+                </div>
+            </div>
+            <div class="bio-row">
+                <span class="bio-label">✿ notes:</span>
+                <div class="bio-space"></div>
+            </div>
+        </div>
+
+        <!-- Mood / Vibe Switcher -->
+        <div class="vibe-bar">
+            <span class="vibe-label">✿ current mood: <span id="vibeStatus">cozy blue</span></span>
+            <div class="vibe-buttons">
+                <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', '#ffffff', '#f0f7ff', this)">cozy blue</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', '#f0f9ff', '#e0f2fe', this)">mentalist tea</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('cat nap', '#eff6ff', '#dbeafe', this)">cat nap</button>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Interactive Area with Both Edited Cat Groups -->
+        <div class="interactive-area">
+            <!-- Left: Edited Cuddled Tabby & Cream Cat Duo (Blue-Tinted Palette) -->
+            <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28" shape-rendering="crispEdges">
+                <!-- Left Tabby Outline -->
+                <path fill="#2d3748" d="M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z"/>
+                <!-- Tabby Fur & Stripes -->
+                <path fill="#7c6f64" d="M8 5h1v1h4V5h1v13H7V7h1V5z"/>
+                <path fill="#a89984" d="M9 6h4v4H9V6zm0 6h4v5H9v-5z"/>
+                <!-- Cute Ginger Patch on Face & Chest -->
+                <path fill="#f6ad55" d="M11 6h3v3h-3V6zm-2 6h3v3H9v-3z"/>
+                <!-- Tabby Tail -->
+                <path fill="#7c6f64" d="M3 12h1v3h2v2H3v-5z"/>
+                <!-- Happy Squint Eyes & Smile -->
+                <path fill="#1a202c" d="M9 7h2v1H9V7zm3 0h2v1h-2V7zm-2 2h3v1h-3V9z"/>
+
+                <!-- Right Cream/Blue-Point Cat Outline -->
+                <path fill="#4a5568" d="M16 1h1v2h1v1h4V3h1V1h1v5h1v8h2v-2h2v1h1v5h-1v1H16V1z"/>
+                <!-- Cream Fur -->
+                <path fill="#edf2f7" d="M17 4h1v1h4V4h1v14h-6V4z"/>
+                <path fill="#cbd5e0" d="M18 5h4v3h-4V5zm1 8h4v5h-4v-5z"/>
+                <!-- Blue-Grey Tail -->
+                <path fill="#64748b" d="M24 13h4v4h-4v-4z"/>
+                <!-- Happy Squint Eyes & Smile -->
+                <path fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6zm-2 2h3v1h-3V8z"/>
+                <!-- Tiny Blue Ribbon Bow -->
+                <path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
+            </svg>
+
+            <!-- Upgraded Cool Button + Counter -->
+            <div class="cool-wrapper">
+                <button class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
+                <span class="cool-count" id="coolCount">clicked 0 times</span>
+            </div>
+
+            <!-- Right: Edited Fluffy Blue-Eyed Ragdoll Cat (With Blue Bow) -->
+            <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28" shape-rendering="crispEdges">
+                <!-- Dark Outline -->
+                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
+                <!-- Fluffy Cream Body -->
+                <path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
+                <path fill="#cbd5e1" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
+                <!-- Seal/Blue-Grey Face Mask, Ears & Paws -->
+                <path fill="#475569" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm-7 3h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z"/>
+                <!-- Bright Blue Ragdoll Eyes -->
+                <path fill="#3b82f6" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
+                <path fill="#93c5fd" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>
+                <!-- Fluffy Blue-Grey Tail -->
+                <path fill="#64748b" d="M21 14h4v6h-4v-6z"/>
+                <path fill="#94a3b8" d="M22 15h2v4h-2v-4z"/>
+                <!-- Tiny Blue Collar Bow -->
+                <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
+                <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
+            </svg>
+        </div>
+
+        <!-- Drag Fish to a New Cat -->
+        <div class="fish-cat-box">
+            <div class="fish-tray">
+                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" shape-rendering="crispEdges" title="drag me to the cat!">
+                    <path fill="#1e3a8a" d="M18 3h2v2h2v4h-2v2h-2V9h-1v1h-2v1H7v-1H5V9H3V8H1V6h2V5h2V4h2V3h8v1h2V3z"/>
+                    <path fill="#60a5fa" d="M7 4h8v1h2v4h-2v1H7V9H5V5h2V4z"/>
+                    <path fill="#93c5fd" d="M8 5h6v1H8V5z"/>
+                    <path fill="#3b82f6" d="M18 5h2v4h-2V5z"/>
+                    <path fill="#ffffff" d="M5 6h1v1H5V6z"/>
+                </svg>
+                <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
+            </div>
+
+            <div id="newCatDropzone" class="new-cat-dropzone">
+                <svg id="newCatSvg" class="new-cat-sprite" viewBox="0 0 28 28" shape-rendering="crispEdges"></svg>
+                <div class="new-cat-meta">
+                    <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
+                    <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini 4x4 Cat Chess -->
+        <div class="mini-chess-box">
+            <div class="mini-chess-top">
+                <span id="miniChessStatus" class="mini-chess-status">✿ mini cat chess: capture bot's 🐱!</span>
+                <button type="button" class="mini-chess-reset" onclick="resetMiniChess()">restart ✿</button>
+            </div>
+            <div id="miniChessBoard" class="mini-chess-board"></div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- No-Login Comment Section -->
+        <h2>leave a note for aya:</h2>
+        <div class="comments-box">
+            <form class="comment-form" onsubmit="addComment(event)">
+                <div class="comment-row-top">
+                    <input type="text" id="commentName" class="comment-input" placeholder="your name (optional)" maxlength="25">
+                    <button type="submit" id="postBtn" class="post-btn">post ✿</button>
+                </div>
+                <textarea id="commentText" class="comment-textarea" placeholder="write something nice..." maxlength="250" required></textarea>
+            </form>
+            <div class="comment-list" id="commentList"></div>
+        </div>
+    </div>
+
+    <script>
+        let clicks = Number(localStorage.getItem('aya_cool_clicks') || 0);
+        const countEl = document.getElementById('coolCount');
+        countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
+
+        function setVibe(label, bgColor, boxColor, btnEl) {
+            document.getElementById('vibeStatus').textContent = label;
+            document.body.style.backgroundColor = bgColor;
+            document.querySelectorAll('.bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .mini-chess-box, .comments-box').forEach(el => {
+                el.style.backgroundColor = boxColor;
+            });
+            document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
+
+        function triggerConfetti() {
+            clicks++;
+            localStorage.setItem('aya_cool_clicks', clicks);
+            countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
+
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.7 },
+                colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#1e3a8a', '#ffffff']
+            });
+        }
+
+        function petCat(e, which) {
+            const lines = which === 'duo'
+                ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!']
+                : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
+
+            const pop = document.createElement('div');
+            pop.className = 'meow-pop';
+            pop.textContent = lines[Math.floor(Math.random() * lines.length)];
+            pop.style.left = (e.clientX - 25) + 'px';
+            pop.style.top = (e.clientY - 25) + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 1000);
+        }
+
+        // Draggable fish + new cat spawner
+        const catStyles = [
+            { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
+            { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' },
+            { body: '#e0e7ff', shade: '#a5b4fc', trim: '#4f46e5', eye: '#1e3a8a' }
+        ];
+        let catIndex = 0;
+        let catFed = false;
+
+        const newCatSvg = document.getElementById('newCatSvg');
+        const newCatStatus = document.getElementById('newCatStatus');
+        const dropzone = document.getElementById('newCatDropzone');
+        const fishEl = document.getElementById('draggableFish');
+
+        function renderNewCat(happy = false) {
+            const c = catStyles[catIndex % catStyles.length];
+            const eyes = happy
+                ? `<path fill="${c.eye}" d="M9 8h2v1H9V8zm5 0h2v1h-2V8z"/>`
+                : `<path fill="${c.eye}" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>`;
+            newCatSvg.innerHTML = `
+                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
+                <path fill="${c.body}" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
+                <path fill="${c.shade}" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
+                <path fill="${c.trim}" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm21 14h4v6h-4v-6z"/>
+                <path fill="${c.trim}" d="M21 14h4v6h-4v-6z"/>
+                ${eyes}
+                <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
+            `;
+        }
+
+        function spawnNewCat() {
+            catIndex++;
+            catFed = false;
+            newCatStatus.textContent = 'drop fish on new cat!';
+            renderNewCat(false);
+        }
+
+        function showCatPopup(x, y, text) {
+            const pop = document.createElement('div');
+            pop.className = 'meow-pop';
+            pop.textContent = text;
+            pop.style.left = (x - 25) + 'px';
+            pop.style.top = (y - 25) + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 1000);
+        }
+
+        let isDragging = false;
+
+        fishEl.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            fishEl.setPointerCapture(e.pointerId);
+            fishEl.classList.add('dragging');
+            moveFish(e.clientX, e.clientY);
+        });
+
+        fishEl.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            moveFish(e.clientX, e.clientY);
+            const rect = dropzone.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                           e.clientY >= rect.top && e.clientY <= rect.bottom;
+            dropzone.classList.toggle('over', inside);
+        });
+
+        fishEl.addEventListener('pointerup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            fishEl.classList.remove('dragging');
+            fishEl.style.left = '';
+            fishEl.style.top = '';
+            dropzone.classList.remove('over');
+
+            const rect = dropzone.getBoundingClientRect();
+            const droppedOnCat = e.clientX >= rect.left && e.clientX <= rect.right &&
+                                 e.clientY >= rect.top && e.clientY <= rect.bottom;
+
+            if (droppedOnCat) {
+                catFed = true;
+                renderNewCat(true);
+                newCatStatus.textContent = 'yum! happy cat ✿';
+                showCatPopup(e.clientX, e.clientY, 'nom nom! ♡');
+            }
+        });
+
+        function moveFish(x, y) {
+            fishEl.style.left = (x - 28) + 'px';
+            fishEl.style.top = (y - 18) + 'px';
+        }
+
+        renderNewCat(false);
+
+        // Simple 4x4 Cat Chess against a cat bot
+        // Pieces: 'RK' (rook), 'KT' (knight), 'CT' (king cat)
+        const chessBoardEl = document.getElementById('miniChessBoard');
+        const chessStatusEl = document.getElementById('miniChessStatus');
+        const pieceIcons = {
+            p_RK: '♖', p_KT: '♘', p_CT: '🐱',
+            b_RK: '♜', b_KT: '♞', b_CT: '😾'
+        };
+        let chessGrid = [];
+        let selectedChess = null;
+        let chessGameOver = false;
+
+        function initChessGrid() {
+            return [
+                ['b_RK', 'b_KT', 'b_CT', 'b_RK'],
+                [null, null, null, null],
+                [null, null, null, null],
+                ['p_RK', 'p_KT', 'p_CT', 'p_RK']
+            ];
+        }
+
+        function getChessMoves(r, c, grid) {
+            const piece = grid[r][c];
+            if (!piece) return [];
+            const side = piece[0];
+            const type = piece.slice(2);
+            const moves = [];
+
+            const canLand = (nr, nc) => {
+                if (nr < 0 || nr >= 4 || nc < 0 || nc >= 4) return false;
+                const target = grid[nr][nc];
+                return !target || target[0] !== side;
+            };
+
+            if (type === 'RK') {
+                const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+                for (const [dr, dc] of dirs) {
+                    let nr = r + dr, nc = c + dc;
+                    while (nr >= 0 && nr < 4 && nc >= 0 && nc < 4) {
+                        if (!grid[nr][nc]) {
+                            moves.push([nr, nc]);
+                        } else {
+                            if (grid[nr][nc][0] !== side) moves.push([nr, nc]);
+                            break;
+                        }
+                        nr += dr; nc += dc;
+                    }
+                }
+            } else if (type === 'KT') {
+                const jumps = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+                for (const [dr, dc] of jumps) {
+                    const nr = r + dr, nc = c + dc;
+                    if (canLand(nr, nc)) moves.push([nr, nc]);
+                }
+            } else if (type === 'CT') {
+                for (let dr = -1; dr <= 1; dr++) {
+                    for (let dc = -1; dc <= 1; dc++) {
+                        if (dr === 0 && dc === 0) continue;
+                        const nr = r + dr, nc = c + dc;
+                        if (canLand(nr, nc)) moves.push([nr, nc]);
+                    }
+                }
+            }
+            return moves;
+        }
+
+        function renderMiniChess() {
+            const validList = selectedChess ? getChessMoves(selectedChess.r, selectedChess.c, chessGrid) : [];
+            chessBoardEl.innerHTML = '';
+            for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 4; c++) {
+                    const cell = document.createElement('div');
+                    const isDark = (r + c) % 2 === 1;
+                    cell.className = `chess-cell ${isDark ? 'dark' : 'light'}`;
+                    if (selectedChess && selectedChess.r === r && selectedChess.c === c) {
+                        cell.classList.add('selected');
+                    }
+                    if (validList.some(([vr, vc]) => vr === r && vc === c)) {
+                        cell.classList.add('valid-move');
+                    }
+                    const p = chessGrid[r][c];
+                    if (p) cell.textContent = pieceIcons[p];
+                    cell.onclick = () => handleChessClick(r, c);
+                    chessBoardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function handleChessClick(r, c) {
+            if (chessGameOver) return;
+            const piece = chessGrid[r][c];
+
+            if (selectedChess) {
+                const moves = getChessMoves(selectedChess.r, selectedChess.c, chessGrid);
+                if (moves.some(([mr, mc]) => mr === r && mc === c)) {
+                    const captured = chessGrid[r][c];
+                    chessGrid[r][c] = chessGrid[selectedChess.r][selectedChess.c];
+                    chessGrid[selectedChess.r][selectedChess.c] = null;
+                    selectedChess = null;
+
+                    if (captured === 'b_CT') {
+                        chessGameOver = true;
+                        chessStatusEl.textContent = 'you beat cat bot! meow~ ✿';
+                        renderMiniChess();
+                        return;
+                    }
+
+                    renderMiniChess();
+                    chessStatusEl.textContent = 'cat bot is thinking...';
+                    setTimeout(botChessMove, 260);
+                    return;
+                }
+            }
+
+            if (piece && piece.startsWith('p_')) {
+                selectedChess = { r, c };
+            } else {
+                selectedChess = null;
+            }
+            renderMiniChess();
+        }
+
+        function botChessMove() {
+            if (chessGameOver) return;
+            const allMoves = [];
+            for (let r = 0; r < 4; r++) {
+                for (let c = 0; c < 4; c++) {
+                    if (chessGrid[r][c] && chessGrid[r][c].startsWith('b_')) {
+                        for (const [nr, nc] of getChessMoves(r, c, chessGrid)) {
+                            const target = chessGrid[nr][nc];
+                            const score = target === 'p_CT' ? 100 : (target ? 20 : Math.random() * 5);
+                            allMoves.push({ r, c, nr, nc, score, target });
+                        }
+                    }
+                }
+            }
+
+            if (allMoves.length === 0) {
+                chessGameOver = true;
+                chessStatusEl.textContent = 'cat bot out of moves — you win! ✿';
+                return;
+            }
+
+            allMoves.sort((a, b) => b.score - a.score);
+            const pick = allMoves[0];
+            chessGrid[pick.nr][pick.nc] = chessGrid[pick.r][pick.c];
+            chessGrid[pick.r][pick.c] = null;
+
+            if (pick.target === 'p_CT') {
+                chessGameOver = true;
+                chessStatusEl.textContent = 'cat bot got your 🐱! try again~';
+            } else {
+                chessStatusEl.textContent = 'your turn! move a piece ✿';
+            }
+            renderMiniChess();
+        }
+
+        function resetMiniChess() {
+            chessGrid = initChessGrid();
+            selectedChess = null;
+            chessGameOver = false;
+            chessStatusEl.textContent = "✿ mini cat chess: capture bot's 😾!";
+            renderMiniChess();
+        }
+
+        chessGrid = initChessGrid();
+        renderMiniChess();
+
+        // Shared KV guestbook comments
+        const commentList = document.getElementById('commentList');
+        const postBtn = document.getElementById('postBtn');
+        let comments = [];
+
+        function renderComments() {
+            if (comments.length === 0) {
+                commentList.innerHTML = '<div class="empty-comments">no notes yet — be the first! ✿</div>';
+                return;
+            }
+            commentList.innerHTML = comments.map(c => `
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span>✿ ${escapeHTML(c.name || 'anon')}</span>
+                        <span>${escapeHTML(c.date || '')}</span>
+                    </div>
+                    <div class="comment-text">${escapeHTML(c.text)}</div>
+                </div>
+            `).join('');
+        }
+
+        async function loadComments() {
+            commentList.innerHTML = '<div class="empty-comments">loading notes... ✿</div>';
+            try {
+                const res = await fetch('/api/notes');
+                if (!res.ok) throw new Error('Failed to load notes');
+                comments = await res.json();
+            } catch (err) {
+                comments = [];
+            }
+            renderComments();
+        }
+
+        async function addComment(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('commentName');
+            const textInput = document.getElementById('commentText');
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            postBtn.disabled = true;
+            try {
+                const res = await fetch('/api/notes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: nameInput.value.trim() || 'anon',
+                        text
+                    })
+                });
+                if (!res.ok) throw new Error('Failed to post note');
+                const savedNote = await res.json();
+                comments.unshift(savedNote);
+                textInput.value = '';
+                renderComments();
+            } catch (err) {
+                alert('Could not post note right now. Please try again!');
+            } finally {
+                postBtn.disabled = false;
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        loadComments();
+
+        const mpTracks = [
+            { title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" },
+            { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" },
+            { title: "Coldplay - Adventure Of A Lifetime", src: "Coldplay - Adventure Of A Lifetime (Lyrics).mp3", color: "#f59e0b", bg: "#fffbeb" },
+            { title: "Alyssa Grace - bloodstream", src: "Alyssa Grace - bloodstream (Lyrics).mp3", color: "#0ea5e9", bg: "#f0f9ff" }
+        ];
+        const mpAudio = document.getElementById("mpAudio");
+        const mpDiscs = document.getElementById("mpDiscs");
+        const mpToggle = document.getElementById("mpToggle");
+        const mpScrub = document.getElementById("mpScrub");
+        const mpNow = document.getElementById("mpNow");
+        let mpIdx = 0;
+        let isSeeking = false;
+
+        mpTracks.forEach((t, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mp-disc-btn";
+            btn.style.setProperty("--mood-color", t.color);
+            btn.style.setProperty("--mood-bg", t.bg);
+            btn.innerHTML = `<span class="mp-disc"></span><span class="mp-disc-name">${escapeHTML(t.title)}</span>`;
+            btn.onclick = () => selectMp(idx, true);
+            mpDiscs.appendChild(btn);
+        });
+
+        function highlightDisc() {
+            [...mpDiscs.children].forEach((el, i) => el.classList.toggle("active", i === mpIdx));
+            mpNow.textContent = mpTracks[mpIdx].title;
+            mpScrub.style.accentColor = mpTracks[mpIdx].color;
+        }
+
+        function selectMp(idx, autoplay) {
+            mpIdx = (idx + mpTracks.length) % mpTracks.length;
+            mpAudio.src = mpTracks[mpIdx].src;
+            mpScrub.value = 0;
+            highlightDisc();
+            if (autoplay) {
+                mpAudio.play().catch(() => {});
+            } else {
+                mpToggle.textContent = "play";
+            }
+        }
+
+        mpToggle.onclick = () => (mpAudio.paused ? mpAudio.play().catch(() => {}) : mpAudio.pause());
+        mpAudio.onplay = () => { mpToggle.textContent = "pause"; highlightDisc(); };
+        mpAudio.onpause = () => { mpToggle.textContent = "play"; };
+        mpAudio.ontimeupdate = () => {
+            if (!isSeeking && mpAudio.duration) {
+                mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000);
+            }
+        };
+        mpScrub.onpointerdown = () => { isSeeking = true; };
+        mpScrub.oninput = () => {
+            if (mpAudio.duration) {
+                mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration;
+            }
+        };
+        function endSeek() {
+            if (!isSeeking) return;
+            if (mpAudio.duration) {
+                mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration;
+            }
+            isSeeking = false;
+        }
+        mpScrub.onpointerup = endSeek;
+        mpScrub.onchange = endSeek;
+        mpAudio.onended = () => selectMp(mpIdx + 1, true);
+        selectMp(0, false);
+    </script>
+</body>
+</html>
         </div>
 
         <hr class="section-divider">
