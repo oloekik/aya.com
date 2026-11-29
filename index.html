@@ -1698,6 +1698,167 @@
         mpScrub.onchange = endSeek;
         mpAudio.onended = () => selectMp(mpIdx + 1, true);
         selectMp(0, false);
+        // Butterfly Gacha & Vault (100 Pixel Butterflies)
+const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_v1';
+const RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
+const RARITY_WEIGHTS = [
+  { rarity: 'common', weight: 52 },
+  { rarity: 'rare', weight: 25 },
+  { rarity: 'epic', weight: 13 },
+  { rarity: 'legendary', weight: 7 },
+  { rarity: 'mythic', weight: 3 }
+];
+
+const WING_PALETTES = [
+  ['#60a5fa', '#1d4ed8', '#dbeafe'],
+  ['#f472b6', '#be185d', '#fce7f3'],
+  ['#a78bfa', '#6d28d9', '#ede9fe'],
+  ['#34d399', '#047857', '#d1fae5'],
+  ['#fbbf24', '#b45309', '#fef3c7'],
+  ['#38bdf8', '#0369a1', '#e0f2fe'],
+  ['#fb7185', '#be123c', '#ffe4e6'],
+  ['#2dd4bf', '#0f766e', '#ccfbf1']
+];
+
+const BUTTERFLY_NAMES = [
+  'Dewdrop Morpho', 'Pebble Skipper', 'Cloud Flitter', 'Mossy Wing', 'Breeze Dart',
+  'Petal Drift', 'Soft Fern', 'Puddle Hopper', 'Dusk Mothlet', 'Mist Skimmer',
+  'Clover Spot', 'Lilac Flicker', 'Sunbeam Dust', 'Acorn Wing', 'Willow Glider',
+  'Raindrop Pearl', 'Honeycomb Spark', 'Thistle Lace', 'Cinder Flit', 'Bramble Gem',
+  'Seafoam Swirl', 'Lavender Puff', 'Amber Speck', 'Frost Whisper', 'Meadow Charm',
+  'Starlight Fritillary', 'Cobalt Swallowtail', 'Rose Quartz Wing', 'Velvet Luna', 'Prism Monarch',
+  'Sapphire Admiral', 'Coral Hairstreak', 'Jade Empress', 'Violet Zephyr', 'Honey Opal',
+  'Glacier Blue', 'Peach Blossom', 'Indigo Sprite', 'Mint Dew', 'Twilight Ribbon',
+  'Moonlit Tiger', 'Gilded Atlas', 'Amethyst Morpho', 'Solar Flarewing', 'Aurora Glider',
+  'Crimson Sultan', 'Opaline Leafwing', 'Starry Peacock', 'Celestial Skipper', 'Velvet Dusk',
+  'Crown Jewelwing', 'Sunburst Monarch', 'Frostfire Swallowtail', 'Astral Silk', 'Golden Reverie',
+  'Nebula Clipper', 'Emerald Sovereign', 'Royal Prism', 'Dawn Chorus', 'Starfall Baron',
+  'Aetheria Crown', 'Infinity Gossamer', 'Dreamweaver Wing', 'Voidstar Morpho', 'Sovereign of Bloom'
+];
+
+const BUTTERFLIES = Array.from({ length: 100 }, (_, i) => {
+  const id = i + 1;
+  let rarity = 'common';
+  if (id > 95) rarity = 'mythic';
+  else if (id > 85) rarity = 'legendary';
+  else if (id > 65) rarity = 'epic';
+  else if (id > 35) rarity = 'rare';
+
+  const palette = WING_PALETTES[i % WING_PALETTES.length];
+  const baseName = BUTTERFLY_NAMES[i % BUTTERFLY_NAMES.length];
+  const name = i < BUTTERFLY_NAMES.length ? baseName : `${baseName} #${id}`;
+  return { id, name, rarity, palette };
+});
+
+let caughtButterflies = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(BUTTERFLY_STORAGE_KEY) || '[]');
+    return Array.isArray(raw) ? raw.filter(n => typeof n === 'number' && n >= 1 && n <= 100) : [];
+  } catch {
+    return [];
+  }
+})();
+
+function saveCaughtButterflies() {
+  localStorage.setItem(BUTTERFLY_STORAGE_KEY, JSON.stringify(caughtButterflies));
+}
+
+function renderButterflySvg(b) {
+  const [mainColor, shadeColor, highlightColor] = b.palette;
+  return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <path fill="${shadeColor}" d="M2 3h4v4H2V3zm8 0h4v4h-4V3zM3 8h3v4H3V8zm7 0h3v4h-3V8z"/>
+    <path fill="${mainColor}" d="M3 4h3v2H3V4zm7 0h3v2h-3V4zM4 8h2v3H4V8zm6 0h2v3h-2V8z"/>
+    <path fill="${highlightColor}" d="M4 4h1v1H4V4zm7 0h1v1h-1V4z"/>
+    <path fill="#1e293b" d="M7 3h1v1H7V3zm1 0h1v1H8V3zM7 4h2v9H7V4zM6 2h1v1H6V2zm3 0h1v1H9V2z"/>
+  </svg>`;
+}
+
+function rollOneButterfly() {
+  const totalWeight = RARITY_WEIGHTS.reduce((sum, item) => sum + item.weight, 0);
+  let r = Math.random() * totalWeight;
+  let chosenRarity = 'common';
+  for (const item of RARITY_WEIGHTS) {
+    r -= item.weight;
+    if (r <= 0) {
+      chosenRarity = item.rarity;
+      break;
+    }
+  }
+  const pool = BUTTERFLIES.filter(b => b.rarity === chosenRarity);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function updateButterflyCounter() {
+  const countEl = document.getElementById('butterflyCount');
+  if (countEl) {
+    countEl.textContent = `${caughtButterflies.length} / 100 collected`;
+  }
+}
+
+function pullButterfly(count) {
+  const stage = document.getElementById('butterflyPullStage');
+  if (!stage) return;
+  const pulls = [];
+  for (let i = 0; i < count; i++) {
+    const b = rollOneButterfly();
+    pulls.push(b);
+    if (!caughtButterflies.includes(b.id)) {
+      caughtButterflies.push(b.id);
+    }
+  }
+  saveCaughtButterflies();
+  updateButterflyCounter();
+
+  stage.innerHTML = pulls.map(b => `
+    <div class="butterfly-card">
+      ${renderButterflySvg(b)}
+      <div class="butterfly-name">${escapeHTML(b.name)}</div>
+      <div class="butterfly-rarity rarity-${b.rarity}">${b.rarity}</div>
+    </div>
+  `).join('');
+
+  const vaultPanel = document.getElementById('butterflyVaultPanel');
+  if (vaultPanel && !vaultPanel.hidden) {
+    renderButterflyVault();
+  }
+}
+
+function renderButterflyVault() {
+  const listEl = document.getElementById('butterflyVaultList');
+  if (!listEl) return;
+
+  const sorted = caughtButterflies
+    .map(id => BUTTERFLIES.find(b => b.id === id))
+    .filter(Boolean)
+    .sort((a, b) => {
+      const diff = (RARITY_ORDER[b.rarity] || 0) - (RARITY_ORDER[a.rarity] || 0);
+      return diff !== 0 ? diff : a.id - b.id;
+    });
+
+  if (sorted.length === 0) {
+    listEl.innerHTML = `<div class="butterfly-hint">no butterflies caught yet!</div>`;
+    return;
+  }
+
+  listEl.innerHTML = sorted.map(b => `
+    <div class="butterfly-card">
+      ${renderButterflySvg(b)}
+      <div class="butterfly-name">${escapeHTML(b.name)}</div>
+      <div class="butterfly-rarity rarity-${b.rarity}">${b.rarity}</div>
+    </div>
+  `).join('');
+}
+
+function toggleButterflyVault() {
+  const panel = document.getElementById('butterflyVaultPanel');
+  if (!panel) return;
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) {
+    renderButterflyVault();
+  }
+}
+
+updateButterflyCounter();
     </script>
 </body>
 </html>
