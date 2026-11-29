@@ -1046,7 +1046,39 @@
                 <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
             </svg>
         </div>
+<!-- Butterfly Gacha & Vault -->
+<div class="butterfly-box">
+  <div class="butterfly-top">
+    <div>
+      <div class="butterfly-title">✿ butterfly gacha</div>
+      <div class="butterfly-sub" id="butterflyCount">0 / 100 collected</div>
+    </div>
+    <button type="button" class="vault-open-btn" onclick="toggleButterflyVault()">
+      vault ✿
+    </button>
+  </div>
 
+  <div class="butterfly-pull-row">
+    <button type="button" class="pull-btn" onclick="pullButterfly(1)">
+      catch 1 ✿
+    </button>
+    <button type="button" class="pull-btn pull-btn-multi" onclick="pullButterfly(5)">
+      catch 5 ✿
+    </button>
+  </div>
+
+  <div id="butterflyPullStage" class="butterfly-pull-stage">
+    <span class="butterfly-hint">click catch to find pixel butterflies!</span>
+  </div>
+
+  <div id="butterflyVaultPanel" class="butterfly-vault-panel" hidden>
+    <div class="butterfly-vault-header">
+      <span>✿ caught butterflies (rarest first)</span>
+      <button type="button" class="vault-close-btn" onclick="toggleButterflyVault()">✕</button>
+    </div>
+    <div id="butterflyVaultList" class="butterfly-vault-list"></div>
+  </div>
+</div>
         <!-- Drag Fish to a New Cat -->
         <div class="fish-cat-box">
             <div class="fish-tray">
