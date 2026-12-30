@@ -162,15 +162,18 @@
         .scene-photo-wrap {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 10;
+            min-height: 220px;
             background: #070611;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .scene-photo {
             width: 100%;
-            height: 100%;
+            height: auto;
+            max-height: 560px;
             display: block;
-            object-fit: cover;
-            object-position: center 22%;
+            object-fit: contain;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
         }
@@ -189,14 +192,15 @@
             font-family: 'Courier Prime', monospace;
             font-size: 0.92rem;
         }
+        .scene-photo-wrap.missing { min-height: 260px; }
         .scene-photo-wrap.missing .scene-photo { display: none; }
         .scene-photo-wrap.missing .photo-fallback { display: flex; }
         .gift-box-hit {
             position: absolute;
             right: 4%;
-            bottom: 18%;
+            bottom: 10%;
             width: 24%;
-            height: 22%;
+            height: 20%;
             background: transparent;
             border: 2px dashed rgba(253, 230, 138, 0.75);
             border-radius: 8px;
@@ -211,11 +215,7 @@
         }
         .top-showcase.open .scene-photo-wrap { display: none; }
         .top-showcase.open .gift-panel { display: flex; }
-        .flower-tabs {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
+        .flower-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
         .flower-tab {
             font-family: var(--font-main);
             font-size: 0.78rem;
@@ -227,18 +227,8 @@
             padding: 4px 10px;
             cursor: pointer;
         }
-        .flower-tab.active {
-            background: #a855f7;
-            color: #ffffff;
-            border-color: #fde68a;
-        }
-        .bouquet-canvas {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            display: block;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+        .flower-tab.active { background: #a855f7; color: #ffffff; border-color: #fde68a; }
+        .bouquet-canvas { width: 100%; aspect-ratio: 16 / 10; display: block; border-radius: 8px; cursor: pointer; }
 
         .vibe-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
         .vibe-label { font-weight: 700; font-size: 0.98rem; }
@@ -288,10 +278,7 @@
             0%, 100% { transform: translate(0px, 0px); }
             50% { transform: translate(2px, -3px); }
         }
-        .eyelid {
-            opacity: 0;
-            animation: cat-blink 4.8s steps(1, end) infinite;
-        }
+        .eyelid { opacity: 0; animation: cat-blink 4.8s steps(1, end) infinite; }
         .cat-sprite.right .eyelid { animation-delay: 2.1s; }
         @keyframes cat-blink {
             0%, 91%, 100% { opacity: 0; }
@@ -391,29 +378,13 @@
         .extra-square-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
         .meow-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .surprise-btn { font-family: var(--font-main); font-size: 0.92rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-        .surprise-stage {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-soft);
-            border-radius: var(--radius-card);
-            padding: 14px;
-            min-height: 92px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            position: relative;
-            overflow: hidden;
-        }
+        .surprise-stage { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 14px; min-height: 92px; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden; }
         .surprise-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 700; color: var(--accent); }
         .surprise-banner { font-weight: 700; font-size: 1.03rem; }
         .surprise-quote { font-size: 0.92rem; opacity: 0.95; line-height: 1.45; }
         .surprise-stamps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
         .surprise-stamp { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--surface-bg); border: 1px solid var(--border-soft); }
-        .sparkle-burst {
-            position: absolute;
-            pointer-events: none;
-            font-size: 0.95rem;
-            animation: burst-float 0.9s ease-out forwards;
-        }
+        .sparkle-burst { position: absolute; pointer-events: none; font-size: 0.95rem; animation: burst-float 0.9s ease-out forwards; }
         @keyframes burst-float {
             0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
             100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -36px)) scale(1.3); }
@@ -481,6 +452,50 @@
             </div>
         </section>
 
+        <h2>abt-aya:</h2>
+        <div class="bio-box">
+            <div class="basics-grid">
+                <div class="bio-row"><span class="bio-label">✿ name:</span><div class="bio-space">Aya</div></div>
+                <div class="bio-row"><span class="bio-label">✿ nickname:</span><div class="bio-space"><span class="nick-zombie">zombie</span><span class="nick-avastar">ava★</span></div></div>
+                <div class="bio-row"><span class="bio-label">✿ age / bday:</span><div class="bio-space">19</div></div>
+                <div class="bio-row"><span class="bio-label">✿ height:</span><div class="bio-space">163</div></div>
+                <div class="bio-row"><span class="bio-label">✿ weight:</span><div class="bio-space">62 kg</div></div>
+                <div class="bio-row"><span class="bio-label">✿ fav color:</span><div class="bio-space">blue</div></div>
+                <div class="bio-row"><span class="bio-label">✿ mbti / zodiac:</span><div class="bio-space"></div></div>
+            </div>
+            <div class="bio-row"><span class="bio-label">✿ about aya:</span><div class="bio-space"></div></div>
+            <div class="bio-row"><span class="bio-label">✿ occupation:</span><div class="bio-space">student</div></div>
+            <div class="bio-row"><span class="bio-label">✿ hobbies:</span><div class="bio-space"><span class="hobby-chip hobby-drawing">drawing</span><span class="hobby-chip hobby-photography">photography</span><span class="hobby-chip hobby-nature">nature lover</span><span class="hobby-chip hobby-reading">reading books</span></div></div>
+            <div class="bio-row">
+                <span class="bio-label">✿ loves:</span>
+                <div class="bio-space" style="justify-content: space-between;">
+                    <span>cats</span>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
+                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                        <path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
+                        <path fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="bio-row"><span class="bio-label">✿ current obsession:</span><div class="bio-space">Patrick Jane (The Mentalist)</div></div>
+            <div class="bio-row">
+                <span class="bio-label">✿ currently listening to:</span>
+                <div class="bio-space">
+                    <div class="mp-wrap">
+                        <div class="mp-discs" id="mpDiscs"></div>
+                        <div class="mp-bar">
+                            <button type="button" class="mp-toggle" id="mpToggle">play</button>
+                            <input type="range" class="mp-scrub" id="mpScrub" min="0" max="1000" value="0" step="1">
+                            <span class="mp-now" id="mpNow">pick a disc</span>
+                        </div>
+                        <audio id="mpAudio" preload="metadata"></audio>
+                    </div>
+                </div>
+            </div>
+            <div class="bio-row"><span class="bio-label">✿ notes:</span><div class="bio-space"></div></div>
+        </div>
+
         <div class="interactive-area">
             <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28" shape-rendering="crispEdges">
                 <path fill="#2d3748" d="M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z"/>
@@ -535,50 +550,6 @@
                 <button type="button" class="vibe-btn" onclick="setVibe('crimson page', this)">crimson page</button>
                 <button type="button" class="vibe-btn" onclick="setVibe('new year', this)">new year ✦</button>
             </div>
-        </div>
-
-        <h2>abt-aya:</h2>
-        <div class="bio-box">
-            <div class="basics-grid">
-                <div class="bio-row"><span class="bio-label">✿ name:</span><div class="bio-space">Aya</div></div>
-                <div class="bio-row"><span class="bio-label">✿ nickname:</span><div class="bio-space"><span class="nick-zombie">zombie</span><span class="nick-avastar">ava★</span></div></div>
-                <div class="bio-row"><span class="bio-label">✿ age / bday:</span><div class="bio-space">19</div></div>
-                <div class="bio-row"><span class="bio-label">✿ height:</span><div class="bio-space">163</div></div>
-                <div class="bio-row"><span class="bio-label">✿ weight:</span><div class="bio-space">62 kg</div></div>
-                <div class="bio-row"><span class="bio-label">✿ fav color:</span><div class="bio-space">blue</div></div>
-                <div class="bio-row"><span class="bio-label">✿ mbti / zodiac:</span><div class="bio-space"></div></div>
-            </div>
-            <div class="bio-row"><span class="bio-label">✿ about aya:</span><div class="bio-space"></div></div>
-            <div class="bio-row"><span class="bio-label">✿ occupation:</span><div class="bio-space">student</div></div>
-            <div class="bio-row"><span class="bio-label">✿ hobbies:</span><div class="bio-space"><span class="hobby-chip hobby-drawing">drawing</span><span class="hobby-chip hobby-photography">photography</span><span class="hobby-chip hobby-nature">nature lover</span><span class="hobby-chip hobby-reading">reading books</span></div></div>
-            <div class="bio-row">
-                <span class="bio-label">✿ loves:</span>
-                <div class="bio-space" style="justify-content: space-between;">
-                    <span>cats</span>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
-                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
-                        <path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
-                        <path fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
-                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="bio-row"><span class="bio-label">✿ current obsession:</span><div class="bio-space">Patrick Jane (The Mentalist)</div></div>
-            <div class="bio-row">
-                <span class="bio-label">✿ currently listening to:</span>
-                <div class="bio-space">
-                    <div class="mp-wrap">
-                        <div class="mp-discs" id="mpDiscs"></div>
-                        <div class="mp-bar">
-                            <button type="button" class="mp-toggle" id="mpToggle">play</button>
-                            <input type="range" class="mp-scrub" id="mpScrub" min="0" max="1000" value="0" step="1">
-                            <span class="mp-now" id="mpNow">pick a disc</span>
-                        </div>
-                        <audio id="mpAudio" preload="metadata"></audio>
-                    </div>
-                </div>
-            </div>
-            <div class="bio-row"><span class="bio-label">✿ notes:</span><div class="bio-space"></div></div>
         </div>
 
         <div class="fish-cat-box">
@@ -826,9 +797,7 @@
                         ctx.save();
                         ctx.rotate(a);
                         ctx.fillStyle = ring === 1 ? spec.center : (p % 2 === 0 ? spec.petal : spec.alt);
-                        ctx.beginPath();
-                        ctx.ellipse(0, -ring * 8.5, 11, 15, 0, 0, Math.PI * 2);
-                        ctx.fill();
+                        ctx.beginPath(); ctx.ellipse(0, -ring * 8.5, 11, 15, 0, 0, Math.PI * 2); ctx.fill();
                         ctx.restore();
                     }
                 }
