@@ -289,14 +289,13 @@
             50% { transform: translate(2px, -3px); }
         }
         .eyelid {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: cat-blink 4.6s infinite;
+            opacity: 0;
+            animation: cat-blink 4.8s steps(1, end) infinite;
         }
-        .cat-sprite.right .eyelid { animation-delay: 1.9s; }
+        .cat-sprite.right .eyelid { animation-delay: 2.1s; }
         @keyframes cat-blink {
-            0%, 91%, 100% { transform: scaleY(0); opacity: 0; }
-            94%, 97% { transform: scaleY(1); opacity: 1; }
+            0%, 91%, 100% { opacity: 0; }
+            93%, 96% { opacity: 1; }
         }
 
         .cool-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; }
@@ -468,10 +467,10 @@
             </div>
             <div class="showcase-stage">
                 <div class="scene-photo-wrap" id="scenePhotoWrap">
-                    <img id="holidayPhoto" class="scene-photo" src="126602.jpg" alt="Oh, hey. Merry Christmas. I'm just... hanging out with the tree. It's pret">
+                    <img id="holidayPhoto" class="scene-photo" src="Screenshot_20261230_203147_Gallery.jpg" alt="Oh, hey. Merry Christmas. I'm just... hanging out with the tree. It's pret">
                     <div class="photo-fallback">
-                        <strong>126602.jpg not found yet</strong>
-                        <span>Put <code>126602.jpg</code> right next to <code>index.html</code> (exact case) and redeploy.</span>
+                        <strong>Screenshot_20261230_203147_Gallery.jpg not found yet</strong>
+                        <span>Put <code>Screenshot_20261230_203147_Gallery.jpg</code> right next to <code>index.html</code> (exact case) and redeploy.</span>
                     </div>
                     <button type="button" class="gift-box-hit" id="giftBoxHit" aria-label="Open gift box"></button>
                 </div>
@@ -498,8 +497,10 @@
                 <path fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6zm-2 2h3v1h-3V8z"/>
                 <path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
 
-                <path class="eyelid" fill="#7c6f64" d="M9 7h5v1H9V7z"/>
-                <path class="eyelid" fill="#edf2f7" d="M18 6h5v1h-5V6z"/>
+                <g class="eyelid">
+                    <path fill="#7c6f64" d="M9 7h2v1H9V7zm3 0h2v1h-2V7z"/>
+                    <path fill="#edf2f7" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6z"/>
+                </g>
             </svg>
 
             <div class="cool-wrapper">
@@ -519,7 +520,7 @@
                 <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
                 <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
 
-                <path class="eyelid" fill="#f1f5f9" d="M10 8h6v1h-6V8z"/>
+                <path class="eyelid" fill="#f1f5f9" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
             </svg>
         </div>
 
@@ -727,13 +728,11 @@
             spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
         }
 
-        // Photo fallback for 126602.jpg
         const holidayPhoto = document.getElementById('holidayPhoto');
         const scenePhotoWrap = document.getElementById('scenePhotoWrap');
         holidayPhoto.addEventListener('error', () => scenePhotoWrap.classList.add('missing'));
         holidayPhoto.addEventListener('load', () => scenePhotoWrap.classList.remove('missing'));
 
-        // 11 separate flower designs inside the gift (lavender first)
         const FLOWER_SLIDES = [
             { id: 'lavender', label: 'lavender', bg0: '#25154a', bg1: '#070510', stem: '#5d8a72', petal: '#a78bfa', alt: '#c4b5fd', center: '#ede9fe', ribbon: '#7c3aed', glow: 'rgba(196,181,253,0.42)' },
             { id: 'rose', label: 'rose', bg0: '#4c0d22', bg1: '#120308', stem: '#2f7a4e', petal: '#fb7185', alt: '#e11d48', center: '#ffe4e6', ribbon: '#be123c', glow: 'rgba(251,113,133,0.42)' },
@@ -773,7 +772,6 @@
             bg.addColorStop(0, spec.bg0); bg.addColorStop(1, spec.bg1);
             s.fillStyle = bg; s.fillRect(0, 0, w, h);
 
-            // Stems & leaves
             const stems = [];
             const count = spec.id === 'lavender' ? 38 : 13;
             for (let i = 0; i < count; i++) {
@@ -793,7 +791,6 @@
                 stems.push({ tipX, tipY, depth, phase: i * 0.55 });
             }
 
-            // Ribbon wrap
             s.fillStyle = spec.ribbon;
             s.beginPath();
             s.roundRect(w * 0.5 - 74, 442, 148, 36, 14);
@@ -857,7 +854,6 @@
                 }
                 ctx.fillStyle = spec.center; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
             } else {
-                // sakura / bluebell / cosmos star-bell blooms
                 for (let p = 0; p < 5; p++) {
                     ctx.save(); ctx.rotate((p / 5) * Math.PI * 2);
                     ctx.fillStyle = id === 'bluebell' ? spec.alt : spec.petal;
@@ -943,7 +939,6 @@
             selectFlowerSlide(activeFlowerIdx + (e.deltaY > 0 ? 1 : -1));
         }, { passive: false });
 
-        // Fish + New Cat
         const catStyles = [
             { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
             { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' },
@@ -968,7 +963,6 @@
         });
         renderNewCat(false);
 
-        // Butterfly Gacha
         const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_200_v1', RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
         const RARITY_WEIGHTS = [{ rarity: 'common', weight: 50 }, { rarity: 'rare', weight: 25 }, { rarity: 'epic', weight: 14 }, { rarity: 'legendary', weight: 8 }, { rarity: 'mythic', weight: 3 }];
         const WING_PALETTES = [['#60a5fa','#1d4ed8','#dbeafe','#0f172a'],['#f472b6','#be185d','#fce7f3','#2a0818'],['#a78bfa','#6d28d9','#ede9fe','#1e1038'],['#34d399','#047857','#d1fae5','#06281e'],['#fbbf24','#b45309','#fef3c7','#291504'],['#38bdf8','#0369a1','#e0f2fe','#082032'],['#fb7185','#be123c','#ffe4e6','#2b0912'],['#2dd4bf','#0f766e','#ccfbf1','#062624'],['#f97316','#c2410c','#ffedd5','#2c1104'],['#818cf8','#4338ca','#e0e7ff','#13163b']];
@@ -1014,7 +1008,6 @@
         function toggleButterflyVault() { const p = document.getElementById('butterflyVaultPanel'); if (!p.toggleAttribute('hidden')) renderButterflyVault(); }
         updateButterflyCounter();
 
-        // 8x8 Chess
         const realBoardEl = document.getElementById('realChessBoard8'), realStatusEl = document.getElementById('realChessStatus8'), chessGlyphs = { wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟' };
         let realGrid = [], realSelected = null, realTurn = 'w', realOver = false;
         const initRealChess = () => [['bR','bN','bB','bQ','bK','bB','bN','bR'],['bP','bP','bP','bP','bP','bP','bP','bP'],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],['wP','wP','wP','wP','wP','wP','wP','wP'],['wR','wN','wB','wQ','wK','wB','wN','wR']];
@@ -1058,7 +1051,6 @@
         function resetRealChess() { realGrid = initRealChess(); realSelected = null; realTurn = 'w'; realOver = false; realStatusEl.textContent = '✿ 8×8 chess: your turn (white)'; renderRealChess(); }
         resetRealChess();
 
-        // Upgraded Surprise Vault
         const surprises = [
             { id: 'tea', tag: '🫖 Tea Clue', title: 'Case File #019: Cold Cup', note: 'Jane left his mug on the desk again—blue ink, zero regrets.' },
             { id: 'star', tag: '✦ Nova', title: 'Orbit Ping', note: 'A comet brushed past the New Year tab and dropped +25 aura.' },
@@ -1122,7 +1114,6 @@
         }
         renderSurpriseStamps();
 
-        // Comments (reset to 0)
         const commentList = document.getElementById('commentList'), postBtn = document.getElementById('postBtn');
         let comments = [];
         function escapeHTML(str) { return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -1134,7 +1125,6 @@
         }
         loadComments();
 
-        // Music player
         const mpTracks = [{ title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" }, { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" }, { title: "Coldplay - Adventure Of A Lifetime", src: "Coldplay - Adventure Of A Lifetime (Lyrics).mp3", color: "#f59e0b", bg: "#fffbeb" }, { title: "Alyssa Grace - bloodstream", src: "Alyssa Grace - bloodstream (Lyrics).mp3", color: "#0ea5e9", bg: "#f0f9ff" }];
         const mpAudio = document.getElementById('mpAudio'), mpDiscs = document.getElementById('mpDiscs'), mpToggle = document.getElementById('mpToggle'), mpScrub = document.getElementById('mpScrub'), mpNow = document.getElementById('mpNow');
         let mpIdx = 0, isSeeking = false;
