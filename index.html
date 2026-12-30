@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aya's Page</title>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
@@ -17,7 +18,7 @@
             --border-soft: #93c5fd;
             --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15);
             --font-main: 'Quicksand', sans-serif;
-            --font-display: 'Quicksand', sans-serif;
+            --font-display: 'Fraunces', serif;
             --radius-box: 16px;
             --radius-card: 12px;
         }
@@ -31,168 +32,268 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-bottom: 60px;
+            padding-bottom: 64px;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        body[data-vibe="cozy blue"] { --page-bg: #ffffff; --surface-bg: #f0f7ff; --card-bg: #ffffff; --header-bg: #f8fafc; --ink: #1e3a8a; --accent: #3b82f6; --accent-strong: #2563eb; --border-soft: #93c5fd; --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15); --font-main: 'Quicksand', sans-serif; --font-display: 'Quicksand', sans-serif; --radius-box: 16px; --radius-card: 12px; }
-        body[data-vibe="mentalist tea"] { --page-bg: #f7f1e3; --surface-bg: #efe3c8; --card-bg: #fffdf7; --header-bg: #e7d5b0; --ink: #451a03; --accent: #b45309; --accent-strong: #78350f; --border-soft: #d97706; --shadow-soft: 0 8px 22px rgba(120, 53, 15, 0.16); --font-main: 'Courier Prime', monospace; --font-display: 'Fraunces', serif; --radius-box: 10px; --radius-card: 6px; }
-        body[data-vibe="cat nap"] { --page-bg: #faf5ff; --surface-bg: #f3e8ff; --card-bg: #ffffff; --header-bg: #ede9fe; --ink: #4c1d95; --accent: #8b5cf6; --accent-strong: #7c3aed; --border-soft: #c4b5fd; --shadow-soft: 0 8px 24px rgba(139, 92, 246, 0.2); --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif; --radius-box: 24px; --radius-card: 18px; }
-        body[data-vibe="goth"] { --page-bg: #09090b; --surface-bg: #18181b; --card-bg: #111115; --header-bg: #141418; --ink: #f4f4f5; --accent: #a855f7; --accent-strong: #9333ea; --border-soft: #7e22ce; --shadow-soft: 0 0 24px rgba(168, 85, 247, 0.28); --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif; --radius-box: 6px; --radius-card: 4px; }
-        body[data-vibe="midnight rain"] { --page-bg: #0b1320; --surface-bg: #132238; --card-bg: #182b46; --header-bg: #0f1c2e; --ink: #e0f2fe; --accent: #38bdf8; --accent-strong: #0284c7; --border-soft: #0ea5e9; --shadow-soft: 0 10px 26px rgba(14, 165, 233, 0.22); --font-main: 'Courier Prime', monospace; --font-display: 'Quicksand', sans-serif; --radius-box: 14px; --radius-card: 10px; }
-        body[data-vibe="crimson page"] { --page-bg: #2a070c; --surface-bg: #450a14; --card-bg: #1c0508; --header-bg: #3b0811; --ink: #ffe4e6; --accent: #f43f5e; --accent-strong: #e11d48; --border-soft: #fb7185; --shadow-soft: 0 10px 26px rgba(244, 63, 94, 0.24); --font-main: 'Fraunces', serif; --font-display: 'Fraunces', serif; --radius-box: 12px; --radius-card: 8px; }
-        body[data-vibe="new year"] { --page-bg: #090b1a; --surface-bg: #131936; --card-bg: #1a2247; --header-bg: #0e132b; --ink: #fef3c7; --accent: #f59e0b; --accent-strong: #d97706; --border-soft: #fde68a; --shadow-soft: 0 10px 30px rgba(245, 158, 11, 0.28); --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif; --radius-box: 18px; --radius-card: 12px; }
+        body[data-vibe="cozy blue"] { --page-bg: #ffffff; --surface-bg: #f0f7ff; --card-bg: #ffffff; --header-bg: #f8fafc; --ink: #1e3a8a; --accent: #3b82f6; --accent-strong: #2563eb; --border-soft: #93c5fd; --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15); }
+        body[data-vibe="mentalist tea"] { --page-bg: #f7f1e3; --surface-bg: #efe3c8; --card-bg: #fffdf7; --header-bg: #e7d5b0; --ink: #451a03; --accent: #b45309; --accent-strong: #78350f; --border-soft: #d97706; --shadow-soft: 0 8px 22px rgba(120, 53, 15, 0.16); }
+        body[data-vibe="cat nap"] { --page-bg: #faf5ff; --surface-bg: #f3e8ff; --card-bg: #ffffff; --header-bg: #ede9fe; --ink: #4c1d95; --accent: #8b5cf6; --accent-strong: #7c3aed; --border-soft: #c4b5fd; --shadow-soft: 0 8px 24px rgba(139, 92, 246, 0.2); }
+        body[data-vibe="goth"] { --page-bg: #09090b; --surface-bg: #18181b; --card-bg: #111115; --header-bg: #141418; --ink: #f4f4f5; --accent: #a855f7; --accent-strong: #9333ea; --border-soft: #7e22ce; --shadow-soft: 0 0 24px rgba(168, 85, 247, 0.28); }
+        body[data-vibe="midnight rain"] { --page-bg: #0b1320; --surface-bg: #132238; --card-bg: #182b46; --header-bg: #0f1c2e; --ink: #e0f2fe; --accent: #38bdf8; --accent-strong: #0284c7; --border-soft: #0ea5e9; --shadow-soft: 0 10px 26px rgba(14, 165, 233, 0.22); }
+        body[data-vibe="crimson page"] { --page-bg: #2a070c; --surface-bg: #450a14; --card-bg: #1c0508; --header-bg: #3b0811; --ink: #ffe4e6; --accent: #f43f5e; --accent-strong: #e11d48; --border-soft: #fb7185; --shadow-soft: 0 10px 26px rgba(244, 63, 94, 0.24); }
+        body[data-vibe="new year"] { --page-bg: #090b1a; --surface-bg: #131936; --card-bg: #1a2247; --header-bg: #0e132b; --ink: #fef3c7; --accent: #f59e0b; --accent-strong: #d97706; --border-soft: #fde68a; --shadow-soft: 0 10px 30px rgba(245, 158, 11, 0.28); }
 
-        .hero-header { width: 100%; padding: 16px 12px; text-align: center; background: var(--header-bg); border-bottom: 3px solid var(--accent); margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
-        .hero-title { font-family: var(--font-display); font-size: 3.2rem; font-weight: 700; letter-spacing: 5px; margin: 0; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 16px; }
-        .header-meta { margin-top: 8px; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 0.9rem; font-weight: 700; }
-        .clock-pill, .ny-pill { background: var(--card-bg); color: var(--ink); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 3px 12px; }
+        .hero-header {
+            width: 100%;
+            padding: 16px 14px;
+            text-align: center;
+            background: var(--header-bg);
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 3.1rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin: 0;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        .header-meta {
+            margin-top: 8px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .clock-pill, .ny-pill, .chill-btn {
+            background: var(--card-bg);
+            color: var(--ink);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 999px;
+            padding: 4px 13px;
+            font-family: var(--font-main);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .chill-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent-strong); }
         .ny-pill { display: none; background: linear-gradient(135deg, #f59e0b, #a855f7); color: #ffffff; border-color: #fde68a; }
         body[data-vibe="new year"] .ny-pill { display: inline-block; }
-        .flower-icon { font-size: 2rem; color: var(--accent); animation: spin-slow 8s linear infinite; }
+        .flower-icon { font-size: 2rem; color: var(--accent); animation: spin-slow 9s linear infinite; }
+        body.chill .flower-icon, body.chill .mp-disc-btn.active .mp-disc { animation-play-state: paused; }
         @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        .main-container { width: 90%; max-width: 720px; display: flex; flex-direction: column; align-items: flex-start; }
+        .main-container { width: 92%; max-width: 780px; display: flex; flex-direction: column; align-items: stretch; }
         h2 { font-family: var(--font-display); font-size: 1.65rem; color: var(--ink); margin: 0 0 12px 0; font-weight: 700; }
 
-        .bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .butterfly-box, .mini-chess-box, .extra-square-box, .comments-box, .bouquet-box {
-            width: 100%; background: var(--surface-bg); border: 2.5px solid var(--accent); border-radius: var(--radius-box); padding: 18px 22px; margin-bottom: 28px; box-sizing: border-box; box-shadow: var(--shadow-soft);
+        .top-showcase, .bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .butterfly-box, .mini-chess-box, .extra-square-box, .comments-box {
+            width: 100%;
+            background: var(--surface-bg);
+            border: 2.5px solid var(--accent);
+            border-radius: var(--radius-box);
+            padding: 18px 22px;
+            margin-bottom: 26px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow-soft);
         }
-        .bio-box { display: flex; flex-direction: column; gap: 12px; }
-        .basics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-        .bio-row { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 11px 14px; min-height: 44px; box-sizing: border-box; }
-        .bio-label { font-weight: 700; font-size: 0.98rem; color: var(--ink); display: block; margin-bottom: 4px; }
-        .bio-space { min-height: 20px; user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-        .nick-zombie { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; border-radius: 999px; padding: 2px 10px; font-size: 0.88rem; font-weight: 700; }
-        .nick-avastar { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #60a5fa; border-radius: 999px; padding: 2px 10px; font-size: 0.88rem; font-weight: 700; }
-        .hobby-chip { border-radius: 999px; padding: 2px 10px; font-size: 0.88rem; font-weight: 700; }
-        .hobby-drawing { background: #fae8ff; color: #86198f; border: 1.5px solid #e879f9; }
-        .hobby-photography { background: #ffedd5; color: #9a3412; border: 1.5px solid #fb923c; }
-        .hobby-nature { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
-        .hobby-reading { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
+
+        .top-showcase {
+            background: linear-gradient(180deg, #131126 0%, #090814 100%);
+            color: #f5f3ff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px;
+        }
+        .showcase-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .showcase-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+        .showcase-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+        .showcase-btn {
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: #6d28d9;
+            border: 1px solid #c4b5fd;
+            border-radius: 10px;
+            padding: 7px 14px;
+            cursor: pointer;
+        }
+        .showcase-stage {
+            position: relative;
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1.5px solid rgba(196, 181, 253, 0.35);
+            background: #070611;
+        }
+        .scene-canvas {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: block;
+            cursor: pointer;
+        }
+        .bouquet-canvas {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            display: none;
+            cursor: pointer;
+        }
+        .top-showcase.open .scene-canvas { display: none; }
+        .top-showcase.open .bouquet-canvas { display: block; }
+        .gift-hotspot-hint {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            background: rgba(15, 11, 34, 0.86);
+            color: #fde68a;
+            border: 1.5px solid #fbbf24;
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            pointer-events: none;
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+        }
+        .top-showcase.open .gift-hotspot-hint { display: none; }
 
         .vibe-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
         .vibe-label { font-weight: 700; font-size: 0.98rem; }
         .vibe-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-        .vibe-btn { font-family: var(--font-main); font-size: 0.88rem; font-weight: 700; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 5px 13px; cursor: pointer; }
-        .vibe-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent-strong); }
-        .section-divider { width: 100%; border: none; border-top: 2px solid var(--border-soft); margin: 0 0 25px 0; }
-
-        .interactive-area { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; margin-bottom: 32px; background-image: radial-gradient(color-mix(in srgb, var(--accent) 28%, transparent) 1.5px, transparent 1.5px); background-size: 18px 18px; }
-        .cool-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .cool-btn { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); color: white; border: 2px solid var(--border-soft); padding: 14px 38px; font-family: var(--font-main); font-size: 1.25rem; font-weight: 700; border-radius: 30px; cursor: pointer; transition: transform 0.16s ease; }
-        .cool-btn:active { transform: scale(0.94); }
-        .cool-count { font-size: 0.9rem; font-weight: 700; background: var(--card-bg); border: 1.5px solid var(--border-soft); padding: 3px 12px; border-radius: 20px; }
-
-        .cat-sprite, .mini-meow-cat, .new-cat-sprite {
-            shape-rendering: geometricPrecision;
+        .vibe-btn {
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink);
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 5px 13px;
             cursor: pointer;
-            background: transparent;
-            border: none;
-            box-shadow: none;
+        }
+        .vibe-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent-strong); }
+
+        .interactive-area {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px 22px;
+            background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1.5px, transparent 1.5px);
+            background-size: 18px 18px;
+        }
+        .cat-lane {
+            position: relative;
+            width: 100%;
+            height: 122px;
+            border-radius: 14px;
+            background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+            border: 1.5px solid var(--border-soft);
+            overflow: hidden;
+        }
+        .cat-walker {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 112px;
+            height: 102px;
+            cursor: pointer;
             transform-origin: center bottom;
-            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+            will-change: transform;
         }
-        .cat-sprite {
-            height: 104px;
-            width: auto;
-            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.24));
-            animation: cat-alive-left 3.2s ease-in-out infinite;
+        .cat-walker svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
+        .cat-walker.bounce { animation: cat-hop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes cat-hop {
+            0% { scale: 1 1; }
+            35% { scale: 1.15 0.84; }
+            70% { scale: 0.95 1.08; }
+            100% { scale: 1 1; }
         }
-        .cat-sprite.right {
-            animation: cat-alive-right 3.4s ease-in-out infinite;
-            animation-delay: 0.7s;
+        .cool-center { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        .cool-btn {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+            color: #ffffff;
+            border: 2px solid var(--border-soft);
+            padding: 12px 34px;
+            font-family: var(--font-main);
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
         }
-        .cat-sprite:hover, .new-cat-sprite:hover { transform: translateY(-4px) scale(1.06); }
-        .cat-sprite.pet-bounce, .new-cat-sprite.pet-bounce { animation: cat-squash 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .mini-meow-cat {
-            height: 48px;
-            width: auto;
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
-            animation: mini-bob 2.8s ease-in-out infinite;
-        }
-        .new-cat-sprite {
-            height: 88px;
-            width: auto;
-            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24));
-            animation: cat-alive-left 3.1s ease-in-out infinite;
-        }
-        .cat-ear-l, .cat-ear-r { transform-box: fill-box; transform-origin: center bottom; }
-        .cat-ear-l { animation: ear-twitch-l 4.5s ease-in-out infinite; }
-        .cat-ear-r { animation: ear-twitch-r 5.2s ease-in-out infinite; }
-        .cat-tail { transform-box: fill-box; transform-origin: left bottom; animation: tail-sway 2.6s ease-in-out infinite; }
-        .cat-eye-blink { transform-box: fill-box; transform-origin: center; animation: eye-blink 4.8s ease-in-out infinite; }
+        .cool-count { font-size: 0.9rem; font-weight: 700; background: var(--card-bg); border: 1.5px solid var(--border-soft); padding: 4px 12px; border-radius: 20px; }
 
-        @keyframes cat-alive-left {
-            0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
-            50% { transform: translateY(-5px) scaleY(1.035) scaleX(0.985); }
+        .meow-pop {
+            position: fixed;
+            pointer-events: none;
+            font-weight: 700;
+            color: var(--ink);
+            background: var(--card-bg);
+            border: 1.5px solid var(--accent);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            animation: pop-up 1s ease-out forwards;
+            z-index: 99;
         }
-        @keyframes cat-alive-right {
-            0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
-            50% { transform: translateY(-6px) scaleY(1.03) scaleX(0.988); }
-        }
-        @keyframes mini-bob {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-3px) rotate(2deg); }
-        }
-        @keyframes cat-squash {
-            0% { transform: scale(1, 1); }
-            30% { transform: scale(1.16, 0.84) translateY(3px); }
-            65% { transform: scale(0.94, 1.09) translateY(-8px); }
-            100% { transform: scale(1, 1); }
-        }
-        @keyframes ear-twitch-l {
-            0%, 84%, 100% { transform: rotate(0deg); }
-            88% { transform: rotate(-9deg); }
-            93% { transform: rotate(3deg); }
-        }
-        @keyframes ear-twitch-r {
-            0%, 76%, 100% { transform: rotate(0deg); }
-            80% { transform: rotate(9deg); }
-            85% { transform: rotate(-3deg); }
-        }
-        @keyframes tail-sway {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(7deg); }
-        }
-        @keyframes eye-blink {
-            0%, 92%, 100% { transform: scaleY(1); }
-            96% { transform: scaleY(0.1); }
+        @keyframes pop-up {
+            0% { opacity: 1; transform: translateY(0) scale(0.92); }
+            100% { opacity: 0; transform: translateY(-42px) scale(1.06); }
         }
 
-        .meow-pop { position: fixed; pointer-events: none; font-weight: 700; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--accent); padding: 3px 9px; border-radius: 12px; font-size: 0.95rem; animation: pop-up 1s ease-out forwards; z-index: 99; }
-        @keyframes pop-up { 0% { opacity: 1; transform: translateY(0) scale(0.9); } 100% { opacity: 0; transform: translateY(-40px) scale(1.08); } }
+        .bio-box { display: flex; flex-direction: column; gap: 12px; }
+        .basics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+        .bio-row { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 11px 14px; min-height: 44px; box-sizing: border-box; }
+        .bio-label { font-weight: 700; font-size: 0.96rem; color: var(--ink); display: block; margin-bottom: 4px; }
+        .bio-space { min-height: 20px; user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .nick-zombie { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
+        .nick-avastar { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #60a5fa; border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
+        .hobby-chip { border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
+        .hobby-drawing { background: #fae8ff; color: #86198f; border: 1.5px solid #e879f9; }
+        .hobby-photography { background: #ffedd5; color: #9a3412; border: 1.5px solid #fb923c; }
+        .hobby-nature { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
+        .hobby-reading { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
+        .mini-meow-cat { height: 52px; width: auto; cursor: pointer; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2)); }
 
-        .bouquet-box { background: #090814; color: #ede9fe; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
-        .bouquet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.95rem; font-weight: 700; }
-        .bouquet-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-        .bouquet-btn { font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; color: #ffffff; background: #6d28d9; border: 1px solid #c4b5fd; border-radius: 10px; padding: 6px 13px; cursor: pointer; }
-        .gift-closed-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 34px 16px; border-radius: 12px; background: radial-gradient(circle at top, #241547, #0d0a1a); border: 1.5px dashed #a78bfa; cursor: pointer; transition: transform 0.2s ease; }
-        .gift-closed-panel:hover { transform: scale(1.015); }
-        .gift-icon { font-size: 3.2rem; line-height: 1; animation: mini-bob 2.2s ease-in-out infinite; }
-        .bouquet-canvas { width: 100%; max-width: 540px; aspect-ratio: 9 / 14; align-self: center; border-radius: 12px; background: #000000; cursor: pointer; display: none; }
-        .bouquet-box.open .gift-closed-panel { display: none; }
-        .bouquet-box.open .bouquet-canvas { display: block; }
-
-        .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 32px; }
-        .fish-tray { display: flex; align-items: center; gap: 12px; background: transparent; border: none; padding: 4px 0; }
-        .fish-sprite { width: 64px; height: 40px; shape-rendering: geometricPrecision; cursor: grab; touch-action: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22)); animation: mini-bob 2.1s ease-in-out infinite; }
-        .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; transform: scale(1.18) rotate(-8deg); pointer-events: none; animation: none; }
-        .new-cat-dropzone { display: flex; align-items: center; gap: 16px; background: transparent; border: none; border-radius: var(--radius-card); padding: 6px 10px; min-width: 240px; justify-content: center; }
+        .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+        .fish-tray { display: flex; align-items: center; gap: 12px; }
+        .fish-sprite { width: 72px; height: 44px; cursor: grab; touch-action: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22)); }
+        .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; transform: scale(1.18) rotate(-8deg); pointer-events: none; }
+        .new-cat-dropzone { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-card); padding: 8px 12px; min-width: 260px; justify-content: center; }
         .new-cat-dropzone.over { outline: 2px dashed var(--accent-strong); background: color-mix(in srgb, var(--card-bg) 55%, transparent); }
+        .new-cat-svg { width: 108px; height: 96px; cursor: pointer; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24)); }
+        .new-cat-svg.bounce { animation: cat-hop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .new-cat-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-        .new-cat-status { font-size: 0.9rem; font-weight: 700; }
+        .new-cat-status { font-size: 0.92rem; font-weight: 700; }
 
-        .next-cat-btn, .vault-open-btn, .pull-btn, .vault-close-btn, .mini-chess-reset, .post-btn, .mp-toggle { font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; color: #ffffff; background: var(--accent); border: none; border-radius: 10px; padding: 6px 12px; cursor: pointer; }
-        .butterfly-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .next-cat-btn, .vault-open-btn, .pull-btn, .vault-close-btn, .mini-chess-reset, .post-btn, .mp-toggle {
+            font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; color: #ffffff;
+            background: var(--accent); border: none; border-radius: 10px; padding: 6px 12px; cursor: pointer;
+        }
+        .butterfly-box { display: flex; flex-direction: column; gap: 12px; }
         .butterfly-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .butterfly-title { font-size: 1rem; font-weight: 700; }
         .butterfly-sub { font-size: 0.85rem; opacity: 0.85; }
         .butterfly-pull-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
         .butterfly-pull-stage { min-height: 120px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-        .butterfly-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 10px; background: var(--surface-bg); border: 1px solid var(--border-soft); min-width: 96px; animation: cat-squash 0.4s ease; }
+        .butterfly-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 10px; background: var(--surface-bg); border: 1px solid var(--border-soft); min-width: 96px; }
         .butterfly-card canvas { width: 84px; height: 84px; image-rendering: pixelated; border-radius: 6px; }
         .butterfly-name { font-size: 0.78rem; font-weight: 700; text-align: center; }
         .butterfly-rarity { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; }
@@ -202,7 +303,7 @@
         .butterfly-vault-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; font-weight: 700; }
         .butterfly-vault-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; max-height: 280px; overflow-y: auto; }
 
-        .chess-row-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 32px; }
+        .chess-row-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 26px; }
         .mini-chess-box.real-chess { width: 100%; max-width: 440px; margin-bottom: 0; display: flex; flex-direction: column; gap: 12px; }
         .mini-chess-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
         .mini-chess-status { font-size: 0.88rem; font-weight: 700; }
@@ -213,13 +314,13 @@
         .chess-cell.selected { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
         .chess-cell.valid-move::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--accent-strong) 55%, transparent); }
 
-        .extra-square-box { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+        .extra-square-box { display: flex; flex-direction: column; gap: 14px; }
         .extra-square-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .meow-row { display: flex; align-items: center; gap: 12px; background: transparent; border: none; padding: 2px 0; }
+        .meow-row { display: flex; align-items: center; gap: 12px; }
         .surprise-btn { font-family: var(--font-main); font-size: 0.92rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
         .surprise-stage { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 14px; min-height: 76px; display: flex; flex-direction: column; gap: 8px; }
         .surprise-banner { font-weight: 700; font-size: 1rem; }
-        .surprise-quote { font-size: 0.9rem; opacity: 0.9; line-height: 1.4; }
+        .surprise-quote { font-size: 0.9rem; opacity: 0.92; line-height: 1.4; }
 
         .comments-box { display: flex; flex-direction: column; gap: 14px; }
         .comment-form { display: flex; flex-direction: column; gap: 10px; }
@@ -252,10 +353,89 @@
         <div class="header-meta">
             <span class="clock-pill" id="liveClock">--:--:--</span>
             <span class="ny-pill">✦ Happy New Year! ✦</span>
+            <button type="button" class="chill-btn" id="chillBtn">chill mode: off</button>
         </div>
     </div>
 
     <div class="main-container">
+        <section class="top-showcase" id="topShowcase">
+            <div class="showcase-head">
+                <span class="showcase-title">✦ holiday note &amp; highlighted gift</span>
+                <div class="showcase-controls">
+                    <button type="button" class="showcase-btn" id="giftToggleBtn">open gift</button>
+                    <button type="button" class="showcase-btn" id="bouquetToggle" style="display:none;">pause</button>
+                </div>
+            </div>
+            <div class="showcase-stage">
+                <canvas id="sceneCanvas" class="scene-canvas" width="960" height="540"></canvas>
+                <canvas id="lavenderCanvas" class="bouquet-canvas" width="960" height="600"></canvas>
+                <div class="gift-hotspot-hint">✦ tap the glowing gift</div>
+            </div>
+        </section>
+
+        <div class="interactive-area">
+            <div class="cat-lane" id="catLane">
+                <div class="cat-walker" id="catTwin" data-role="twin" onclick="petWalker(event, 'twin')">
+                    <svg viewBox="0 0 96 84">
+                        <ellipse cx="48" cy="77" rx="34" ry="4.5" fill="rgba(15,23,42,0.22)"/>
+                        <path fill="#334155" d="M18 54 Q8 40 15 26 Q19 20 24 27 Q19 37 25 50 Z"/>
+                        <path fill="#64748b" d="M76 52 Q89 38 84 22 Q81 17 77 24 Q81 35 72 48 Z"/>
+                        <rect x="24" y="34" width="24" height="34" rx="11" fill="#1e293b"/>
+                        <rect x="28" y="38" width="16" height="26" rx="8" fill="#94a3b8"/>
+                        <polygon points="27,36 22,18 35,31" fill="#1e293b"/>
+                        <polygon points="45,36 50,18 37,31" fill="#1e293b"/>
+                        <circle cx="36" cy="46" r="11" fill="#334155"/>
+                        <ellipse cx="32" cy="46" rx="2.4" ry="3.2" fill="#f59e0b"/>
+                        <ellipse cx="40" cy="46" rx="2.4" ry="3.2" fill="#f59e0b"/>
+                        <circle cx="36" cy="50" r="1.7" fill="#fb7185"/>
+                        <rect x="48" y="30" width="26" height="38" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                        <polygon points="51,33 47,14 60,28" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+                        <polygon points="71,33 75,14 62,28" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+                        <circle cx="61" cy="44" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+                        <ellipse cx="56" cy="44" rx="2.6" ry="3.4" fill="#2563eb"/>
+                        <ellipse cx="66" cy="44" rx="2.6" ry="3.4" fill="#2563eb"/>
+                        <circle cx="61" cy="48" r="1.8" fill="#f472b6"/>
+                        <rect x="55" y="34" width="12" height="5" rx="2" fill="#3b82f6"/>
+                    </svg>
+                </div>
+                <div class="cat-walker" id="catRagdoll" data-role="ragdoll" onclick="petWalker(event, 'ragdoll')">
+                    <svg viewBox="0 0 96 84">
+                        <ellipse cx="48" cy="77" rx="26" ry="4.5" fill="rgba(15,23,42,0.22)"/>
+                        <path fill="#475569" d="M68 54 Q86 44 82 27 Q79 22 75 29 Q78 39 65 49 Z"/>
+                        <rect x="26" y="34" width="44" height="36" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+                        <path fill="#cbd5e1" d="M31 46 Q48 64 65 46 L65 68 L31 68 Z"/>
+                        <polygon points="30,36 24,14 41,30" fill="#334155"/>
+                        <polygon points="66,36 72,14 55,30" fill="#334155"/>
+                        <circle cx="48" cy="36" r="18" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+                        <path fill="#475569" d="M38 24 Q48 34 58 24 Q55 39 48 41 Q41 39 38 24 Z"/>
+                        <ellipse cx="41" cy="37" rx="3.1" ry="4" fill="#2563eb"/>
+                        <ellipse cx="55" cy="37" rx="3.1" ry="4" fill="#2563eb"/>
+                        <circle cx="41.8" cy="35.8" r="1.1" fill="#ffffff"/>
+                        <circle cx="55.8" cy="35.8" r="1.1" fill="#ffffff"/>
+                        <polygon points="46,42 50,42 48,45" fill="#fb7185"/>
+                        <rect x="40" y="50" width="16" height="5" rx="2.5" fill="#3b82f6"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="cool-center">
+                <button type="button" class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
+                <span class="cool-count" id="coolCount">clicked 0 times</span>
+            </div>
+        </div>
+
+        <div class="vibe-bar">
+            <span class="vibe-label">✿ current mood: <span id="vibeStatus">cozy blue</span></span>
+            <div class="vibe-buttons">
+                <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', this)">cozy blue</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', this)">mentalist tea</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('cat nap', this)">cat nap</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('goth', this)">goth</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('midnight rain', this)">midnight rain</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('crimson page', this)">crimson page</button>
+                <button type="button" class="vibe-btn" onclick="setVibe('new year', this)">new year ✦</button>
+            </div>
+        </div>
+
         <h2>abt-aya:</h2>
         <div class="bio-box">
             <div class="basics-grid">
@@ -274,10 +454,13 @@
                 <span class="bio-label">✿ loves:</span>
                 <div class="bio-space" style="justify-content: space-between;">
                     <span>cats</span>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" title="click for meow!">
-                        <path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/>
-                        <path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
-                        <path class="cat-eye-blink" fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 64 56">
+                        <polygon points="14,22 10,6 24,16" fill="#1e293b"/>
+                        <polygon points="50,22 54,6 40,16" fill="#1e293b"/>
+                        <ellipse cx="32" cy="34" rx="20" ry="17" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                        <ellipse cx="24" cy="33" rx="3.4" ry="4.4" fill="#3b82f6"/>
+                        <ellipse cx="40" cy="33" rx="3.4" ry="4.4" fill="#3b82f6"/>
+                        <polygon points="30,39 34,39 32,42" fill="#f472b6"/>
                     </svg>
                 </div>
             </div>
@@ -299,56 +482,23 @@
             <div class="bio-row"><span class="bio-label">✿ notes:</span><div class="bio-space"></div></div>
         </div>
 
-        <div class="vibe-bar">
-            <span class="vibe-label">✿ current mood: <span id="vibeStatus">cozy blue</span></span>
-            <div class="vibe-buttons">
-                <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', this)">cozy blue</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', this)">mentalist tea</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('cat nap', this)">cat nap</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('goth', this)">goth</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('midnight rain', this)">midnight rain</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('crimson page', this)">crimson page</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('new year', this)">new year ✦</button>
+        <div class="fish-cat-box">
+            <div class="fish-tray">
+                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 64 40">
+                    <path fill="#1e3a8a" d="M46 10 Q56 6 62 12 L62 28 Q56 34 46 30 Q36 37 20 35 Q8 32 2 20 Q8 8 20 5 Q36 3 46 10 Z"/>
+                    <path fill="#60a5fa" d="M44 13 Q34 8 21 10 Q12 12 8 20 Q12 28 21 30 Q34 32 44 27 Z"/>
+                    <circle cx="14" cy="18" r="2.8" fill="#ffffff"/>
+                    <circle cx="13.4" cy="18" r="1.4" fill="#0f172a"/>
+                </svg>
+                <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
             </div>
-        </div>
-
-        <hr class="section-divider">
-
-        <div class="interactive-area">
-            <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28">
-                <path class="cat-tail" fill="#7c6f64" d="M3 12h1v3h2v2H3v-5z"/>
-                <path class="cat-ear-l" fill="#2d3748" d="M8 2h1v3H8V2z"/><path class="cat-ear-r" fill="#2d3748" d="M15 2h1v3h-1V2z"/>
-                <path fill="#2d3748" d="M8 5h8v14H6V7h2V5z"/><path fill="#7c6f64" d="M8 5h6v13H7V7h1V5z"/><path fill="#a89984" d="M9 6h4v4H9V6zm0 6h4v5H9v-5z"/><path fill="#f6ad55" d="M11 6h3v3h-3V6zm-2 6h3v3H9v-3z"/>
-                <path class="cat-eye-blink" fill="#1a202c" d="M9 7h2v1H9V7zm3 0h2v1h-2V7z"/><path fill="#1a202c" d="M10 9h3v1h-3V9z"/>
-                <path class="cat-ear-l" fill="#4a5568" d="M16 1h1v3h-1V1z"/><path class="cat-ear-r" fill="#4a5568" d="M23 1h1v3h-1V1z"/>
-                <path fill="#4a5568" d="M16 4h8v15h-8V4z"/><path fill="#edf2f7" d="M17 4h6v14h-6V4z"/><path fill="#cbd5e0" d="M18 5h4v3h-4V5zm1 8h4v5h-4v-5z"/><path class="cat-tail" fill="#64748b" d="M24 13h4v4h-4v-4z"/>
-                <path class="cat-eye-blink" fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6z"/><path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
-            </svg>
-            <div class="cool-wrapper">
-                <button class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
-                <span class="cool-count" id="coolCount">clicked 0 times</span>
-            </div>
-            <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28">
-                <path class="cat-ear-l" fill="#1e293b" d="M7 3h2v3H7V3z"/><path class="cat-ear-r" fill="#1e293b" d="M17 3h2v3h-2V3z"/>
-                <path fill="#1e293b" d="M7 6h12v6h1v12H6V12h1V6z"/><path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/><path fill="#cbd5e1" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/><path fill="#475569" d="M10 7h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z"/>
-                <path class="cat-eye-blink" fill="#3b82f6" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
-                <path class="cat-tail" fill="#64748b" d="M21 14h4v6h-4v-6z"/><path fill="#94a3b8" d="M22 15h2v4h-2v-4z"/><path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/><path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
-            </svg>
-        </div>
-
-        <div class="bouquet-box" id="bouquetBox">
-            <div class="bouquet-top">
-                <span>✿ gift box — lavender bouquet</span>
-                <div class="bouquet-controls">
-                    <button type="button" class="bouquet-btn" id="giftToggleBtn">open gift</button>
-                    <button type="button" class="bouquet-btn" id="bouquetToggle" style="display:none;">pause</button>
+            <div id="newCatDropzone" class="new-cat-dropzone">
+                <svg id="newCatSvg" class="new-cat-svg" onclick="meowCat(event, 'newcat')" viewBox="0 0 96 84"></svg>
+                <div class="new-cat-meta">
+                    <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
+                    <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
                 </div>
             </div>
-            <div class="gift-closed-panel" id="giftClosedPanel">
-                <div class="gift-icon">🎁</div>
-                <div>tap to open the lavender bouquet</div>
-            </div>
-            <canvas id="lavenderCanvas" class="bouquet-canvas" width="540" height="840"></canvas>
         </div>
 
         <div class="butterfly-box">
@@ -362,32 +512,11 @@
             <div class="butterfly-pull-row">
                 <button type="button" class="pull-btn" onclick="pullButterfly(1)">catch 1 ✿</button>
                 <button type="button" class="pull-btn" onclick="pullButterfly(5)">catch 5 ✿</button>
-                <svg class="mini-meow-cat" onclick="meowCat(event, 'gacha')" viewBox="0 0 28 28" title="click for meow!">
-                    <path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/>
-                    <path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#fde68a" d="M8 7h12v12H8V7z"/>
-                    <path class="cat-eye-blink" fill="#78350f" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
-                </svg>
             </div>
             <div id="butterflyPullStage" class="butterfly-pull-stage"><span class="butterfly-hint">click catch to find 200×200 pixel butterflies!</span></div>
             <div id="butterflyVaultPanel" class="butterfly-vault-panel" hidden>
                 <div class="butterfly-vault-header"><span>✿ caught butterflies (rarest first)</span><button type="button" class="vault-close-btn" onclick="toggleButterflyVault()">✕</button></div>
                 <div id="butterflyVaultList" class="butterfly-vault-list"></div>
-            </div>
-        </div>
-
-        <div class="fish-cat-box">
-            <div class="fish-tray">
-                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" title="drag me to the cat!">
-                    <path fill="#1e3a8a" d="M18 3h2v2h2v4h-2v2h-2V9h-1v1h-2v1H7v-1H5V9H3V8H1V6h2V5h2V4h2V3h8v1h2V3z"/><path fill="#60a5fa" d="M7 4h8v1h2v4h-2v1H7V9H5V5h2V4z"/><path fill="#93c5fd" d="M8 5h6v1H8V5z"/><path fill="#3b82f6" d="M18 5h2v4h-2V5z"/><path fill="#ffffff" d="M5 6h1v1H5V6z"/>
-                </svg>
-                <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
-            </div>
-            <div id="newCatDropzone" class="new-cat-dropzone">
-                <svg id="newCatSvg" class="new-cat-sprite" onclick="meowCat(event, 'newcat')" viewBox="0 0 28 28"></svg>
-                <div class="new-cat-meta">
-                    <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
-                    <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
-                </div>
             </div>
         </div>
 
@@ -401,19 +530,32 @@
         <div class="extra-square-box">
             <div class="extra-square-top">
                 <div class="meow-row">
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 28 28" title="meow!"><path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/><path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#ddd6fe" d="M8 7h12v12H8V7z"/><path class="cat-eye-blink" fill="#5b21b6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#f472b6" d="M13 14h2v1h-2v-1z"/></svg>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 28 28" title="meow!"><path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/><path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#fed7aa" d="M8 7h12v12H8V7z"/><path class="cat-eye-blink" fill="#9a3412" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#fb7185" d="M13 14h2v1h-2v-1z"/></svg>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 64 56">
+                        <polygon points="14,22 10,6 24,16" fill="#312e81"/>
+                        <polygon points="50,22 54,6 40,16" fill="#312e81"/>
+                        <ellipse cx="32" cy="34" rx="20" ry="17" fill="#ddd6fe" stroke="#312e81" stroke-width="2.5"/>
+                        <ellipse cx="24" cy="33" rx="3.4" ry="4.4" fill="#5b21b6"/>
+                        <ellipse cx="40" cy="33" rx="3.4" ry="4.4" fill="#5b21b6"/>
+                        <polygon points="30,39 34,39 32,42" fill="#f472b6"/>
+                    </svg>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 64 56">
+                        <polygon points="14,22 10,6 24,16" fill="#7c2d12"/>
+                        <polygon points="50,22 54,6 40,16" fill="#7c2d12"/>
+                        <ellipse cx="32" cy="34" rx="20" ry="17" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.5"/>
+                        <ellipse cx="24" cy="33" rx="3.4" ry="4.4" fill="#9a3412"/>
+                        <ellipse cx="40" cy="33" rx="3.4" ry="4.4" fill="#9a3412"/>
+                        <polygon points="30,39 34,39 32,42" fill="#fb7185"/>
+                    </svg>
                     <span style="font-size: 0.88rem; font-weight: 700;">click the cats for meow ✿</span>
                 </div>
                 <button type="button" class="surprise-btn" onclick="triggerSurprise(event)">✦ open surprise ✦</button>
             </div>
             <div id="surpriseStage" class="surprise-stage">
-                <div class="surprise-banner">✿ hidden starlight & case-file vault</div>
+                <div class="surprise-banner">✿ hidden starlight &amp; case-file vault</div>
                 <div class="surprise-quote">press "open surprise" for a secret note, chime, and cosmic burst~</div>
             </div>
         </div>
 
-        <hr class="section-divider">
         <h2>leave a note for aya:</h2>
         <div class="comments-box">
             <form class="comment-form" onsubmit="addComment(event)">
@@ -428,6 +570,15 @@
     </div>
 
     <script>
+        let chillMode = false;
+        const chillBtn = document.getElementById('chillBtn');
+        chillBtn.onclick = () => {
+            chillMode = !chillMode;
+            document.body.classList.toggle('chill', chillMode);
+            chillBtn.classList.toggle('active', chillMode);
+            chillBtn.textContent = chillMode ? 'chill mode: on' : 'chill mode: off';
+        };
+
         function updateClock() {
             const el = document.getElementById('liveClock');
             if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -444,163 +595,365 @@
             document.getElementById('vibeStatus').textContent = label;
             document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
-            if (label === 'new year') confetti({ particleCount: 110, spread: 100, origin: { y: 0.45 }, colors: ['#f59e0b', '#fde68a', '#a855f7', '#38bdf8', '#ffffff'] });
+            if (!chillMode && label === 'new year') confetti({ particleCount: 110, spread: 100, origin: { y: 0.45 }, colors: ['#f59e0b', '#fde68a', '#a855f7', '#38bdf8', '#ffffff'] });
         }
 
         function triggerConfetti() {
             clicks++;
             localStorage.setItem('aya_cool_clicks', clicks);
             countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
-            confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#1e3a8a', '#ffffff'] });
+            if (!chillMode) confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#1e3a8a', '#ffffff'] });
         }
 
         function spawnPopupAt(x, y, text) {
             const pop = document.createElement('div');
             pop.className = 'meow-pop';
             pop.textContent = text;
-            pop.style.left = (x - 25) + 'px';
-            pop.style.top = (y - 25) + 'px';
+            pop.style.left = (x - 28) + 'px';
+            pop.style.top = (y - 26) + 'px';
             document.body.appendChild(pop);
             setTimeout(() => pop.remove(), 1000);
         }
 
-        function bounceSprite(el) {
+        function bounceEl(el) {
             if (!el) return;
-            el.classList.remove('pet-bounce');
+            el.classList.remove('bounce');
             void el.offsetWidth;
-            el.classList.add('pet-bounce');
+            el.classList.add('bounce');
+            setTimeout(() => el.classList.remove('bounce'), 460);
         }
 
         function meowCat(e, tag = 'cat') {
-            bounceSprite(e.currentTarget);
+            bounceEl(e.currentTarget);
             const meows = ['meow~', 'meaow!', 'mrrp? ✿', 'meow♡', '*purr*'];
             spawnPopupAt(e.clientX, e.clientY, meows[(Math.abs(tag.charCodeAt(0)) + Math.floor(Math.random() * 10)) % meows.length]);
         }
 
-        function petCat(e, which) {
-            bounceSprite(e.currentTarget);
-            const lines = which === 'duo' ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!'] : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
+        function petWalker(e, which) {
+            bounceEl(e.currentTarget);
+            const lines = which === 'twin' ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!'] : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
             spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
         }
 
-        const bouquetBox = document.getElementById('bouquetBox');
-        const giftToggleBtn = document.getElementById('giftToggleBtn');
-        const giftClosedPanel = document.getElementById('giftClosedPanel');
+        const catLane = document.getElementById('catLane');
+        const walkers = [
+            { el: document.getElementById('catTwin'), x: 24, dir: 1, speed: 52, phase: 0 },
+            { el: document.getElementById('catRagdoll'), x: 340, dir: -1, speed: 44, phase: 1.7 }
+        ];
+        let lastFrameTs = performance.now();
+
+        function drawHolidayScene(now) {
+            const canvas = document.getElementById('sceneCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const pulse = chillMode ? 0.5 : (0.5 + 0.5 * Math.sin(now * 0.004));
+
+            const sky = ctx.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#0f1d1b');
+            sky.addColorStop(0.58, '#17382b');
+            sky.addColorStop(1, '#1f1629');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            const bokeh = [[120, 95, 42, '#fde68a'], [265, 70, 28, '#bbf7d0'], [735, 92, 46, '#fef08a'], [850, 145, 32, '#fbcfe8'], [530, 62, 24, '#bae6fd']];
+            for (const [bx, by, br, col] of bokeh) {
+                ctx.save();
+                ctx.globalAlpha = 0.14 + pulse * 0.08;
+                ctx.fillStyle = col;
+                ctx.beginPath();
+                ctx.arc(bx, by, br, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            ctx.fillStyle = '#0d261d';
+            ctx.beginPath();
+            ctx.moveTo(640, 390); ctx.lineTo(780, 90); ctx.lineTo(920, 390); ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#14382a';
+            ctx.beginPath();
+            ctx.moveTo(665, 330); ctx.lineTo(780, 140); ctx.lineTo(895, 330); ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#3b1d2f';
+            ctx.fillRect(0, 378, w, 162);
+            ctx.fillStyle = '#f5d0e6';
+            ctx.fillRect(360, 370, 560, 22);
+
+            const gx = 708, gy = 318, gw = 152, gh = 112;
+            ctx.save();
+            ctx.shadowColor = '#fbbf24';
+            ctx.shadowBlur = 22 + pulse * 24;
+            ctx.fillStyle = '#16a34a';
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.roundRect(gx, gy, gw, gh, 14);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(gx + gw / 2 - 15, gy, 30, gh);
+            ctx.fillRect(gx, gy + gh / 2 - 13, gw, 26);
+
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.ellipse(gx + gw / 2 - 24, gy - 8, 22, 13, -0.35, 0, Math.PI * 2);
+            ctx.ellipse(gx + gw / 2 + 24, gy - 8, 22, 13, 0.35, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = '#7c93e6';
+            ctx.beginPath();
+            ctx.roundRect(225, 290, 260, 250, 72);
+            ctx.fill();
+
+            ctx.fillStyle = '#e08e79';
+            ctx.beginPath();
+            ctx.ellipse(355, 225, 76, 86, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#4a2c22';
+            ctx.beginPath();
+            ctx.arc(355, 202, 82, Math.PI * 0.92, Math.PI * 2.08);
+            ctx.lineTo(436, 365); ctx.lineTo(400, 365); ctx.lineTo(395, 232);
+            ctx.lineTo(315, 232); ctx.lineTo(308, 365); ctx.lineTo(274, 365);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#dc2626';
+            ctx.beginPath();
+            ctx.moveTo(268, 178); ctx.quadraticCurveTo(355, 92, 445, 172); ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#84cc16';
+            ctx.fillRect(268, 168, 177, 20);
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(448, 174, 24, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#1f1622';
+            ctx.ellipse(326, 224, 9, 12, 0, 0, Math.PI * 2);
+            ctx.ellipse(384, 224, 9, 12, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(329, 220, 3.3, 0, Math.PI * 2);
+            ctx.arc(387, 220, 3.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#7f2d28';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.arc(355, 255, 11, 0.2, Math.PI - 0.2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(295, 345); ctx.lineTo(435, 315); ctx.lineTo(450, 415); ctx.lineTo(308, 442); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = '#f472b6';
+            ctx.strokeStyle = '#312e81';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(455, 245, 76, 134, 14);
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#86efac';
+            ctx.fillRect(467, 260, 52, 54);
+            ctx.fillStyle = '#fce7f3';
+            ctx.fillRect(472, 330, 42, 36);
+
+            ctx.fillStyle = '#e08e79';
+            ctx.beginPath();
+            ctx.roundRect(275, 378, 52, 46, 16);
+            ctx.roundRect(435, 352, 52, 44, 16);
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(15, 11, 34, 0.85)';
+            ctx.fillRect(0, 474, w, 66);
+            ctx.fillStyle = '#fef3c7';
+            ctx.font = '700 22px "Courier Prime", monospace';
+            ctx.fillText('Oh, hey. Merry Christmas. The gift is right here—tap to open.', 26, 514);
+        }
+
         const bouquetCanvas = document.getElementById('lavenderCanvas');
         const bCtx = bouquetCanvas.getContext('2d');
+        const topShowcase = document.getElementById('topShowcase');
+        const giftToggleBtn = document.getElementById('giftToggleBtn');
         const bouquetToggle = document.getElementById('bouquetToggle');
-        let giftOpen = false, bouquetPaused = false, bouquetBaked = false, bouquetRaf = null;
-        const sparkles = [];
-        let staticCanvas, headsCanvas;
+        let giftOpen = false, bouquetPaused = false, bouquetBaked = false;
+        let stemsData = [], motes = [], stemLayerCanvas;
 
-        function buildBouquetCache() {
+        function bakeLavenderBouquet() {
             if (bouquetBaked) return;
-            const nodes = [];
-            const golden = Math.PI * (3 - Math.sqrt(5));
-            const knotX = 270, knotY = 475;
-            for (let i = 0; i < 84; i++) {
-                const t = (i + 0.5) / 84;
-                const angle = i * golden;
-                const spread = 135 * Math.sqrt(t);
-                const tipX = knotX + Math.cos(angle) * spread * 1.15;
-                const tipY = 145 + (1 - Math.sqrt(t)) * 130 + Math.sin(angle) * 28;
-                const steps = 16;
-                for (let s = 0; s <= steps; s++) {
-                    const u = s / steps;
-                    const x = knotX + (tipX - knotX) * Math.pow(u, 0.85);
-                    const y = knotY + (tipY - knotY) * u;
-                    const isHead = u > 0.45;
-                    const word = isHead ? 'lavender' : 'stem';
-                    nodes.push({ x, y, ch: word[(i + s) % word.length], color: isHead ? (u > 0.78 ? 'rgb(206,162,255)' : 'rgb(124,88,232)') : 'rgb(82,106,104)', head: isHead });
+            const w = bouquetCanvas.width, h = bouquetCanvas.height;
+            stemLayerCanvas = document.createElement('canvas');
+            stemLayerCanvas.width = w;
+            stemLayerCanvas.height = h;
+            const sCtx = stemLayerCanvas.getContext('2d');
+
+            const bg = sCtx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, w * 0.65);
+            bg.addColorStop(0, '#1e133b');
+            bg.addColorStop(1, '#070510');
+            sCtx.fillStyle = bg;
+            sCtx.fillRect(0, 0, w, h);
+
+            sCtx.fillStyle = 'rgba(129, 140, 248, 0.16)';
+            sCtx.beginPath();
+            sCtx.moveTo(w * 0.5, 435);
+            sCtx.lineTo(w * 0.22, 175);
+            sCtx.lineTo(w * 0.5, 255);
+            sCtx.lineTo(w * 0.78, 175);
+            sCtx.closePath();
+            sCtx.fill();
+
+            stemsData = [];
+            for (let i = 0; i < 62; i++) {
+                const t = i / 61;
+                const spread = (t - 0.5) * 440;
+                const tipX = w * 0.5 + spread + Math.sin(i * 2.3) * 28;
+                const tipY = 82 + Math.abs(t - 0.5) * 145 + (i % 5) * 14;
+                const ctrlX = w * 0.5 + spread * 0.55;
+                const ctrlY = 305;
+                const depth = 0.45 + 0.55 * Math.cos((t - 0.5) * Math.PI);
+
+                sCtx.strokeStyle = `rgba(92, 128, 114, ${0.35 + depth * 0.45})`;
+                sCtx.lineWidth = 2.2 + depth * 2;
+                sCtx.beginPath();
+                sCtx.moveTo(w * 0.5, 540);
+                sCtx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                sCtx.stroke();
+
+                const florets = [];
+                for (let f = 0; f < 13; f++) {
+                    const along = f / 12;
+                    const fx = tipX + (ctrlX - tipX) * along * 0.42;
+                    const fy = tipY + along * 86;
+                    const r = (1 - along * 0.45) * (5.5 + depth * 4.2);
+                    const hue = 258 + (i * 5 + f * 3) % 34;
+                    const light = 46 + (1 - along) * 32;
+                    florets.push({ fx, fy, r, color: `hsl(${hue}, 78%, ${light}%)` });
                 }
+                stemsData.push({ tipX, tipY, depth, florets, phase: i * 0.37 });
             }
-            for (let r = 0; r < 220; r++) {
-                const v = r / 220;
-                const side = r % 2 === 0 ? -1 : 1;
-                const x = knotX + side * (16 + v * 195) * (0.85 + 0.15 * Math.sin(r * 1.7));
-                const y = knotY - v * 215 + Math.cos(r * 0.9) * 14;
-                const word = 'cellophane';
-                nodes.push({ x, y, ch: word[r % word.length], color: 'rgba(118,116,255,0.58)', head: false });
-            }
-            const tag = 'bloomwithgrace';
-            for (let i = 0; i < tag.length * 2; i++) {
-                nodes.push({ x: knotX + 26 + (i % tag.length) * 7, y: knotY + 46 + Math.floor(i / tag.length) * 11, ch: tag[i % tag.length], color: '#f3e8ff', head: false });
-            }
-            staticCanvas = document.createElement('canvas');
-            headsCanvas = document.createElement('canvas');
-            staticCanvas.width = headsCanvas.width = bouquetCanvas.width;
-            staticCanvas.height = headsCanvas.height = bouquetCanvas.height;
-            const sCtx = staticCanvas.getContext('2d');
-            const hCtx = headsCanvas.getContext('2d');
-            sCtx.font = hCtx.font = '11px "Courier Prime", monospace';
-            for (const n of nodes) {
-                const ctx = n.head ? hCtx : sCtx;
-                ctx.fillStyle = n.color;
-                ctx.fillText(n.ch, n.x, n.y);
-            }
+
+            sCtx.fillStyle = '#6d28d9';
+            sCtx.beginPath();
+            sCtx.roundRect(w * 0.5 - 66, 422, 132, 34, 14);
+            sCtx.fill();
+            sCtx.strokeStyle = '#e9d5ff';
+            sCtx.lineWidth = 2;
+            sCtx.stroke();
+
+            motes = Array.from({ length: 36 }, (_, i) => ({
+                x: (i * 97) % w,
+                y: (i * 71) % h,
+                r: 1.5 + (i % 3) * 1.4,
+                vy: 0.35 + (i % 4) * 0.18,
+                phase: i * 0.6
+            }));
             bouquetBaked = true;
         }
 
-        function renderBouquet(now) {
-            if (!giftOpen) return;
-            if (!bouquetPaused) {
-                bCtx.clearRect(0, 0, bouquetCanvas.width, bouquetCanvas.height);
-                bCtx.drawImage(staticCanvas, 0, 0);
-                bCtx.drawImage(headsCanvas, Math.sin(now * 0.002) * 6, 0);
-                for (let i = sparkles.length - 1; i >= 0; i--) {
-                    const sp = sparkles[i];
-                    sp.y -= 1.2; sp.life -= 0.03;
-                    if (sp.life <= 0) { sparkles.splice(i, 1); continue; }
-                    bCtx.fillStyle = `rgba(243,232,255,${sp.life})`;
-                    bCtx.fillText('✦', sp.x, sp.y);
+        function drawLavenderBouquet(now) {
+            bakeLavenderBouquet();
+            const w = bouquetCanvas.width, h = bouquetCanvas.height;
+            bCtx.clearRect(0, 0, w, h);
+            bCtx.drawImage(stemLayerCanvas, 0, 0);
+
+            for (const st of stemsData) {
+                const sway = chillMode ? 0 : Math.sin(now * 0.0018 + st.phase) * (5 + st.depth * 7);
+                for (const fl of st.florets) {
+                    bCtx.fillStyle = fl.color;
+                    bCtx.beginPath();
+                    bCtx.arc(fl.fx + sway, fl.fy, fl.r, 0, Math.PI * 2);
+                    bCtx.fill();
                 }
             }
-            bouquetRaf = requestAnimationFrame(renderBouquet);
+
+            for (const m of motes) {
+                if (!chillMode && !bouquetPaused) {
+                    m.y -= m.vy;
+                    if (m.y < -12) m.y = h + 12;
+                }
+                const alpha = 0.35 + 0.45 * Math.sin(now * 0.003 + m.phase);
+                bCtx.fillStyle = `rgba(243, 232, 255, ${alpha})`;
+                bCtx.beginPath();
+                bCtx.arc(m.x + Math.sin(now * 0.0015 + m.phase) * 10, m.y, m.r, 0, Math.PI * 2);
+                bCtx.fill();
+            }
         }
 
         function setGiftOpen(open) {
             giftOpen = open;
-            bouquetBox.classList.toggle('open', open);
+            topShowcase.classList.toggle('open', open);
             giftToggleBtn.textContent = open ? 'close gift' : 'open gift';
             bouquetToggle.style.display = open ? 'inline-block' : 'none';
             if (open) {
-                buildBouquetCache();
                 bouquetPaused = false;
                 bouquetToggle.textContent = 'pause';
-                if (!bouquetRaf) bouquetRaf = requestAnimationFrame(renderBouquet);
-            } else if (bouquetRaf) {
-                cancelAnimationFrame(bouquetRaf);
-                bouquetRaf = null;
+                bakeLavenderBouquet();
             }
         }
 
         giftToggleBtn.onclick = () => setGiftOpen(!giftOpen);
-        giftClosedPanel.onclick = () => setGiftOpen(true);
         bouquetToggle.onclick = () => { bouquetPaused = !bouquetPaused; bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause'; };
+        document.getElementById('sceneCanvas').onclick = () => setGiftOpen(true);
         bouquetCanvas.onclick = (e) => {
             const rect = bouquetCanvas.getBoundingClientRect();
             const x = ((e.clientX - rect.left) / rect.width) * bouquetCanvas.width;
             const y = ((e.clientY - rect.top) / rect.height) * bouquetCanvas.height;
-            for (let i = 0; i < 8; i++) sparkles.push({ x: x + (Math.random() - 0.5) * 40, y: y + (Math.random() - 0.5) * 40, life: 1 });
+            motes.push({ x, y, r: 4, vy: 1.4, phase: Math.random() * 6 });
         };
 
-        const catStyles = [{ body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' }, { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' }, { body: '#e0e7ff', shade: '#a5b4fc', trim: '#4f46e5', eye: '#1e3a8a' }];
+        function animLoop(now) {
+            const dt = Math.min(0.05, (now - lastFrameTs) / 1000);
+            lastFrameTs = now;
+
+            if (!giftOpen) drawHolidayScene(now);
+            else if (!bouquetPaused) drawLavenderBouquet(now);
+
+            const laneW = catLane.clientWidth || 680;
+            for (const wCat of walkers) {
+                if (!chillMode) {
+                    wCat.x += wCat.dir * wCat.speed * dt;
+                    if (wCat.x <= 8) { wCat.x = 8; wCat.dir = 1; }
+                    if (wCat.x >= laneW - 120) { wCat.x = laneW - 120; wCat.dir = -1; }
+                }
+                const stepBob = chillMode ? 0 : Math.abs(Math.sin(now * 0.008 + wCat.phase)) * -6;
+                const scaleX = wCat.dir === -1 ? -1 : 1;
+                wCat.el.style.transform = `translate3d(${wCat.x}px, ${stepBob}px, 0) scaleX(${scaleX})`;
+            }
+            requestAnimationFrame(animLoop);
+        }
+        requestAnimationFrame(animLoop);
+
+        const catStyles = [
+            { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
+            { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#78350f' },
+            { body: '#ede9fe', shade: '#c4b5fd', trim: '#7c3aed', eye: '#4c1d95' }
+        ];
         let catIndex = 0;
         const newCatSvg = document.getElementById('newCatSvg'), newCatStatus = document.getElementById('newCatStatus'), dropzone = document.getElementById('newCatDropzone'), fishEl = document.getElementById('draggableFish');
         function renderNewCat(happy = false) {
             const c = catStyles[catIndex % catStyles.length];
-            const eyes = happy ? `<path fill="${c.eye}" d="M9 8h2v1H9V8zm5 0h2v1h-2V8z"/>` : `<path class="cat-eye-blink" fill="${c.eye}" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>`;
-            newCatSvg.innerHTML = `<path class="cat-ear-l" fill="${c.trim}" d="M7 3h2v3H7V3z"/><path class="cat-ear-r" fill="${c.trim}" d="M17 3h2v3h-2V3z"/><path fill="#1e293b" d="M7 6h12v7h1v10H6V13h1V6z"/><path fill="${c.body}" d="M8 6h10v6h1v11H7V12h1V6z"/><path fill="${c.shade}" d="M9 13h8v5H9v-5zm-1 6h3v4H8v-4zm7 0h3v4h-3v-4z"/>${eyes}<path fill="#f472b6" d="M12 11h2v1h-2v-1z"/>`;
+            const eyes = happy
+                ? `<path d="M35 37 Q40 31 45 37" fill="none" stroke="${c.eye}" stroke-width="3" stroke-linecap="round"/><path d="M51 37 Q56 31 61 37" fill="none" stroke="${c.eye}" stroke-width="3" stroke-linecap="round"/>`
+                : `<ellipse cx="40" cy="36" rx="3.2" ry="4.2" fill="${c.eye}"/><ellipse cx="56" cy="36" rx="3.2" ry="4.2" fill="${c.eye}"/>`;
+            newCatSvg.innerHTML = `<ellipse cx="48" cy="77" rx="26" ry="4.5" fill="rgba(15,23,42,0.22)"/><path fill="${c.shade}" d="M68 54 Q85 43 81 27 Q78 22 74 29 Q77 39 65 49 Z"/><rect x="26" y="34" width="44" height="36" rx="16" fill="${c.body}" stroke="${c.trim}" stroke-width="2.2"/><polygon points="30,36 24,14 41,30" fill="${c.trim}"/><polygon points="66,36 72,14 55,30" fill="${c.trim}"/><circle cx="48" cy="36" r="18" fill="${c.body}" stroke="${c.trim}" stroke-width="2.2"/>${eyes}<polygon points="46,42 50,42 48,45" fill="#fb7185"/>`;
         }
-        function spawnNewCat() { catIndex++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); bounceSprite(newCatSvg); }
+        function spawnNewCat() { catIndex++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); bounceEl(newCatSvg); }
         let isDragging = false;
-        function moveFish(x, y) { fishEl.style.left = (x - 32) + 'px'; fishEl.style.top = (y - 20) + 'px'; }
+        function moveFish(x, y) { fishEl.style.left = (x - 36) + 'px'; fishEl.style.top = (y - 22) + 'px'; }
         fishEl.addEventListener('pointerdown', (e) => { isDragging = true; fishEl.setPointerCapture(e.pointerId); fishEl.classList.add('dragging'); moveFish(e.clientX, e.clientY); });
         fishEl.addEventListener('pointermove', (e) => { if (!isDragging) return; moveFish(e.clientX, e.clientY); const r = dropzone.getBoundingClientRect(); dropzone.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); });
         fishEl.addEventListener('pointerup', (e) => {
             if (!isDragging) return; isDragging = false; fishEl.classList.remove('dragging'); fishEl.style.left = fishEl.style.top = ''; dropzone.classList.remove('over');
             const r = dropzone.getBoundingClientRect();
-            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); bounceSprite(newCatSvg); newCatStatus.textContent = 'yum! happy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom! ♡'); }
+            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); bounceEl(newCatSvg); newCatStatus.textContent = 'yum! happy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom! ♡'); }
         });
         renderNewCat(false);
 
@@ -692,14 +1045,14 @@
         function resetRealChess() { realGrid = initRealChess(); realSelected = null; realTurn = 'w'; realOver = false; realStatusEl.textContent = '✿ 8×8 chess: your turn (white)'; renderRealChess(); }
         resetRealChess();
 
-        const surprises = [{ title: '✦ Case File #019: Midnight Observation ✦', note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.' }, { title: '✦ Secret Starlight Blessing ✦', note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!' }, { title: '✦ Cat Council Decree ✦', note: 'All pixel cats officially declare this page 100% certified cozy.' }];
+        const surprises = [{ title: '✦ Case File #019: Midnight Observation ✦', note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.' }, { title: '✦ Secret Starlight Blessing ✦', note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!' }, { title: '✦ Cat Council Decree ✦', note: 'All pacing cats officially declare this page 100% certified cozy.' }];
         let surpriseIdx = 0;
         function triggerSurprise(e) {
             const item = surprises[surpriseIdx++ % surprises.length];
             document.getElementById('surpriseStage').innerHTML = `<div class="surprise-banner">${escapeHTML(item.title)}</div><div class="surprise-quote">${escapeHTML(item.note)}</div>`;
             try { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) { const ctx = new Ctx(); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.08); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.35); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.36); }); } } catch {}
             spawnPopupAt(e.clientX, e.clientY, 'surprise! ✦');
-            confetti({ particleCount: 85, spread: 95, origin: { y: 0.78 }, colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff'] });
+            if (!chillMode) confetti({ particleCount: 85, spread: 95, origin: { y: 0.78 }, colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff'] });
         }
 
         const commentList = document.getElementById('commentList'), postBtn = document.getElementById('postBtn');
