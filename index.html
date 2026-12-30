@@ -37,170 +37,34 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        body[data-vibe="cozy blue"] {
-            --page-bg: #ffffff; --surface-bg: #f0f7ff; --card-bg: #ffffff; --header-bg: #f8fafc;
-            --ink: #1e3a8a; --accent: #3b82f6; --accent-strong: #2563eb; --border-soft: #93c5fd;
-            --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15);
-            --font-main: 'Quicksand', sans-serif; --font-display: 'Quicksand', sans-serif;
-            --radius-box: 16px; --radius-card: 12px;
-        }
+        body[data-vibe="cozy blue"] { --page-bg: #ffffff; --surface-bg: #f0f7ff; --card-bg: #ffffff; --header-bg: #f8fafc; --ink: #1e3a8a; --accent: #3b82f6; --accent-strong: #2563eb; --border-soft: #93c5fd; --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15); --font-main: 'Quicksand', sans-serif; --font-display: 'Quicksand', sans-serif; --radius-box: 16px; --radius-card: 12px; }
+        body[data-vibe="mentalist tea"] { --page-bg: #f7f1e3; --surface-bg: #efe3c8; --card-bg: #fffdf7; --header-bg: #e7d5b0; --ink: #451a03; --accent: #b45309; --accent-strong: #78350f; --border-soft: #d97706; --shadow-soft: 0 8px 22px rgba(120, 53, 15, 0.16); --font-main: 'Courier Prime', monospace; --font-display: 'Fraunces', serif; --radius-box: 10px; --radius-card: 6px; }
+        body[data-vibe="cat nap"] { --page-bg: #faf5ff; --surface-bg: #f3e8ff; --card-bg: #ffffff; --header-bg: #ede9fe; --ink: #4c1d95; --accent: #8b5cf6; --accent-strong: #7c3aed; --border-soft: #c4b5fd; --shadow-soft: 0 8px 24px rgba(139, 92, 246, 0.2); --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif; --radius-box: 24px; --radius-card: 18px; }
+        body[data-vibe="goth"] { --page-bg: #09090b; --surface-bg: #18181b; --card-bg: #111115; --header-bg: #141418; --ink: #f4f4f5; --accent: #a855f7; --accent-strong: #9333ea; --border-soft: #7e22ce; --shadow-soft: 0 0 24px rgba(168, 85, 247, 0.28); --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif; --radius-box: 6px; --radius-card: 4px; }
+        body[data-vibe="midnight rain"] { --page-bg: #0b1320; --surface-bg: #132238; --card-bg: #182b46; --header-bg: #0f1c2e; --ink: #e0f2fe; --accent: #38bdf8; --accent-strong: #0284c7; --border-soft: #0ea5e9; --shadow-soft: 0 10px 26px rgba(14, 165, 233, 0.22); --font-main: 'Courier Prime', monospace; --font-display: 'Quicksand', sans-serif; --radius-box: 14px; --radius-card: 10px; }
+        body[data-vibe="crimson page"] { --page-bg: #2a070c; --surface-bg: #450a14; --card-bg: #1c0508; --header-bg: #3b0811; --ink: #ffe4e6; --accent: #f43f5e; --accent-strong: #e11d48; --border-soft: #fb7185; --shadow-soft: 0 10px 26px rgba(244, 63, 94, 0.24); --font-main: 'Fraunces', serif; --font-display: 'Fraunces', serif; --radius-box: 12px; --radius-card: 8px; }
+        body[data-vibe="new year"] { --page-bg: #090b1a; --surface-bg: #131936; --card-bg: #1a2247; --header-bg: #0e132b; --ink: #fef3c7; --accent: #f59e0b; --accent-strong: #d97706; --border-soft: #fde68a; --shadow-soft: 0 10px 30px rgba(245, 158, 11, 0.28); --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif; --radius-box: 18px; --radius-card: 12px; }
 
-        body[data-vibe="mentalist tea"] {
-            --page-bg: #f7f1e3; --surface-bg: #efe3c8; --card-bg: #fffdf7; --header-bg: #e7d5b0;
-            --ink: #451a03; --accent: #b45309; --accent-strong: #78350f; --border-soft: #d97706;
-            --shadow-soft: 0 8px 22px rgba(120, 53, 15, 0.16);
-            --font-main: 'Courier Prime', monospace; --font-display: 'Fraunces', serif;
-            --radius-box: 10px; --radius-card: 6px;
-        }
+        .hero-header { width: 100%; padding: 16px 12px; text-align: center; background: var(--header-bg); border-bottom: 3px solid var(--accent); margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+        .hero-title { font-family: var(--font-display); font-size: 3.2rem; font-weight: 700; letter-spacing: 5px; margin: 0; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 16px; }
+        .header-meta { margin-top: 8px; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 0.9rem; font-weight: 700; }
+        .clock-pill, .ny-pill { background: var(--card-bg); color: var(--ink); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 3px 12px; }
+        .ny-pill { display: none; background: linear-gradient(135deg, #f59e0b, #a855f7); color: #ffffff; border-color: #fde68a; }
+        body[data-vibe="new year"] .ny-pill { display: inline-block; }
+        .flower-icon { font-size: 2rem; color: var(--accent); animation: spin-slow 8s linear infinite; }
+        @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        body[data-vibe="cat nap"] {
-            --page-bg: #faf5ff; --surface-bg: #f3e8ff; --card-bg: #ffffff; --header-bg: #ede9fe;
-            --ink: #4c1d95; --accent: #8b5cf6; --accent-strong: #7c3aed; --border-soft: #c4b5fd;
-            --shadow-soft: 0 8px 24px rgba(139, 92, 246, 0.2);
-            --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif;
-            --radius-box: 24px; --radius-card: 18px;
-        }
+        .main-container { width: 90%; max-width: 720px; display: flex; flex-direction: column; align-items: flex-start; }
+        h2 { font-family: var(--font-display); font-size: 1.65rem; color: var(--ink); margin: 0 0 12px 0; font-weight: 700; }
 
-        body[data-vibe="goth"] {
-            --page-bg: #09090b; --surface-bg: #18181b; --card-bg: #111115; --header-bg: #141418;
-            --ink: #f4f4f5; --accent: #a855f7; --accent-strong: #9333ea; --border-soft: #7e22ce;
-            --shadow-soft: 0 0 24px rgba(168, 85, 247, 0.28);
-            --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif;
-            --radius-box: 6px; --radius-card: 4px;
+        .bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .butterfly-box, .mini-chess-box, .extra-square-box, .comments-box, .bouquet-box {
+            width: 100%; background: var(--surface-bg); border: 2.5px solid var(--accent); border-radius: var(--radius-box); padding: 18px 22px; margin-bottom: 28px; box-sizing: border-box; box-shadow: var(--shadow-soft);
         }
-
-        body[data-vibe="midnight rain"] {
-            --page-bg: #0b1320; --surface-bg: #132238; --card-bg: #182b46; --header-bg: #0f1c2e;
-            --ink: #e0f2fe; --accent: #38bdf8; --accent-strong: #0284c7; --border-soft: #0ea5e9;
-            --shadow-soft: 0 10px 26px rgba(14, 165, 233, 0.22);
-            --font-main: 'Courier Prime', monospace; --font-display: 'Quicksand', sans-serif;
-            --radius-box: 14px; --radius-card: 10px;
-        }
-
-        body[data-vibe="crimson page"] {
-            --page-bg: #2a070c; --surface-bg: #450a14; --card-bg: #1c0508; --header-bg: #3b0811;
-            --ink: #ffe4e6; --accent: #f43f5e; --accent-strong: #e11d48; --border-soft: #fb7185;
-            --shadow-soft: 0 10px 26px rgba(244, 63, 94, 0.24);
-            --font-main: 'Fraunces', serif; --font-display: 'Fraunces', serif;
-            --radius-box: 12px; --radius-card: 8px;
-        }
-
-        body[data-vibe="new year"] {
-            --page-bg: #090b1a; --surface-bg: #131936; --card-bg: #1a2247; --header-bg: #0e132b;
-            --ink: #fef3c7; --accent: #f59e0b; --accent-strong: #d97706; --border-soft: #fde68a;
-            --shadow-soft: 0 10px 30px rgba(245, 158, 11, 0.28);
-            --font-main: 'Quicksand', sans-serif; --font-display: 'Fraunces', serif;
-            --radius-box: 18px; --radius-card: 12px;
-        }
-
-        .hero-header {
-            width: 100%;
-            padding: 16px 12px;
-            text-align: center;
-            background: var(--header-bg);
-            border-bottom: 3px solid var(--accent);
-            margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-            transition: background 0.25s ease, border-color 0.25s ease;
-        }
-
-        .hero-title {
-            font-family: var(--font-display);
-            font-size: 3.2rem;
-            font-weight: 700;
-            letter-spacing: 5px;
-            margin: 0;
-            color: var(--ink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-        }
-
-        .header-meta {
-            margin-top: 8px;
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-
-        .clock-pill, .ny-pill {
-            background: var(--card-bg);
-            color: var(--ink);
-            border: 1.5px solid var(--border-soft);
-            border-radius: 999px;
-            padding: 3px 12px;
-        }
-
-        .ny-pill {
-            display: none;
-            background: linear-gradient(135deg, #f59e0b, #a855f7);
-            color: #ffffff;
-            border-color: #fde68a;
-        }
-
-        body[data-vibe="new year"] .ny-pill {
-            display: inline-block;
-        }
-
-        .flower-icon {
-            font-size: 2rem;
-            color: var(--accent);
-            animation: spin-slow 8s linear infinite;
-        }
-
-        @keyframes spin-slow {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .main-container {
-            width: 90%;
-            max-width: 720px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        h2 {
-            font-family: var(--font-display);
-            font-size: 1.65rem;
-            color: var(--ink);
-            margin: 0 0 12px 0;
-            font-weight: 700;
-            text-align: left;
-        }
-
-        .bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .butterfly-box,
-        .mini-chess-box, .extra-square-box, .comments-box, .bouquet-box {
-            transform-style: preserve-3d;
-            transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .bio-box {
-            width: 100%; background: var(--surface-bg); border: 2.5px solid var(--accent);
-            border-radius: var(--radius-box); padding: 22px; margin-bottom: 28px;
-            box-sizing: border-box; box-shadow: var(--shadow-soft);
-            display: flex; flex-direction: column; gap: 12px;
-        }
-
-        .basics-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
-        }
-
-        .bio-row {
-            background: var(--card-bg); border: 1.5px solid var(--border-soft);
-            border-radius: var(--radius-card); padding: 11px 14px; min-height: 44px;
-            box-sizing: border-box; transition: all 0.25s ease;
-        }
-
+        .bio-box { display: flex; flex-direction: column; gap: 12px; }
+        .basics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+        .bio-row { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 11px 14px; min-height: 44px; box-sizing: border-box; }
         .bio-label { font-weight: 700; font-size: 0.98rem; color: var(--ink); display: block; margin-bottom: 4px; }
         .bio-space { min-height: 20px; user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-
         .nick-zombie { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; border-radius: 999px; padding: 2px 10px; font-size: 0.88rem; font-weight: 700; }
         .nick-avastar { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #60a5fa; border-radius: 999px; padding: 2px 10px; font-size: 0.88rem; font-weight: 700; }
         .hobby-chip { border-radius: 999px; padding: 2px 10px; font-size: 0.88rem; font-weight: 700; }
@@ -209,220 +73,164 @@
         .hobby-nature { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
         .hobby-reading { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
 
-        .vibe-bar {
-            width: 100%; background: var(--surface-bg); border: 2.5px solid var(--accent);
-            border-radius: var(--radius-box); padding: 14px 20px; margin-bottom: 28px;
-            box-sizing: border-box; box-shadow: var(--shadow-soft);
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-        }
-
-        .vibe-label { font-weight: 700; font-size: 0.98rem; color: var(--ink); }
+        .vibe-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .vibe-label { font-weight: 700; font-size: 0.98rem; }
         .vibe-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-
-        .vibe-btn {
-            font-family: var(--font-main); font-size: 0.88rem; font-weight: 700; color: var(--ink);
-            background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 20px;
-            padding: 5px 13px; cursor: pointer; transition: all 0.15s ease;
-        }
-
-        .vibe-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-        .vibe-btn.active {
-            background: var(--accent); color: #ffffff; border-color: var(--accent-strong);
-            box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
-        }
-
+        .vibe-btn { font-family: var(--font-main); font-size: 0.88rem; font-weight: 700; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 5px 13px; cursor: pointer; }
+        .vibe-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent-strong); }
         .section-divider { width: 100%; border: none; border-top: 2px solid var(--border-soft); margin: 0 0 25px 0; }
 
-        .interactive-area {
-            display: flex; align-items: center; justify-content: space-between; width: 100%;
-            background: var(--surface-bg); border: 2.5px solid var(--accent); border-radius: var(--radius-box);
-            padding: 20px 28px; margin-bottom: 32px; box-sizing: border-box; box-shadow: var(--shadow-soft);
-            background-image: radial-gradient(color-mix(in srgb, var(--accent) 28%, transparent) 1.5px, transparent 1.5px);
-            background-size: 18px 18px;
-        }
-
+        .interactive-area { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; margin-bottom: 32px; background-image: radial-gradient(color-mix(in srgb, var(--accent) 28%, transparent) 1.5px, transparent 1.5px); background-size: 18px 18px; }
         .cool-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-
-        .cool-btn {
-            position: relative; overflow: hidden;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
-            color: white; border: 2px solid var(--border-soft); padding: 14px 38px;
-            font-family: var(--font-main); font-size: 1.25rem; font-weight: 700; border-radius: 30px;
-            cursor: pointer; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent);
-            transition: transform 0.15s ease, box-shadow 0.2s ease; outline: none;
-        }
-
-        .cool-btn:hover { transform: translateY(-3px) scale(1.03); }
+        .cool-btn { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); color: white; border: 2px solid var(--border-soft); padding: 14px 38px; font-family: var(--font-main); font-size: 1.25rem; font-weight: 700; border-radius: 30px; cursor: pointer; transition: transform 0.16s ease; }
         .cool-btn:active { transform: scale(0.94); }
+        .cool-count { font-size: 0.9rem; font-weight: 700; background: var(--card-bg); border: 1.5px solid var(--border-soft); padding: 3px 12px; border-radius: 20px; }
 
-        .cool-count {
-            font-size: 0.9rem; font-weight: 700; color: var(--ink);
-            background: var(--card-bg); border: 1.5px solid var(--border-soft);
-            padding: 3px 12px; border-radius: 20px;
+        .cat-sprite, .mini-meow-cat, .new-cat-sprite {
+            shape-rendering: geometricPrecision;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            transform-origin: center bottom;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
         }
-
         .cat-sprite {
-            height: 92px; width: auto; image-rendering: pixelated; cursor: pointer;
-            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.28));
-            transition: transform 0.18s ease;
-            animation: float-cat 2.2s infinite alternate ease-in-out;
+            height: 104px;
+            width: auto;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.24));
+            animation: cat-alive-left 3.2s ease-in-out infinite;
         }
-
-        .cat-sprite:hover { transform: translateY(-6px) scale(1.08) rotate3d(0, 1, 0, 14deg); }
-        .cat-sprite.right { animation-delay: 0.6s; }
-        .cat-sprite.right:hover { transform: translateY(-6px) scale(1.08) rotate3d(0, 1, 0, -14deg); }
-
+        .cat-sprite.right {
+            animation: cat-alive-right 3.4s ease-in-out infinite;
+            animation-delay: 0.7s;
+        }
+        .cat-sprite:hover, .new-cat-sprite:hover { transform: translateY(-4px) scale(1.06); }
+        .cat-sprite.pet-bounce, .new-cat-sprite.pet-bounce { animation: cat-squash 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .mini-meow-cat {
-            height: 44px; width: auto; image-rendering: pixelated; cursor: pointer;
-            transition: transform 0.15s ease; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+            height: 48px;
+            width: auto;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+            animation: mini-bob 2.8s ease-in-out infinite;
         }
-        .mini-meow-cat:hover { transform: scale(1.14) translateY(-3px) rotate(-4deg); }
-
-        @keyframes float-cat { from { transform: translateY(0); } to { transform: translateY(-6px); } }
-
-        .meow-pop {
-            position: fixed; pointer-events: none; font-weight: 700; color: var(--ink);
-            background: var(--card-bg); border: 1.5px solid var(--accent); padding: 3px 9px;
-            border-radius: 12px; font-size: 0.95rem; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-            animation: pop-up 1s ease-out forwards; z-index: 99;
+        .new-cat-sprite {
+            height: 88px;
+            width: auto;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24));
+            animation: cat-alive-left 3.1s ease-in-out infinite;
         }
+        .cat-ear-l, .cat-ear-r { transform-box: fill-box; transform-origin: center bottom; }
+        .cat-ear-l { animation: ear-twitch-l 4.5s ease-in-out infinite; }
+        .cat-ear-r { animation: ear-twitch-r 5.2s ease-in-out infinite; }
+        .cat-tail { transform-box: fill-box; transform-origin: left bottom; animation: tail-sway 2.6s ease-in-out infinite; }
+        .cat-eye-blink { transform-box: fill-box; transform-origin: center; animation: eye-blink 4.8s ease-in-out infinite; }
 
-        @keyframes pop-up {
-            0% { opacity: 1; transform: translateY(0) scale(0.9); }
-            100% { opacity: 0; transform: translateY(-40px) scale(1.08); }
+        @keyframes cat-alive-left {
+            0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+            50% { transform: translateY(-5px) scaleY(1.035) scaleX(0.985); }
         }
-
-        .bouquet-box {
-            width: 100%;
-            background: #05050a;
-            border: 2.5px solid var(--accent);
-            border-radius: var(--radius-box);
-            padding: 16px;
-            margin-bottom: 32px;
-            box-sizing: border-box;
-            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.25);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        @keyframes cat-alive-right {
+            0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+            50% { transform: translateY(-6px) scaleY(1.03) scaleX(0.988); }
         }
-
-        .bouquet-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            color: #e2d9ff;
-            font-size: 0.92rem;
-            font-weight: 700;
+        @keyframes mini-bob {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(2deg); }
         }
-
-        .bouquet-controls {
-            display: flex;
-            gap: 8px;
-            align-items: center;
+        @keyframes cat-squash {
+            0% { transform: scale(1, 1); }
+            30% { transform: scale(1.16, 0.84) translateY(3px); }
+            65% { transform: scale(0.94, 1.09) translateY(-8px); }
+            100% { transform: scale(1, 1); }
         }
-
-        .bouquet-btn {
-            font-family: var(--font-main);
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #ffffff;
-            background: #6d28d9;
-            border: 1px solid #c4b5fd;
-            border-radius: 10px;
-            padding: 5px 12px;
-            cursor: pointer;
+        @keyframes ear-twitch-l {
+            0%, 84%, 100% { transform: rotate(0deg); }
+            88% { transform: rotate(-9deg); }
+            93% { transform: rotate(3deg); }
+        }
+        @keyframes ear-twitch-r {
+            0%, 76%, 100% { transform: rotate(0deg); }
+            80% { transform: rotate(9deg); }
+            85% { transform: rotate(-3deg); }
+        }
+        @keyframes tail-sway {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(7deg); }
+        }
+        @keyframes eye-blink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
         }
 
-        .bouquet-canvas {
-            width: 100%;
-            max-width: 540px;
-            aspect-ratio: 9 / 14;
-            align-self: center;
-            border-radius: 12px;
-            background: #000000;
-            cursor: pointer;
-            display: block;
-        }
+        .meow-pop { position: fixed; pointer-events: none; font-weight: 700; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--accent); padding: 3px 9px; border-radius: 12px; font-size: 0.95rem; animation: pop-up 1s ease-out forwards; z-index: 99; }
+        @keyframes pop-up { 0% { opacity: 1; transform: translateY(0) scale(0.9); } 100% { opacity: 0; transform: translateY(-40px) scale(1.08); } }
 
-        .fish-cat-box, .butterfly-box, .extra-square-box, .comments-box {
-            width: 100%; background: var(--surface-bg); border: 2.5px solid var(--accent);
-            border-radius: var(--radius-box); padding: 18px 24px; margin-bottom: 32px;
-            box-sizing: border-box; box-shadow: var(--shadow-soft);
-        }
+        .bouquet-box { background: #090814; color: #ede9fe; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .bouquet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.95rem; font-weight: 700; }
+        .bouquet-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+        .bouquet-btn { font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; color: #ffffff; background: #6d28d9; border: 1px solid #c4b5fd; border-radius: 10px; padding: 6px 13px; cursor: pointer; }
+        .gift-closed-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 34px 16px; border-radius: 12px; background: radial-gradient(circle at top, #241547, #0d0a1a); border: 1.5px dashed #a78bfa; cursor: pointer; transition: transform 0.2s ease; }
+        .gift-closed-panel:hover { transform: scale(1.015); }
+        .gift-icon { font-size: 3.2rem; line-height: 1; animation: mini-bob 2.2s ease-in-out infinite; }
+        .bouquet-canvas { width: 100%; max-width: 540px; aspect-ratio: 9 / 14; align-self: center; border-radius: 12px; background: #000000; cursor: pointer; display: none; }
+        .bouquet-box.open .gift-closed-panel { display: none; }
+        .bouquet-box.open .bouquet-canvas { display: block; }
 
-        .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-        .fish-tray { display: flex; align-items: center; gap: 12px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 16px; }
-        .fish-sprite { width: 56px; height: 36px; image-rendering: pixelated; cursor: grab; touch-action: none; }
-        .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; transform: scale(1.15) rotate(-8deg); pointer-events: none; }
-
-        .new-cat-dropzone { display: flex; align-items: center; gap: 14px; background: var(--card-bg); border: 2px dashed var(--border-soft); border-radius: var(--radius-card); padding: 10px 18px; min-width: 240px; justify-content: center; }
-        .new-cat-dropzone.over { border-color: var(--accent-strong); background: var(--surface-bg); }
-        .new-cat-sprite { height: 76px; width: auto; image-rendering: pixelated; cursor: pointer; animation: float-cat 2.2s infinite alternate ease-in-out; }
+        .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 32px; }
+        .fish-tray { display: flex; align-items: center; gap: 12px; background: transparent; border: none; padding: 4px 0; }
+        .fish-sprite { width: 64px; height: 40px; shape-rendering: geometricPrecision; cursor: grab; touch-action: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22)); animation: mini-bob 2.1s ease-in-out infinite; }
+        .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; transform: scale(1.18) rotate(-8deg); pointer-events: none; animation: none; }
+        .new-cat-dropzone { display: flex; align-items: center; gap: 16px; background: transparent; border: none; border-radius: var(--radius-card); padding: 6px 10px; min-width: 240px; justify-content: center; }
+        .new-cat-dropzone.over { outline: 2px dashed var(--accent-strong); background: color-mix(in srgb, var(--card-bg) 55%, transparent); }
         .new-cat-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-        .new-cat-status { font-size: 0.9rem; font-weight: 700; color: var(--ink); }
-        .next-cat-btn, .vault-open-btn, .pull-btn, .vault-close-btn, .mini-chess-reset, .post-btn, .mp-toggle {
-            font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; color: #ffffff;
-            background: var(--accent); border: none; border-radius: 10px; padding: 6px 12px; cursor: pointer;
-        }
-        .next-cat-btn:hover, .vault-open-btn:hover, .pull-btn:hover, .vault-close-btn:hover, .mini-chess-reset:hover, .post-btn:hover, .mp-toggle:hover { background: var(--accent-strong); }
+        .new-cat-status { font-size: 0.9rem; font-weight: 700; }
 
-        .butterfly-box { display: flex; flex-direction: column; gap: 12px; }
+        .next-cat-btn, .vault-open-btn, .pull-btn, .vault-close-btn, .mini-chess-reset, .post-btn, .mp-toggle { font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; color: #ffffff; background: var(--accent); border: none; border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+        .butterfly-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
         .butterfly-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .butterfly-title { font-size: 1rem; font-weight: 700; color: var(--ink); }
+        .butterfly-title { font-size: 1rem; font-weight: 700; }
         .butterfly-sub { font-size: 0.85rem; opacity: 0.85; }
         .butterfly-pull-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
         .butterfly-pull-stage { min-height: 120px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-        .butterfly-hint { font-size: 0.88rem; opacity: 0.8; }
-        .butterfly-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 10px; background: var(--surface-bg); border: 1px solid var(--border-soft); min-width: 96px; }
-        .butterfly-card canvas { width: 84px; height: 84px; image-rendering: pixelated; image-rendering: crisp-edges; border-radius: 6px; }
-        .butterfly-name { font-size: 0.78rem; font-weight: 700; text-align: center; color: var(--ink); }
+        .butterfly-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 10px; background: var(--surface-bg); border: 1px solid var(--border-soft); min-width: 96px; animation: cat-squash 0.4s ease; }
+        .butterfly-card canvas { width: 84px; height: 84px; image-rendering: pixelated; border-radius: 6px; }
+        .butterfly-name { font-size: 0.78rem; font-weight: 700; text-align: center; }
         .butterfly-rarity { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; }
-        .rarity-common { background: #e5e7eb; color: #374151; }
-        .rarity-rare { background: #dbeafe; color: #1d4ed8; }
-        .rarity-epic { background: #ede9fe; color: #6d28d9; }
-        .rarity-legendary { background: #fef3c7; color: #b45309; }
-        .rarity-mythic { background: #fce7f3; color: #be185d; }
+        .rarity-common { background: #e5e7eb; color: #374151; } .rarity-rare { background: #dbeafe; color: #1d4ed8; } .rarity-epic { background: #ede9fe; color: #6d28d9; } .rarity-legendary { background: #fef3c7; color: #b45309; } .rarity-mythic { background: #fce7f3; color: #be185d; }
         .butterfly-vault-panel { border-top: 2px dashed var(--accent); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
         .butterfly-vault-panel[hidden] { display: none; }
         .butterfly-vault-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; font-weight: 700; }
         .butterfly-vault-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; max-height: 280px; overflow-y: auto; }
 
-        .chess-row-wrapper { width: 100%; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
-        .mini-chess-box { background: var(--surface-bg); border: 2.5px solid var(--accent); border-radius: var(--radius-box); padding: 16px 18px; box-sizing: border-box; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 12px; }
-        .mini-chess-box.four-by-four { width: 272px; flex: 0 0 auto; }
-        .mini-chess-box.real-chess { flex: 1 1 360px; min-width: 320px; }
+        .chess-row-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 32px; }
+        .mini-chess-box.real-chess { width: 100%; max-width: 440px; margin-bottom: 0; display: flex; flex-direction: column; gap: 12px; }
         .mini-chess-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-        .mini-chess-status { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
-        .mini-chess-board { display: grid; grid-template-columns: repeat(4, 58px); grid-template-rows: repeat(4, 58px); width: 232px; height: 232px; border: 2px solid var(--accent); border-radius: 12px; overflow: hidden; align-self: center; }
+        .mini-chess-status { font-size: 0.88rem; font-weight: 700; }
         .real-chess-board { display: grid; grid-template-columns: repeat(8, 42px); grid-template-rows: repeat(8, 42px); width: 336px; height: 336px; border: 2px solid var(--accent); border-radius: 10px; overflow: hidden; align-self: center; }
-        .chess-cell { display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; color: #1e3a8a; }
-        .mini-chess-board .chess-cell { width: 58px; height: 58px; font-size: 1.55rem; }
-        .real-chess-board .chess-cell { width: 42px; height: 42px; font-size: 1.35rem; }
+        .chess-cell { display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; color: #1e3a8a; width: 42px; height: 42px; font-size: 1.35rem; }
         .chess-cell.light { background: #ffffff; }
         .chess-cell.dark { background: color-mix(in srgb, var(--border-soft) 45%, #ffffff); }
-        .chess-cell.selected { outline: 3px solid var(--accent-strong); outline-offset: -3px; background: color-mix(in srgb, var(--accent) 25%, #ffffff); }
+        .chess-cell.selected { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
         .chess-cell.valid-move::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--accent-strong) 55%, transparent); }
 
-        .extra-square-box { display: flex; flex-direction: column; gap: 14px; }
+        .extra-square-box { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
         .extra-square-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .meow-row { display: flex; align-items: center; gap: 10px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 8px 14px; }
+        .meow-row { display: flex; align-items: center; gap: 12px; background: transparent; border: none; padding: 2px 0; }
         .surprise-btn { font-family: var(--font-main); font-size: 0.92rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
         .surprise-stage { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 14px; min-height: 76px; display: flex; flex-direction: column; gap: 8px; }
-        .surprise-banner { font-weight: 700; font-size: 1rem; color: var(--ink); }
+        .surprise-banner { font-weight: 700; font-size: 1rem; }
         .surprise-quote { font-size: 0.9rem; opacity: 0.9; line-height: 1.4; }
 
         .comments-box { display: flex; flex-direction: column; gap: 14px; }
         .comment-form { display: flex; flex-direction: column; gap: 10px; }
         .comment-row-top { display: flex; gap: 10px; }
-        .comment-input, .comment-textarea { font-family: var(--font-main); font-size: 0.98rem; font-weight: 500; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 14px; outline: none; box-sizing: border-box; }
+        .comment-input, .comment-textarea { font-family: var(--font-main); font-size: 0.98rem; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 14px; outline: none; box-sizing: border-box; }
         .comment-input { flex: 1; }
         .comment-textarea { width: 100%; min-height: 68px; resize: vertical; }
         .comment-list { display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; user-select: text; }
         .comment-item { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 14px; }
         .comment-header { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
-        .comment-text { font-size: 0.98rem; color: var(--ink); word-break: break-word; }
+        .comment-text { font-size: 0.98rem; word-break: break-word; }
         .empty-comments { font-size: 0.95rem; color: var(--accent); font-weight: 700; text-align: center; padding: 8px 0; }
 
         .mp-wrap { width: 100%; display: flex; flex-direction: column; gap: 10px; }
@@ -435,17 +243,12 @@
         .mp-disc-name { font-size: 0.78rem; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.2; }
         .mp-bar { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; }
         .mp-scrub { flex: 1; height: 6px; cursor: pointer; accent-color: var(--accent); }
-        .mp-now { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+        .mp-now { font-size: 0.82rem; font-weight: 700; }
     </style>
 </head>
 <body data-vibe="cozy blue">
-
     <div class="hero-header">
-        <h1 class="hero-title">
-            <span class="flower-icon">✿</span>
-            AYA
-            <span class="flower-icon">✿</span>
-        </h1>
+        <h1 class="hero-title"><span class="flower-icon">✿</span>AYA<span class="flower-icon">✿</span></h1>
         <div class="header-meta">
             <span class="clock-pill" id="liveClock">--:--:--</span>
             <span class="ny-pill">✦ Happy New Year! ✦</span>
@@ -464,25 +267,17 @@
                 <div class="bio-row"><span class="bio-label">✿ fav color:</span><div class="bio-space">blue</div></div>
                 <div class="bio-row"><span class="bio-label">✿ mbti / zodiac:</span><div class="bio-space"></div></div>
             </div>
-
             <div class="bio-row"><span class="bio-label">✿ about aya:</span><div class="bio-space"></div></div>
             <div class="bio-row"><span class="bio-label">✿ occupation:</span><div class="bio-space">student</div></div>
-            <div class="bio-row">
-                <span class="bio-label">✿ hobbies:</span>
-                <div class="bio-space">
-                    <span class="hobby-chip hobby-drawing">drawing</span>
-                    <span class="hobby-chip hobby-photography">photography</span>
-                    <span class="hobby-chip hobby-nature">nature lover</span>
-                    <span class="hobby-chip hobby-reading">reading books</span>
-                </div>
-            </div>
+            <div class="bio-row"><span class="bio-label">✿ hobbies:</span><div class="bio-space"><span class="hobby-chip hobby-drawing">drawing</span><span class="hobby-chip hobby-photography">photography</span><span class="hobby-chip hobby-nature">nature lover</span><span class="hobby-chip hobby-reading">reading books</span></div></div>
             <div class="bio-row">
                 <span class="bio-label">✿ loves:</span>
                 <div class="bio-space" style="justify-content: space-between;">
                     <span>cats</span>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
-                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/><path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
-                        <path fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" title="click for meow!">
+                        <path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/>
+                        <path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
+                        <path class="cat-eye-blink" fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
                     </svg>
                 </div>
             </div>
@@ -520,46 +315,38 @@
         <hr class="section-divider">
 
         <div class="interactive-area">
-            <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28" shape-rendering="crispEdges">
-                <path fill="#2d3748" d="M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z"/>
-                <path fill="#7c6f64" d="M8 5h1v1h4V5h1v13H7V7h1V5z"/>
-                <path fill="#a89984" d="M9 6h4v4H9V6zm0 6h4v5H9v-5z"/>
-                <path fill="#f6ad55" d="M11 6h3v3h-3V6zm-2 6h3v3H9v-3z"/>
-                <path fill="#7c6f64" d="M3 12h1v3h2v2H3v-5z"/>
-                <path fill="#1a202c" d="M9 7h2v1H9V7zm3 0h2v1h-2V7zm-2 2h3v1h-3V9z"/>
-                <path fill="#4a5568" d="M16 1h1v2h1v1h4V3h1V1h1v5h1v8h2v-2h2v1h1v5h-1v1H16V1z"/>
-                <path fill="#edf2f7" d="M17 4h1v1h4V4h1v14h-6V4z"/>
-                <path fill="#cbd5e0" d="M18 5h4v3h-4V5zm1 8h4v5h-4v-5z"/>
-                <path fill="#64748b" d="M24 13h4v4h-4v-4z"/>
-                <path fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6zm-2 2h3v1h-3V8z"/>
-                <path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
+            <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28">
+                <path class="cat-tail" fill="#7c6f64" d="M3 12h1v3h2v2H3v-5z"/>
+                <path class="cat-ear-l" fill="#2d3748" d="M8 2h1v3H8V2z"/><path class="cat-ear-r" fill="#2d3748" d="M15 2h1v3h-1V2z"/>
+                <path fill="#2d3748" d="M8 5h8v14H6V7h2V5z"/><path fill="#7c6f64" d="M8 5h6v13H7V7h1V5z"/><path fill="#a89984" d="M9 6h4v4H9V6zm0 6h4v5H9v-5z"/><path fill="#f6ad55" d="M11 6h3v3h-3V6zm-2 6h3v3H9v-3z"/>
+                <path class="cat-eye-blink" fill="#1a202c" d="M9 7h2v1H9V7zm3 0h2v1h-2V7z"/><path fill="#1a202c" d="M10 9h3v1h-3V9z"/>
+                <path class="cat-ear-l" fill="#4a5568" d="M16 1h1v3h-1V1z"/><path class="cat-ear-r" fill="#4a5568" d="M23 1h1v3h-1V1z"/>
+                <path fill="#4a5568" d="M16 4h8v15h-8V4z"/><path fill="#edf2f7" d="M17 4h6v14h-6V4z"/><path fill="#cbd5e0" d="M18 5h4v3h-4V5zm1 8h4v5h-4v-5z"/><path class="cat-tail" fill="#64748b" d="M24 13h4v4h-4v-4z"/>
+                <path class="cat-eye-blink" fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6z"/><path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
             </svg>
-
             <div class="cool-wrapper">
                 <button class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
                 <span class="cool-count" id="coolCount">clicked 0 times</span>
             </div>
-
-            <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28" shape-rendering="crispEdges">
-                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
-                <path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
-                <path fill="#cbd5e1" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
-                <path fill="#475569" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm-7 3h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z"/>
-                <path fill="#3b82f6" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
-                <path fill="#93c5fd" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>
-                <path fill="#64748b" d="M21 14h4v6h-4v-6z"/>
-                <path fill="#94a3b8" d="M22 15h2v4h-2v-4z"/>
-                <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
-                <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
+            <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28">
+                <path class="cat-ear-l" fill="#1e293b" d="M7 3h2v3H7V3z"/><path class="cat-ear-r" fill="#1e293b" d="M17 3h2v3h-2V3z"/>
+                <path fill="#1e293b" d="M7 6h12v6h1v12H6V12h1V6z"/><path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/><path fill="#cbd5e1" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/><path fill="#475569" d="M10 7h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z"/>
+                <path class="cat-eye-blink" fill="#3b82f6" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
+                <path class="cat-tail" fill="#64748b" d="M21 14h4v6h-4v-6z"/><path fill="#94a3b8" d="M22 15h2v4h-2v-4z"/><path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/><path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
             </svg>
         </div>
 
-        <div class="bouquet-box">
+        <div class="bouquet-box" id="bouquetBox">
             <div class="bouquet-top">
-                <span>✿ diamondart.dev — lavender bouquet (tap for sparkles)</span>
+                <span>✿ gift box — lavender bouquet</span>
                 <div class="bouquet-controls">
-                    <button type="button" class="bouquet-btn" id="bouquetToggle">pause</button>
+                    <button type="button" class="bouquet-btn" id="giftToggleBtn">open gift</button>
+                    <button type="button" class="bouquet-btn" id="bouquetToggle" style="display:none;">pause</button>
                 </div>
+            </div>
+            <div class="gift-closed-panel" id="giftClosedPanel">
+                <div class="gift-icon">🎁</div>
+                <div>tap to open the lavender bouquet</div>
             </div>
             <canvas id="lavenderCanvas" class="bouquet-canvas" width="540" height="840"></canvas>
         </div>
@@ -574,35 +361,29 @@
             </div>
             <div class="butterfly-pull-row">
                 <button type="button" class="pull-btn" onclick="pullButterfly(1)">catch 1 ✿</button>
-                <button type="button" class="pull-btn pull-btn-multi" onclick="pullButterfly(5)">catch 5 ✿</button>
-                <svg class="mini-meow-cat" onclick="meowCat(event, 'gacha')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
-                    <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/><path fill="#fde68a" d="M8 7h12v12H8V7z"/>
-                    <path fill="#78350f" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
+                <button type="button" class="pull-btn" onclick="pullButterfly(5)">catch 5 ✿</button>
+                <svg class="mini-meow-cat" onclick="meowCat(event, 'gacha')" viewBox="0 0 28 28" title="click for meow!">
+                    <path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/>
+                    <path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#fde68a" d="M8 7h12v12H8V7z"/>
+                    <path class="cat-eye-blink" fill="#78350f" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
                 </svg>
             </div>
-            <div id="butterflyPullStage" class="butterfly-pull-stage">
-                <span class="butterfly-hint">click catch to find 200×200 pixel butterflies!</span>
-            </div>
+            <div id="butterflyPullStage" class="butterfly-pull-stage"><span class="butterfly-hint">click catch to find 200×200 pixel butterflies!</span></div>
             <div id="butterflyVaultPanel" class="butterfly-vault-panel" hidden>
-                <div class="butterfly-vault-header">
-                    <span>✿ caught butterflies (rarest first)</span>
-                    <button type="button" class="vault-close-btn" onclick="toggleButterflyVault()">✕</button>
-                </div>
+                <div class="butterfly-vault-header"><span>✿ caught butterflies (rarest first)</span><button type="button" class="vault-close-btn" onclick="toggleButterflyVault()">✕</button></div>
                 <div id="butterflyVaultList" class="butterfly-vault-list"></div>
             </div>
         </div>
 
         <div class="fish-cat-box">
             <div class="fish-tray">
-                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" shape-rendering="crispEdges" title="drag me to the cat!">
-                    <path fill="#1e3a8a" d="M18 3h2v2h2v4h-2v2h-2V9h-1v1h-2v1H7v-1H5V9H3V8H1V6h2V5h2V4h2V3h8v1h2V3z"/>
-                    <path fill="#60a5fa" d="M7 4h8v1h2v4h-2v1H7V9H5V5h2V4z"/><path fill="#93c5fd" d="M8 5h6v1H8V5z"/>
-                    <path fill="#3b82f6" d="M18 5h2v4h-2V5z"/><path fill="#ffffff" d="M5 6h1v1H5V6z"/>
+                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" title="drag me to the cat!">
+                    <path fill="#1e3a8a" d="M18 3h2v2h2v4h-2v2h-2V9h-1v1h-2v1H7v-1H5V9H3V8H1V6h2V5h2V4h2V3h8v1h2V3z"/><path fill="#60a5fa" d="M7 4h8v1h2v4h-2v1H7V9H5V5h2V4z"/><path fill="#93c5fd" d="M8 5h6v1H8V5z"/><path fill="#3b82f6" d="M18 5h2v4h-2V5z"/><path fill="#ffffff" d="M5 6h1v1H5V6z"/>
                 </svg>
                 <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
             </div>
             <div id="newCatDropzone" class="new-cat-dropzone">
-                <svg id="newCatSvg" class="new-cat-sprite" onclick="meowCat(event, 'newcat')" viewBox="0 0 28 28" shape-rendering="crispEdges"></svg>
+                <svg id="newCatSvg" class="new-cat-sprite" onclick="meowCat(event, 'newcat')" viewBox="0 0 28 28"></svg>
                 <div class="new-cat-meta">
                     <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
                     <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
@@ -611,18 +392,8 @@
         </div>
 
         <div class="chess-row-wrapper">
-            <div class="mini-chess-box four-by-four">
-                <div class="mini-chess-top">
-                    <span id="miniChessStatus4" class="mini-chess-status">✿ 4×4 cat chess: capture 😾!</span>
-                    <button type="button" class="mini-chess-reset" onclick="reset4x4Chess()">restart ✿</button>
-                </div>
-                <div id="miniChessBoard4" class="mini-chess-board"></div>
-            </div>
             <div class="mini-chess-box real-chess">
-                <div class="mini-chess-top">
-                    <span id="realChessStatus8" class="mini-chess-status">✿ 8×8 chess: your turn (white)</span>
-                    <button type="button" class="mini-chess-reset" onclick="resetRealChess()">restart ✿</button>
-                </div>
+                <div class="mini-chess-top"><span id="realChessStatus8" class="mini-chess-status">✿ 8×8 chess: your turn (white)</span><button type="button" class="mini-chess-reset" onclick="resetRealChess()">restart ✿</button></div>
                 <div id="realChessBoard8" class="real-chess-board"></div>
             </div>
         </div>
@@ -630,14 +401,8 @@
         <div class="extra-square-box">
             <div class="extra-square-top">
                 <div class="meow-row">
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
-                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/><path fill="#ddd6fe" d="M8 7h12v12H8V7z"/>
-                        <path fill="#5b21b6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
-                    </svg>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
-                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/><path fill="#fed7aa" d="M8 7h12v12H8V7z"/>
-                        <path fill="#9a3412" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
-                    </svg>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 28 28" title="meow!"><path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/><path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#ddd6fe" d="M8 7h12v12H8V7z"/><path class="cat-eye-blink" fill="#5b21b6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#f472b6" d="M13 14h2v1h-2v-1z"/></svg>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 28 28" title="meow!"><path class="cat-ear-l" fill="#1e293b" d="M7 4h2v2H7V4z"/><path class="cat-ear-r" fill="#1e293b" d="M19 4h2v2h-2V4z"/><path fill="#1e293b" d="M7 6h14v3h1v12H6V9h1V6z"/><path fill="#fed7aa" d="M8 7h12v12H8V7z"/><path class="cat-eye-blink" fill="#9a3412" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/><path fill="#fb7185" d="M13 14h2v1h-2v-1z"/></svg>
                     <span style="font-size: 0.88rem; font-weight: 700;">click the cats for meow ✿</span>
                 </div>
                 <button type="button" class="surprise-btn" onclick="triggerSurprise(event)">✦ open surprise ✦</button>
@@ -649,7 +414,6 @@
         </div>
 
         <hr class="section-divider">
-
         <h2>leave a note for aya:</h2>
         <div class="comments-box">
             <form class="comment-form" onsubmit="addComment(event)">
@@ -666,10 +430,7 @@
     <script>
         function updateClock() {
             const el = document.getElementById('liveClock');
-            if (el) {
-                const now = new Date();
-                el.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            }
+            if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         }
         updateClock();
         setInterval(updateClock, 1000);
@@ -683,24 +444,14 @@
             document.getElementById('vibeStatus').textContent = label;
             document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
-            if (label === 'new year') {
-                confetti({
-                    particleCount: 110,
-                    spread: 100,
-                    origin: { y: 0.45 },
-                    colors: ['#f59e0b', '#fde68a', '#a855f7', '#38bdf8', '#ffffff']
-                });
-            }
+            if (label === 'new year') confetti({ particleCount: 110, spread: 100, origin: { y: 0.45 }, colors: ['#f59e0b', '#fde68a', '#a855f7', '#38bdf8', '#ffffff'] });
         }
 
         function triggerConfetti() {
             clicks++;
             localStorage.setItem('aya_cool_clicks', clicks);
             countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
-            confetti({
-                particleCount: 120, spread: 80, origin: { y: 0.7 },
-                colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#1e3a8a', '#ffffff']
-            });
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#1e3a8a', '#ffffff'] });
         }
 
         function spawnPopupAt(x, y, text) {
@@ -713,29 +464,37 @@
             setTimeout(() => pop.remove(), 1000);
         }
 
+        function bounceSprite(el) {
+            if (!el) return;
+            el.classList.remove('pet-bounce');
+            void el.offsetWidth;
+            el.classList.add('pet-bounce');
+        }
+
         function meowCat(e, tag = 'cat') {
+            bounceSprite(e.currentTarget);
             const meows = ['meow~', 'meaow!', 'mrrp? ✿', 'meow♡', '*purr*'];
-            spawnPopupAt(e.clientX, e.clientY, meows[(tag.charCodeAt(0) + Math.floor(Math.random() * 10)) % meows.length]);
+            spawnPopupAt(e.clientX, e.clientY, meows[(Math.abs(tag.charCodeAt(0)) + Math.floor(Math.random() * 10)) % meows.length]);
         }
 
         function petCat(e, which) {
-            const lines = which === 'duo'
-                ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!']
-                : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
+            bounceSprite(e.currentTarget);
+            const lines = which === 'duo' ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!'] : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
             spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
         }
 
-        /* Original lavender bouquet ASCII-dot look (precomputed & light per-frame animation) */
+        const bouquetBox = document.getElementById('bouquetBox');
+        const giftToggleBtn = document.getElementById('giftToggleBtn');
+        const giftClosedPanel = document.getElementById('giftClosedPanel');
         const bouquetCanvas = document.getElementById('lavenderCanvas');
         const bCtx = bouquetCanvas.getContext('2d');
         const bouquetToggle = document.getElementById('bouquetToggle');
-        let bouquetPaused = false;
-        bouquetToggle.onclick = () => {
-            bouquetPaused = !bouquetPaused;
-            bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause';
-        };
+        let giftOpen = false, bouquetPaused = false, bouquetBaked = false, bouquetRaf = null;
+        const sparkles = [];
+        let staticCanvas, headsCanvas;
 
-        const bouquetNodes = (() => {
+        function buildBouquetCache() {
+            if (bouquetBaked) return;
             const nodes = [];
             const golden = Math.PI * (3 - Math.sqrt(5));
             const knotX = 270, knotY = 475;
@@ -752,11 +511,7 @@
                     const y = knotY + (tipY - knotY) * u;
                     const isHead = u > 0.45;
                     const word = isHead ? 'lavender' : 'stem';
-                    const ch = word[(i + s) % word.length];
-                    const color = isHead
-                        ? (u > 0.78 ? 'rgb(206,162,255)' : 'rgb(124,88,232)')
-                        : 'rgb(82,106,104)';
-                    nodes.push({ x, y, ch, color, head: isHead, baseX: x, baseY: y });
+                    nodes.push({ x, y, ch: word[(i + s) % word.length], color: isHead ? (u > 0.78 ? 'rgb(206,162,255)' : 'rgb(124,88,232)') : 'rgb(82,106,104)', head: isHead });
                 }
             }
             for (let r = 0; r < 220; r++) {
@@ -765,11 +520,214 @@
                 const x = knotX + side * (16 + v * 195) * (0.85 + 0.15 * Math.sin(r * 1.7));
                 const y = knotY - v * 215 + Math.cos(r * 0.9) * 14;
                 const word = 'cellophane';
-                nodes.push({ x, y, ch: word[r % word.length], color: 'rgba(118,116,255,0.58)', head: false, baseX: x, baseY: y });
+                nodes.push({ x, y, ch: word[r % word.length], color: 'rgba(118,116,255,0.58)', head: false });
             }
             const tag = 'bloomwithgrace';
             for (let i = 0; i < tag.length * 2; i++) {
-                nodes.push({
-                    x: knotX + 26 + (i % tag.length) * 7,
-                    y: knotY + 46 + Math.floor(i / tag.length) * 11,
-                    ch: tag[i % tag.
+                nodes.push({ x: knotX + 26 + (i % tag.length) * 7, y: knotY + 46 + Math.floor(i / tag.length) * 11, ch: tag[i % tag.length], color: '#f3e8ff', head: false });
+            }
+            staticCanvas = document.createElement('canvas');
+            headsCanvas = document.createElement('canvas');
+            staticCanvas.width = headsCanvas.width = bouquetCanvas.width;
+            staticCanvas.height = headsCanvas.height = bouquetCanvas.height;
+            const sCtx = staticCanvas.getContext('2d');
+            const hCtx = headsCanvas.getContext('2d');
+            sCtx.font = hCtx.font = '11px "Courier Prime", monospace';
+            for (const n of nodes) {
+                const ctx = n.head ? hCtx : sCtx;
+                ctx.fillStyle = n.color;
+                ctx.fillText(n.ch, n.x, n.y);
+            }
+            bouquetBaked = true;
+        }
+
+        function renderBouquet(now) {
+            if (!giftOpen) return;
+            if (!bouquetPaused) {
+                bCtx.clearRect(0, 0, bouquetCanvas.width, bouquetCanvas.height);
+                bCtx.drawImage(staticCanvas, 0, 0);
+                bCtx.drawImage(headsCanvas, Math.sin(now * 0.002) * 6, 0);
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    const sp = sparkles[i];
+                    sp.y -= 1.2; sp.life -= 0.03;
+                    if (sp.life <= 0) { sparkles.splice(i, 1); continue; }
+                    bCtx.fillStyle = `rgba(243,232,255,${sp.life})`;
+                    bCtx.fillText('✦', sp.x, sp.y);
+                }
+            }
+            bouquetRaf = requestAnimationFrame(renderBouquet);
+        }
+
+        function setGiftOpen(open) {
+            giftOpen = open;
+            bouquetBox.classList.toggle('open', open);
+            giftToggleBtn.textContent = open ? 'close gift' : 'open gift';
+            bouquetToggle.style.display = open ? 'inline-block' : 'none';
+            if (open) {
+                buildBouquetCache();
+                bouquetPaused = false;
+                bouquetToggle.textContent = 'pause';
+                if (!bouquetRaf) bouquetRaf = requestAnimationFrame(renderBouquet);
+            } else if (bouquetRaf) {
+                cancelAnimationFrame(bouquetRaf);
+                bouquetRaf = null;
+            }
+        }
+
+        giftToggleBtn.onclick = () => setGiftOpen(!giftOpen);
+        giftClosedPanel.onclick = () => setGiftOpen(true);
+        bouquetToggle.onclick = () => { bouquetPaused = !bouquetPaused; bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause'; };
+        bouquetCanvas.onclick = (e) => {
+            const rect = bouquetCanvas.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * bouquetCanvas.width;
+            const y = ((e.clientY - rect.top) / rect.height) * bouquetCanvas.height;
+            for (let i = 0; i < 8; i++) sparkles.push({ x: x + (Math.random() - 0.5) * 40, y: y + (Math.random() - 0.5) * 40, life: 1 });
+        };
+
+        const catStyles = [{ body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' }, { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' }, { body: '#e0e7ff', shade: '#a5b4fc', trim: '#4f46e5', eye: '#1e3a8a' }];
+        let catIndex = 0;
+        const newCatSvg = document.getElementById('newCatSvg'), newCatStatus = document.getElementById('newCatStatus'), dropzone = document.getElementById('newCatDropzone'), fishEl = document.getElementById('draggableFish');
+        function renderNewCat(happy = false) {
+            const c = catStyles[catIndex % catStyles.length];
+            const eyes = happy ? `<path fill="${c.eye}" d="M9 8h2v1H9V8zm5 0h2v1h-2V8z"/>` : `<path class="cat-eye-blink" fill="${c.eye}" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>`;
+            newCatSvg.innerHTML = `<path class="cat-ear-l" fill="${c.trim}" d="M7 3h2v3H7V3z"/><path class="cat-ear-r" fill="${c.trim}" d="M17 3h2v3h-2V3z"/><path fill="#1e293b" d="M7 6h12v7h1v10H6V13h1V6z"/><path fill="${c.body}" d="M8 6h10v6h1v11H7V12h1V6z"/><path fill="${c.shade}" d="M9 13h8v5H9v-5zm-1 6h3v4H8v-4zm7 0h3v4h-3v-4z"/>${eyes}<path fill="#f472b6" d="M12 11h2v1h-2v-1z"/>`;
+        }
+        function spawnNewCat() { catIndex++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); bounceSprite(newCatSvg); }
+        let isDragging = false;
+        function moveFish(x, y) { fishEl.style.left = (x - 32) + 'px'; fishEl.style.top = (y - 20) + 'px'; }
+        fishEl.addEventListener('pointerdown', (e) => { isDragging = true; fishEl.setPointerCapture(e.pointerId); fishEl.classList.add('dragging'); moveFish(e.clientX, e.clientY); });
+        fishEl.addEventListener('pointermove', (e) => { if (!isDragging) return; moveFish(e.clientX, e.clientY); const r = dropzone.getBoundingClientRect(); dropzone.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); });
+        fishEl.addEventListener('pointerup', (e) => {
+            if (!isDragging) return; isDragging = false; fishEl.classList.remove('dragging'); fishEl.style.left = fishEl.style.top = ''; dropzone.classList.remove('over');
+            const r = dropzone.getBoundingClientRect();
+            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); bounceSprite(newCatSvg); newCatStatus.textContent = 'yum! happy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom! ♡'); }
+        });
+        renderNewCat(false);
+
+        const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_200_v1', RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
+        const RARITY_WEIGHTS = [{ rarity: 'common', weight: 50 }, { rarity: 'rare', weight: 25 }, { rarity: 'epic', weight: 14 }, { rarity: 'legendary', weight: 8 }, { rarity: 'mythic', weight: 3 }];
+        const WING_PALETTES = [['#60a5fa','#1d4ed8','#dbeafe','#0f172a'],['#f472b6','#be185d','#fce7f3','#2a0818'],['#a78bfa','#6d28d9','#ede9fe','#1e1038'],['#34d399','#047857','#d1fae5','#06281e'],['#fbbf24','#b45309','#fef3c7','#291504'],['#38bdf8','#0369a1','#e0f2fe','#082032'],['#fb7185','#be123c','#ffe4e6','#2b0912'],['#2dd4bf','#0f766e','#ccfbf1','#062624'],['#f97316','#c2410c','#ffedd5','#2c1104'],['#818cf8','#4338ca','#e0e7ff','#13163b']];
+        const WING_SHAPES = ['swallowtail', 'monarch', 'morpho', 'tiger'];
+        const BUTTERFLY_NAMES = ['Dewdrop Morpho','Pebble Skipper','Cloud Flitter','Mossy Wing','Breeze Dart','Petal Drift','Soft Fern','Puddle Hopper','Dusk Mothlet','Mist Skimmer','Clover Spot','Lilac Flicker','Sunbeam Dust','Acorn Wing','Willow Glider','Raindrop Pearl','Honeycomb Spark','Thistle Lace','Cinder Flit','Bramble Gem','Seafoam Swirl','Lavender Puff','Amber Speck','Frost Whisper','Meadow Charm','Starlight Fritillary','Cobalt Swallowtail','Rose Quartz Wing','Velvet Luna','Prism Monarch','Sapphire Admiral','Coral Hairstreak','Jade Empress','Violet Zephyr','Honey Opal','Glacier Blue','Peach Blossom','Indigo Sprite','Mint Dew','Twilight Ribbon','Moonlit Tiger','Gilded Atlas','Amethyst Morpho','Solar Flarewing','Aurora Glider','Crimson Sultan','Opaline Leafwing','Starry Peacock','Celestial Skipper','Velvet Dusk','Crown Jewelwing','Sunburst Monarch','Frostfire Swallowtail','Astral Silk','Golden Reverie','Nebula Clipper','Emerald Sovereign','Royal Prism','Dawn Chorus','Starfall Baron','Aetheria Crown','Infinity Gossamer','Dreamweaver Wing','Voidstar Morpho','Sovereign of Bloom'];
+        const BUTTERFLIES = Array.from({ length: 200 }, (_, i) => ({ id: i + 1, name: i < BUTTERFLY_NAMES.length ? BUTTERFLY_NAMES[i] : `${BUTTERFLY_NAMES[i % BUTTERFLY_NAMES.length]} #${i + 1}`, rarity: i + 1 > 192 ? 'mythic' : i + 1 > 174 ? 'legendary' : i + 1 > 140 ? 'epic' : i + 1 > 80 ? 'rare' : 'common', palette: WING_PALETTES[i % WING_PALETTES.length], shape: WING_SHAPES[Math.floor(i / 3) % WING_SHAPES.length], patternSeed: (i * 7 + 3) % 11 }));
+        let caughtButterflies = (() => { try { const r = JSON.parse(localStorage.getItem(BUTTERFLY_STORAGE_KEY) || '[]'); return Array.isArray(r) ? r.filter(n => typeof n === 'number' && n >= 1 && n <= 200) : []; } catch { return []; } })();
+        function drawButterflyCanvas(canvas, b) {
+            const size = 200; canvas.width = canvas.height = size; const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
+            const [mainColor, shadeColor, highlightColor, borderColor] = b.palette;
+            ctx.fillStyle = b.rarity === 'mythic' ? '#1e1b4b' : '#f8fafc'; ctx.fillRect(0, 0, size, size);
+            const px = 4, rect = (gx, gy, gw, gh, col) => { ctx.fillStyle = col; ctx.fillRect(gx * px, gy * px, gw * px, gh * px); };
+            for (let gy = 8; gy <= 41; gy++) {
+                let span = 0;
+                if (b.shape === 'swallowtail') span = gy <= 23 ? Math.round(18 * Math.sin(((gy - 8) / 16) * Math.PI * 0.85)) : gy <= 35 ? Math.max(4, Math.round(13 - (gy - 23) * 0.7)) : (gy >= 37 && gy <= 40 ? 4 : 0);
+                else if (b.shape === 'monarch') span = gy <= 24 ? Math.round(19 * Math.sin(((gy - 8) / 17) * Math.PI * 0.9)) : gy <= 37 ? Math.round(14 * Math.sin(((gy - 24) / 14) * Math.PI * 0.85)) : 0;
+                else if (b.shape === 'morpho') { const norm = (gy - 9) / 27; span = (norm >= 0 && norm <= 1) ? Math.round(18 * Math.sin(norm * Math.PI)) : 0; }
+                else span = gy <= 26 ? Math.round(17 * Math.sin(((gy - 7) / 20) * Math.PI * 0.88)) : gy <= 36 ? Math.round(11 * Math.cos(((gy - 26) / 12) * Math.PI * 0.45)) : 0;
+                if (span > 0) {
+                    const off = (b.shape === 'swallowtail' && gy > 35) ? 9 : 2;
+                    rect(25 + off, gy, span, 1, borderColor); rect(25 - off - span, gy, span, 1, borderColor);
+                    if (span > 2) { const tone = (gy + b.patternSeed) % 3 === 0 ? shadeColor : mainColor; rect(25 + off + 1, gy, span - 2, 1, tone); rect(25 - off - span + 1, gy, span - 2, 1, tone); }
+                    if ((gy + b.patternSeed) % 4 === 0 && span > 6) { rect(25 + off + Math.floor(span * 0.45), gy, 2, 1, highlightColor); rect(25 - off - Math.floor(span * 0.45) - 1, gy, 2, 1, highlightColor); }
+                }
+            }
+            rect(24, 11, 2, 26, '#0f172a'); rect(22, 6, 1, 3, '#0f172a'); rect(27, 6, 1, 3, '#0f172a');
+        }
+        function rollOneButterfly() { const tot = RARITY_WEIGHTS.reduce((s, x) => s + x.weight, 0); let r = Math.random() * tot, rar = 'common'; for (const x of RARITY_WEIGHTS) { r -= x.weight; if (r <= 0) { rar = x.rarity; break; } } const pool = BUTTERFLIES.filter(b => b.rarity === rar); return pool[Math.floor(Math.random() * pool.length)]; }
+        function createButterflyCard(b) { const card = document.createElement('div'); card.className = 'butterfly-card'; const cv = document.createElement('canvas'); drawButterflyCanvas(cv, b); card.append(cv, Object.assign(document.createElement('div'), { className: 'butterfly-name', textContent: b.name }), Object.assign(document.createElement('div'), { className: `butterfly-rarity rarity-${b.rarity}`, textContent: b.rarity })); return card; }
+        function updateButterflyCounter() { document.getElementById('butterflyCount').textContent = `${caughtButterflies.length} / 200 collected`; }
+        function pullButterfly(count) {
+            const stage = document.getElementById('butterflyPullStage'); stage.innerHTML = '';
+            for (let i = 0; i < count; i++) { const b = rollOneButterfly(); if (!caughtButterflies.includes(b.id)) caughtButterflies.push(b.id); stage.appendChild(createButterflyCard(b)); }
+            localStorage.setItem(BUTTERFLY_STORAGE_KEY, JSON.stringify(caughtButterflies)); updateButterflyCounter();
+            const vp = document.getElementById('butterflyVaultPanel'); if (vp && !vp.hasAttribute('hidden')) renderButterflyVault();
+        }
+        function renderButterflyVault() {
+            const list = document.getElementById('butterflyVaultList'); list.innerHTML = '';
+            const sorted = caughtButterflies.map(id => BUTTERFLIES.find(b => b.id === id)).filter(Boolean).sort((a, b) => (RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity]) || (a.id - b.id));
+            if (!sorted.length) { list.innerHTML = '<div class="butterfly-hint">no butterflies caught yet!</div>'; return; }
+            sorted.forEach(b => list.appendChild(createButterflyCard(b)));
+        }
+        function toggleButterflyVault() { const p = document.getElementById('butterflyVaultPanel'); if (!p.toggleAttribute('hidden')) renderButterflyVault(); }
+        updateButterflyCounter();
+
+        const realBoardEl = document.getElementById('realChessBoard8'), realStatusEl = document.getElementById('realChessStatus8'), chessGlyphs = { wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟' };
+        let realGrid = [], realSelected = null, realTurn = 'w', realOver = false;
+        const initRealChess = () => [['bR','bN','bB','bQ','bK','bB','bN','bR'],['bP','bP','bP','bP','bP','bP','bP','bP'],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],['wP','wP','wP','wP','wP','wP','wP','wP'],['wR','wN','wB','wQ','wK','wB','wN','wR']];
+        function getRealMoves(r, c, g) {
+            const p = g[r][c]; if (!p) return []; const side = p[0], type = p[1], moves = [], ok = (nr, nc) => nr >= 0 && nr < 8 && nc >= 0 && nc < 8;
+            const slide = (dirs) => { for (const [dr, dc] of dirs) { let nr = r + dr, nc = c + dc; while (ok(nr, nc)) { if (!g[nr][nc]) moves.push([nr, nc]); else { if (g[nr][nc][0] !== side) moves.push([nr, nc]); break; } nr += dr; nc += dc; } } };
+            if (type === 'P') { const d = side === 'w' ? -1 : 1, sr = side === 'w' ? 6 : 1; if (ok(r + d, c) && !g[r + d][c]) { moves.push([r + d, c]); if (r === sr && !g[r + d * 2][c]) moves.push([r + d * 2, c]); } for (const dc of [-1, 1]) if (ok(r + d, c + dc) && g[r + d][c + dc] && g[r + d][c + dc][0] !== side) moves.push([r + d, c + dc]); }
+            else if (type === 'R') slide([[1,0],[-1,0],[0,1],[0,-1]]); else if (type === 'B') slide([[1,1],[1,-1],[-1,1],[-1,-1]]); else if (type === 'Q') slide([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
+            else if (type === 'N') for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) if (ok(r + dr, c + dc) && (!g[r + dr][c + dc] || g[r + dr][c + dc][0] !== side)) moves.push([r + dr, c + dc]);
+            else for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if ((dr || dc) && ok(r + dr, c + dc) && (!g[r + dr][c + dc] || g[r + dr][c + dc][0] !== side)) moves.push([r + dr, c + dc]);
+            return moves;
+        }
+        function renderRealChess() {
+            const valid = realSelected ? getRealMoves(realSelected.r, realSelected.c, realGrid) : []; realBoardEl.innerHTML = '';
+            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+                const cell = document.createElement('div'); cell.className = `chess-cell ${(r + c) % 2 ? 'dark' : 'light'}`;
+                if (realSelected && realSelected.r === r && realSelected.c === c) cell.classList.add('selected');
+                if (valid.some(([vr, vc]) => vr === r && vc === c)) cell.classList.add('valid-move');
+                if (realGrid[r][c]) cell.textContent = chessGlyphs[realGrid[r][c]];
+                cell.onclick = () => {
+                    if (realOver || realTurn !== 'w') return; const p = realGrid[r][c];
+                    if (realSelected && getRealMoves(realSelected.r, realSelected.c, realGrid).some(([mr, mc]) => mr === r && mc === c)) {
+                        const cap = realGrid[r][c]; let mv = realGrid[realSelected.r][realSelected.c]; if (mv === 'wP' && r === 0) mv = 'wQ';
+                        realGrid[r][c] = mv; realGrid[realSelected.r][realSelected.c] = null; realSelected = null;
+                        if (cap === 'bK') { realOver = true; realStatusEl.textContent = '✿ 8×8 chess: white wins!'; renderRealChess(); return; }
+                        realTurn = 'b'; renderRealChess(); realStatusEl.textContent = '✿ 8×8 chess: black thinking...';
+                        setTimeout(() => {
+                            if (realOver) return; const val = { Q:9, R:5, B:3, N:3, P:1, K:100 }, all = [];
+                            for (let br = 0; br < 8; br++) for (let bc = 0; bc < 8; bc++) if (realGrid[br][bc]?.startsWith('b')) for (const [nr, nc] of getRealMoves(br, bc, realGrid)) all.push({ br, bc, nr, nc, t: realGrid[nr][nc], s: (realGrid[nr][nc] ? (val[realGrid[nr][nc][1]] || 1) * 10 : 0) + Math.random() * 2 });
+                            if (!all.length) { realOver = true; realStatusEl.textContent = '✿ 8×8 chess: white wins!'; return; }
+                            all.sort((a, b) => b.s - a.s); const pk = all[0]; let mv = realGrid[pk.br][pk.bc]; if (mv === 'bP' && pk.nr === 7) mv = 'bQ';
+                            realGrid[pk.nr][pk.nc] = mv; realGrid[pk.br][pk.bc] = null;
+                            realOver = pk.t === 'wK'; realTurn = realOver ? 'b' : 'w'; realStatusEl.textContent = realOver ? '✿ 8×8 chess: black wins!' : '✿ 8×8 chess: your turn (white)'; renderRealChess();
+                        }, 260); return;
+                    }
+                    realSelected = p?.startsWith('w') ? { r, c } : null; renderRealChess();
+                };
+                realBoardEl.appendChild(cell);
+            }
+        }
+        function resetRealChess() { realGrid = initRealChess(); realSelected = null; realTurn = 'w'; realOver = false; realStatusEl.textContent = '✿ 8×8 chess: your turn (white)'; renderRealChess(); }
+        resetRealChess();
+
+        const surprises = [{ title: '✦ Case File #019: Midnight Observation ✦', note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.' }, { title: '✦ Secret Starlight Blessing ✦', note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!' }, { title: '✦ Cat Council Decree ✦', note: 'All pixel cats officially declare this page 100% certified cozy.' }];
+        let surpriseIdx = 0;
+        function triggerSurprise(e) {
+            const item = surprises[surpriseIdx++ % surprises.length];
+            document.getElementById('surpriseStage').innerHTML = `<div class="surprise-banner">${escapeHTML(item.title)}</div><div class="surprise-quote">${escapeHTML(item.note)}</div>`;
+            try { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) { const ctx = new Ctx(); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.08); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.35); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.36); }); } } catch {}
+            spawnPopupAt(e.clientX, e.clientY, 'surprise! ✦');
+            confetti({ particleCount: 85, spread: 95, origin: { y: 0.78 }, colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff'] });
+        }
+
+        const commentList = document.getElementById('commentList'), postBtn = document.getElementById('postBtn');
+        let comments = [];
+        function escapeHTML(str) { return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+        function renderComments() { commentList.innerHTML = comments.length ? comments.map(c => `<div class="comment-item"><div class="comment-header"><span>✿ ${escapeHTML(c.name || 'anon')}</span><span>${escapeHTML(c.date || '')}</span></div><div class="comment-text">${escapeHTML(c.text)}</div></div>`).join('') : '<div class="empty-comments">no notes yet — be the first! ✿</div>'; }
+        function loadComments() { comments = []; renderComments(); }
+        async function addComment(e) {
+            e.preventDefault(); const n = document.getElementById('commentName'), t = document.getElementById('commentText'); if (!t.value.trim()) return; postBtn.disabled = true;
+            try { const r = await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n.value.trim() || 'anon', text: t.value.trim() }) }); if (!r.ok) throw 0; comments.unshift(await r.json()); t.value = ''; renderComments(); } catch { alert('Could not post note right now. Please try again!'); } finally { postBtn.disabled = false; }
+        }
+        loadComments();
+
+        const mpTracks = [{ title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" }, { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" }, { title: "Coldplay - Adventure Of A Lifetime", src: "Coldplay - Adventure Of A Lifetime (Lyrics).mp3", color: "#f59e0b", bg: "#fffbeb" }, { title: "Alyssa Grace - bloodstream", src: "Alyssa Grace - bloodstream (Lyrics).mp3", color: "#0ea5e9", bg: "#f0f9ff" }];
+        const mpAudio = document.getElementById('mpAudio'), mpDiscs = document.getElementById('mpDiscs'), mpToggle = document.getElementById('mpToggle'), mpScrub = document.getElementById('mpScrub'), mpNow = document.getElementById('mpNow');
+        let mpIdx = 0, isSeeking = false;
+        mpTracks.forEach((t, idx) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-disc-btn'; b.style.setProperty('--mood-color', t.color); b.style.setProperty('--mood-bg', t.bg); b.innerHTML = `<span class="mp-disc"></span><span class="mp-disc-name">${escapeHTML(t.title)}</span>`; b.onclick = () => selectMp(idx, true); mpDiscs.appendChild(b); });
+        function highlightDisc() { [...mpDiscs.children].forEach((el, i) => el.classList.toggle('active', i === mpIdx)); mpNow.textContent = mpTracks[mpIdx].title; mpScrub.style.accentColor = mpTracks[mpIdx].color; }
+        function selectMp(idx, autoplay) { mpIdx = (idx + mpTracks.length) % mpTracks.length; mpAudio.src = mpTracks[mpIdx].src; mpScrub.value = 0; highlightDisc(); if (autoplay) mpAudio.play().catch(() => {}); else mpToggle.textContent = 'play'; }
+        mpToggle.onclick = () => (mpAudio.paused ? mpAudio.play().catch(() => {}) : mpAudio.pause());
+        mpAudio.onplay = () => { mpToggle.textContent = 'pause'; highlightDisc(); };
+        mpAudio.onpause = () => { mpToggle.textContent = 'play'; };
+        mpAudio.ontimeupdate = () => { if (!isSeeking && mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
+        mpScrub.onpointerdown = () => { isSeeking = true; };
+        mpScrub.oninput = () => { if (mpAudio.duration) mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration; };
+        const endSeek = () => { if (!isSeeking) return; if (mpAudio.duration) mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration; isSeeking = false; };
+        mpScrub.onpointerup = endSeek; mpScrub.onchange = endSeek; mpAudio.onended = () => selectMp(mpIdx + 1, true);
+        selectMp(0, false);
+    </script>
+</body>
+</html>
