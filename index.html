@@ -140,9 +140,9 @@
         .showcase-stage {
             position: relative;
             width: 100%;
-            border-radius: 14px;
+            border-radius: 10px;
             overflow: hidden;
-            border: 1.5px solid rgba(196, 181, 253, 0.35);
+            border: 2px solid rgba(196, 181, 253, 0.45);
             background: #070611;
         }
         .scene-canvas {
@@ -150,6 +150,8 @@
             aspect-ratio: 16 / 9;
             display: block;
             cursor: pointer;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
         }
         .bouquet-canvas {
             width: 100%;
@@ -161,17 +163,18 @@
         .top-showcase.open .bouquet-canvas { display: block; }
         .gift-hotspot-hint {
             position: absolute;
-            right: 14px;
-            bottom: 14px;
-            background: rgba(15, 11, 34, 0.86);
+            right: 12px;
+            top: 12px;
+            background: rgba(15, 11, 34, 0.9);
             color: #fde68a;
             border: 1.5px solid #fbbf24;
-            border-radius: 999px;
-            padding: 6px 13px;
-            font-size: 0.82rem;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.78rem;
             font-weight: 700;
             pointer-events: none;
-            box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
         }
         .top-showcase.open .gift-hotspot-hint { display: none; }
 
@@ -199,32 +202,48 @@
             background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1.5px, transparent 1.5px);
             background-size: 18px 18px;
         }
-        .cat-lane {
-            position: relative;
+        .cat-stage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
             width: 100%;
-            height: 122px;
-            border-radius: 14px;
-            background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+            align-items: end;
+        }
+        @media (max-width: 520px) {
+            .cat-stage { gap: 6px; }
+            .cat-slot { height: 112px; }
+        }
+        .cat-slot {
+            position: relative;
+            height: 124px;
+            border-radius: 10px;
+            background: color-mix(in srgb, var(--card-bg) 78%, transparent);
             border: 1.5px solid var(--border-soft);
             overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
         }
-        .cat-walker {
+        .cat-sprite {
             position: absolute;
             bottom: 8px;
-            left: 0;
-            width: 112px;
-            height: 102px;
+            width: 84px;
+            height: 84px;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
             cursor: pointer;
-            transform-origin: center bottom;
-            will-change: transform;
+            will-change: left, transform;
         }
-        .cat-walker svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
-        .cat-walker.bounce { animation: cat-hop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        @keyframes cat-hop {
-            0% { scale: 1 1; }
-            35% { scale: 1.15 0.84; }
-            70% { scale: 0.95 1.08; }
-            100% { scale: 1 1; }
+        .cat-state-tag {
+            position: absolute;
+            top: 5px;
+            left: 6px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--ink);
+            opacity: 0.7;
+            pointer-events: none;
         }
         .cool-center { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
         .cool-btn {
@@ -243,19 +262,20 @@
         .meow-pop {
             position: fixed;
             pointer-events: none;
+            font-family: 'Courier Prime', monospace;
             font-weight: 700;
             color: var(--ink);
             background: var(--card-bg);
             border: 1.5px solid var(--accent);
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 0.92rem;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.85rem;
             animation: pop-up 1s ease-out forwards;
             z-index: 99;
         }
         @keyframes pop-up {
-            0% { opacity: 1; transform: translateY(0) scale(0.92); }
-            100% { opacity: 0; transform: translateY(-42px) scale(1.06); }
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-34px); }
         }
 
         .bio-box { display: flex; flex-direction: column; gap: 12px; }
@@ -270,16 +290,15 @@
         .hobby-photography { background: #ffedd5; color: #9a3412; border: 1.5px solid #fb923c; }
         .hobby-nature { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
         .hobby-reading { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
-        .mini-meow-cat { height: 52px; width: auto; cursor: pointer; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2)); }
+        .mini-px-cat { width: 52px; height: 52px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; }
 
         .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
         .fish-tray { display: flex; align-items: center; gap: 12px; }
-        .fish-sprite { width: 72px; height: 44px; cursor: grab; touch-action: none; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22)); }
-        .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; transform: scale(1.18) rotate(-8deg); pointer-events: none; }
+        .fish-sprite { width: 64px; height: 40px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: grab; touch-action: none; }
+        .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; pointer-events: none; }
         .new-cat-dropzone { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-card); padding: 8px 12px; min-width: 260px; justify-content: center; }
         .new-cat-dropzone.over { outline: 2px dashed var(--accent-strong); background: color-mix(in srgb, var(--card-bg) 55%, transparent); }
-        .new-cat-svg { width: 108px; height: 96px; cursor: pointer; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24)); }
-        .new-cat-svg.bounce { animation: cat-hop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .new-cat-canvas { width: 92px; height: 92px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; }
         .new-cat-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
         .new-cat-status { font-size: 0.92rem; font-weight: 700; }
 
@@ -360,61 +379,32 @@
     <div class="main-container">
         <section class="top-showcase" id="topShowcase">
             <div class="showcase-head">
-                <span class="showcase-title">✦ holiday note &amp; highlighted gift</span>
+                <span class="showcase-title">✦ holiday note</span>
                 <div class="showcase-controls">
                     <button type="button" class="showcase-btn" id="giftToggleBtn">open gift</button>
                     <button type="button" class="showcase-btn" id="bouquetToggle" style="display:none;">pause</button>
                 </div>
             </div>
             <div class="showcase-stage">
-                <canvas id="sceneCanvas" class="scene-canvas" width="960" height="540"></canvas>
+                <canvas id="sceneCanvas" class="scene-canvas" width="240" height="135"></canvas>
                 <canvas id="lavenderCanvas" class="bouquet-canvas" width="960" height="600"></canvas>
-                <div class="gift-hotspot-hint">✦ tap the glowing gift</div>
+                <div class="gift-hotspot-hint">✦ tap the gift</div>
             </div>
         </section>
 
         <div class="interactive-area">
-            <div class="cat-lane" id="catLane">
-                <div class="cat-walker" id="catTwin" data-role="twin" onclick="petWalker(event, 'twin')">
-                    <svg viewBox="0 0 96 84">
-                        <ellipse cx="48" cy="77" rx="34" ry="4.5" fill="rgba(15,23,42,0.22)"/>
-                        <path fill="#334155" d="M18 54 Q8 40 15 26 Q19 20 24 27 Q19 37 25 50 Z"/>
-                        <path fill="#64748b" d="M76 52 Q89 38 84 22 Q81 17 77 24 Q81 35 72 48 Z"/>
-                        <rect x="24" y="34" width="24" height="34" rx="11" fill="#1e293b"/>
-                        <rect x="28" y="38" width="16" height="26" rx="8" fill="#94a3b8"/>
-                        <polygon points="27,36 22,18 35,31" fill="#1e293b"/>
-                        <polygon points="45,36 50,18 37,31" fill="#1e293b"/>
-                        <circle cx="36" cy="46" r="11" fill="#334155"/>
-                        <ellipse cx="32" cy="46" rx="2.4" ry="3.2" fill="#f59e0b"/>
-                        <ellipse cx="40" cy="46" rx="2.4" ry="3.2" fill="#f59e0b"/>
-                        <circle cx="36" cy="50" r="1.7" fill="#fb7185"/>
-                        <rect x="48" y="30" width="26" height="38" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
-                        <polygon points="51,33 47,14 60,28" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
-                        <polygon points="71,33 75,14 62,28" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
-                        <circle cx="61" cy="44" r="12" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
-                        <ellipse cx="56" cy="44" rx="2.6" ry="3.4" fill="#2563eb"/>
-                        <ellipse cx="66" cy="44" rx="2.6" ry="3.4" fill="#2563eb"/>
-                        <circle cx="61" cy="48" r="1.8" fill="#f472b6"/>
-                        <rect x="55" y="34" width="12" height="5" rx="2" fill="#3b82f6"/>
-                    </svg>
+            <div class="cat-stage" id="catStage">
+                <div class="cat-slot" id="slot0">
+                    <span class="cat-state-tag" id="tag0">sit</span>
+                    <canvas class="cat-sprite" id="catCanvas0" width="24" height="24"></canvas>
                 </div>
-                <div class="cat-walker" id="catRagdoll" data-role="ragdoll" onclick="petWalker(event, 'ragdoll')">
-                    <svg viewBox="0 0 96 84">
-                        <ellipse cx="48" cy="77" rx="26" ry="4.5" fill="rgba(15,23,42,0.22)"/>
-                        <path fill="#475569" d="M68 54 Q86 44 82 27 Q79 22 75 29 Q78 39 65 49 Z"/>
-                        <rect x="26" y="34" width="44" height="36" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
-                        <path fill="#cbd5e1" d="M31 46 Q48 64 65 46 L65 68 L31 68 Z"/>
-                        <polygon points="30,36 24,14 41,30" fill="#334155"/>
-                        <polygon points="66,36 72,14 55,30" fill="#334155"/>
-                        <circle cx="48" cy="36" r="18" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
-                        <path fill="#475569" d="M38 24 Q48 34 58 24 Q55 39 48 41 Q41 39 38 24 Z"/>
-                        <ellipse cx="41" cy="37" rx="3.1" ry="4" fill="#2563eb"/>
-                        <ellipse cx="55" cy="37" rx="3.1" ry="4" fill="#2563eb"/>
-                        <circle cx="41.8" cy="35.8" r="1.1" fill="#ffffff"/>
-                        <circle cx="55.8" cy="35.8" r="1.1" fill="#ffffff"/>
-                        <polygon points="46,42 50,42 48,45" fill="#fb7185"/>
-                        <rect x="40" y="50" width="16" height="5" rx="2.5" fill="#3b82f6"/>
-                    </svg>
+                <div class="cat-slot" id="slot1">
+                    <span class="cat-state-tag" id="tag1">sleep</span>
+                    <canvas class="cat-sprite" id="catCanvas1" width="24" height="24"></canvas>
+                </div>
+                <div class="cat-slot" id="slot2">
+                    <span class="cat-state-tag" id="tag2">walk</span>
+                    <canvas class="cat-sprite" id="catCanvas2" width="24" height="24"></canvas>
                 </div>
             </div>
             <div class="cool-center">
@@ -454,14 +444,7 @@
                 <span class="bio-label">✿ loves:</span>
                 <div class="bio-space" style="justify-content: space-between;">
                     <span>cats</span>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 64 56">
-                        <polygon points="14,22 10,6 24,16" fill="#1e293b"/>
-                        <polygon points="50,22 54,6 40,16" fill="#1e293b"/>
-                        <ellipse cx="32" cy="34" rx="20" ry="17" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
-                        <ellipse cx="24" cy="33" rx="3.4" ry="4.4" fill="#3b82f6"/>
-                        <ellipse cx="40" cy="33" rx="3.4" ry="4.4" fill="#3b82f6"/>
-                        <polygon points="30,39 34,39 32,42" fill="#f472b6"/>
-                    </svg>
+                    <canvas class="mini-px-cat" id="miniCatLoves" width="24" height="24" onclick="meowMini(event, 'loves')"></canvas>
                 </div>
             </div>
             <div class="bio-row"><span class="bio-label">✿ current obsession:</span><div class="bio-space">Patrick Jane (The Mentalist)</div></div>
@@ -484,16 +467,11 @@
 
         <div class="fish-cat-box">
             <div class="fish-tray">
-                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 64 40">
-                    <path fill="#1e3a8a" d="M46 10 Q56 6 62 12 L62 28 Q56 34 46 30 Q36 37 20 35 Q8 32 2 20 Q8 8 20 5 Q36 3 46 10 Z"/>
-                    <path fill="#60a5fa" d="M44 13 Q34 8 21 10 Q12 12 8 20 Q12 28 21 30 Q34 32 44 27 Z"/>
-                    <circle cx="14" cy="18" r="2.8" fill="#ffffff"/>
-                    <circle cx="13.4" cy="18" r="1.4" fill="#0f172a"/>
-                </svg>
+                <canvas id="draggableFish" class="fish-sprite" width="16" height="10"></canvas>
                 <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
             </div>
             <div id="newCatDropzone" class="new-cat-dropzone">
-                <svg id="newCatSvg" class="new-cat-svg" onclick="meowCat(event, 'newcat')" viewBox="0 0 96 84"></svg>
+                <canvas id="newCatCanvas" class="new-cat-canvas" width="24" height="24" onclick="meowMini(event, 'newcat')"></canvas>
                 <div class="new-cat-meta">
                     <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
                     <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
@@ -530,22 +508,8 @@
         <div class="extra-square-box">
             <div class="extra-square-top">
                 <div class="meow-row">
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 64 56">
-                        <polygon points="14,22 10,6 24,16" fill="#312e81"/>
-                        <polygon points="50,22 54,6 40,16" fill="#312e81"/>
-                        <ellipse cx="32" cy="34" rx="20" ry="17" fill="#ddd6fe" stroke="#312e81" stroke-width="2.5"/>
-                        <ellipse cx="24" cy="33" rx="3.4" ry="4.4" fill="#5b21b6"/>
-                        <ellipse cx="40" cy="33" rx="3.4" ry="4.4" fill="#5b21b6"/>
-                        <polygon points="30,39 34,39 32,42" fill="#f472b6"/>
-                    </svg>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 64 56">
-                        <polygon points="14,22 10,6 24,16" fill="#7c2d12"/>
-                        <polygon points="50,22 54,6 40,16" fill="#7c2d12"/>
-                        <ellipse cx="32" cy="34" rx="20" ry="17" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.5"/>
-                        <ellipse cx="24" cy="33" rx="3.4" ry="4.4" fill="#9a3412"/>
-                        <ellipse cx="40" cy="33" rx="3.4" ry="4.4" fill="#9a3412"/>
-                        <polygon points="30,39 34,39 32,42" fill="#fb7185"/>
-                    </svg>
+                    <canvas class="mini-px-cat" id="miniCatCorner1" width="24" height="24" onclick="meowMini(event, 'c1')"></canvas>
+                    <canvas class="mini-px-cat" id="miniCatCorner2" width="24" height="24" onclick="meowMini(event, 'c2')"></canvas>
                     <span style="font-size: 0.88rem; font-weight: 700;">click the cats for meow ✿</span>
                 </div>
                 <button type="button" class="surprise-btn" onclick="triggerSurprise(event)">✦ open surprise ✦</button>
@@ -615,170 +579,373 @@
             setTimeout(() => pop.remove(), 1000);
         }
 
-        function bounceEl(el) {
-            if (!el) return;
-            el.classList.remove('bounce');
-            void el.offsetWidth;
-            el.classList.add('bounce');
-            setTimeout(() => el.classList.remove('bounce'), 460);
-        }
-
-        function meowCat(e, tag = 'cat') {
-            bounceEl(e.currentTarget);
-            const meows = ['meow~', 'meaow!', 'mrrp? ✿', 'meow♡', '*purr*'];
-            spawnPopupAt(e.clientX, e.clientY, meows[(Math.abs(tag.charCodeAt(0)) + Math.floor(Math.random() * 10)) % meows.length]);
-        }
-
-        function petWalker(e, which) {
-            bounceEl(e.currentTarget);
-            const lines = which === 'twin' ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!'] : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
-            spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
-        }
-
-        const catLane = document.getElementById('catLane');
-        const walkers = [
-            { el: document.getElementById('catTwin'), x: 24, dir: 1, speed: 52, phase: 0 },
-            { el: document.getElementById('catRagdoll'), x: 340, dir: -1, speed: 44, phase: 1.7 }
+        const CAT_PALETTES = [
+            { o: '#15151d', b: '#40404c', m: '#5c5c6b', l: '#828291', p: '#e59ea8', e: '#111115', w: '#d4d4dc' }, // dark grey
+            { o: '#18141c', b: '#c48358', m: '#e2a373', l: '#f7d5b5', p: '#e89ba8', e: '#1a1218', w: '#fff1e6' }, // ginger
+            { o: '#181a24', b: '#94a0b8', m: '#c2ccdf', l: '#f1f5f9', p: '#f09cae', e: '#1d4ed8', w: '#ffffff' }, // silver/ragdoll
+            { o: '#191414', b: '#3d251b', m: '#5c392b', l: '#875a45', p: '#dc939e', e: '#141010', w: '#c9a693' }  // brown
         ];
-        let lastFrameTs = performance.now();
 
-        function drawHolidayScene(now) {
-            const canvas = document.getElementById('sceneCanvas');
-            const ctx = canvas.getContext('2d');
-            const w = canvas.width, h = canvas.height;
-            const pulse = chillMode ? 0.5 : (0.5 + 0.5 * Math.sin(now * 0.004));
+        const CAT_SIT_A = [
+            "........................",
+            "....oo.......oo.........",
+            "...obbo.....obbo........",
+            "...obpbo...obpbo........",
+            "...obbbooooobbbo........",
+            "...obbbbbbbbbbbo........",
+            "..obbmbbbbbbmbbbo...oo..",
+            "..obbbbbbbbbbbbbo..obbo.",
+            ".obbbebbbbbebbbbbo.obmo.",
+            ".obbbbbbbbbbbbbbbo.obbo.",
+            "..obbpbbllbbpbbbo..obmo.",
+            "...obbbllllbbbbo...obbo.",
+            "...oobbbllbbbooo..obmbo.",
+            "...obbmbbbbmmbo...obbo..",
+            "...obbbbbbbbbbo...obbo..",
+            "...obbmbbbbbbbo..obbo...",
+            "...obbbbbbbbbbo.obbo....",
+            "...obbbbmbbbbo..obbo....",
+            "...obbbbbbbbbo.obbo.....",
+            "...obloblloblobbo.......",
+            "...obloblloblobo........",
+            "...oooooooooooo.........",
+            "........................",
+            "........................"
+        ];
+        const CAT_SIT_B = [
+            "........................",
+            "....oo.......oo.........",
+            "...obbo.....obbo........",
+            "...obpbo...obpbo........",
+            "...obbbooooobbbo........",
+            "...obbbbbbbbbbbo........",
+            "..obbmbbbbbbmbbbo....oo.",
+            "..obbbbbbbbbbbbbo...obbo",
+            ".obbbebbbbbebbbbbo..obmo",
+            ".obbbbbbbbbbbbbbbo..obbo",
+            "..obbpbbllbbpbbbo..obmo.",
+            "...obbbllllbbbbo...obbo.",
+            "...oobbbllbbbooo..obmbo.",
+            "...obbmbbbbmmbo...obbo..",
+            "...obbbbbbbbbbo..obbo...",
+            "...obbmbbbbbbbo..obbo...",
+            "...obbbbbbbbbbo.obbo....",
+            "...obbbbmbbbbo.obbo.....",
+            "...obbbbbbbbboobbo......",
+            "...obloblloblobbo.......",
+            "...obloblloblobo........",
+            "...oooooooooooo.........",
+            "........................",
+            "........................"
+        ];
+        const CAT_SLEEP_A = [
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "....oo....oo............",
+            "...obbo..obbo...........",
+            "...obbboobbbo...ooooo...",
+            "..obbbbbbbbbbooobmmmbo..",
+            ".obbmbbbbmbbbbbbbmbmbo..",
+            ".obbbeebbebbbbbbbbbbbo..",
+            ".obbbpbbbbbbbbbbmbbbbo..",
+            ".obbbbllllbbbbbbbbbbbo..",
+            ".obbbbbllbbbbmmbbmbbbo..",
+            "..obbbbbbbbbbbbbbbbbo...",
+            "...oobbblllbbbbbbboo....",
+            "....ooooooooooooooo.....",
+            "........................",
+            "........................",
+            "........................"
+        ];
+        const CAT_SLEEP_B = [
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "........................",
+            "....oo....oo............",
+            "...obbo..obbo...........",
+            "...obbboobbbo...ooooo...",
+            "..obbbbbbbbbbooobmmmbo..",
+            ".obbmbbbbmbbbbbbbmbmbo..",
+            ".obbbeebbebbbbbbbbbbbo..",
+            ".obbbpbbbbbbbbbbmbbbbo..",
+            ".obbbbllllbbbbbbbbbbbo..",
+            ".obbbbbllbbbbmmbbmbbbo..",
+            ".obbbbbbbbbbbbbbbbbbbo..",
+            "..obbbbbbbbbbbbbbbbbo...",
+            "...oobbblllbbbbbbboo....",
+            "....ooooooooooooooo.....",
+            "........................",
+            "........................",
+            "........................"
+        ];
+        const CAT_WALK_A = [
+            "........................",
+            "....oo.......oo.........",
+            "...obbo.....obbo........",
+            "...obpbo...obpbo........",
+            "...obbbooooobbbo........",
+            "...obbbbbbbbbbbo........",
+            "..obbmbbbbbbmbbbo.......",
+            "..obbbbbbbbbbbbbo.......",
+            ".obbbebbbbbebbbbbo..oo..",
+            ".obbbbbbbbbbbbbbbo.obbo.",
+            "..obbpbbllbbpbbbo..obmo.",
+            "...obbbllllbbbbo..obbo..",
+            "...oobbbllbbbooo..obbo..",
+            "..obbmbbbbmmbbo..obbo...",
+            "..obbbbbbbbbbbboobbo....",
+            "..obbmbbbbbbbbbbooo.....",
+            "..obbbbbbbbbbbbbo.......",
+            "..obbbbbbbbbbbbbo.......",
+            "...obob....obob.........",
+            "...obbo.....obbo........",
+            "...oloo.....oloo........",
+            "...ooo......ooo.........",
+            "........................",
+            "........................"
+        ];
+        const CAT_WALK_B = [
+            "........................",
+            "....oo.......oo.........",
+            "...obbo.....obbo........",
+            "...obpbo...obpbo........",
+            "...obbbooooobbbo........",
+            "...obbbbbbbbbbbo........",
+            "..obbmbbbbbbmbbbo.......",
+            "..obbbbbbbbbbbbbo.......",
+            ".obbbebbbbbebbbbbo...oo.",
+            ".obbbbbbbbbbbbbbbo..obbo",
+            "..obbpbbllbbpbbbo...obmo",
+            "...obbbllllbbbbo...obbo.",
+            "...oobbbllbbbooo..obbo..",
+            "..obbmbbbbmmbbo..obbo...",
+            "..obbbbbbbbbbbboobbo....",
+            "..obbmbbbbbbbbbbooo.....",
+            "..obbbbbbbbbbbbbo.......",
+            "..obbbbbbbbbbbbbo.......",
+            "....obob..obob..........",
+            "....obbo..obbo..........",
+            "....oloo..oloo..........",
+            "....ooo...ooo...........",
+            "........................",
+            "........................"
+        ];
 
-            const sky = ctx.createLinearGradient(0, 0, 0, h);
-            sky.addColorStop(0, '#0f1d1b');
-            sky.addColorStop(0.58, '#17382b');
-            sky.addColorStop(1, '#1f1629');
-            ctx.fillStyle = sky;
-            ctx.fillRect(0, 0, w, h);
+        function drawSprite(ctx, grid, pal, flipX = false, zzz = false) {
+            ctx.clearRect(0, 0, 24, 24);
+            for (let y = 0; y < grid.length; y++) {
+                const row = grid[y];
+                for (let x = 0; x < row.length; x++) {
+                    const ch = row[x];
+                    if (ch === '.') continue;
+                    ctx.fillStyle = pal[ch] || '#000';
+                    const px = flipX ? (23 - x) : x;
+                    ctx.fillRect(px, y, 1, 1);
+                }
+            }
+            if (zzz) {
+                ctx.fillStyle = '#60a5fa';
+                ctx.fillRect(18, 4, 3, 1); ctx.fillRect(19, 5, 1, 1); ctx.fillRect(18, 6, 3, 1);
+            }
+        }
 
-            const bokeh = [[120, 95, 42, '#fde68a'], [265, 70, 28, '#bbf7d0'], [735, 92, 46, '#fef08a'], [850, 145, 32, '#fbcfe8'], [530, 62, 24, '#bae6fd']];
+        const catActors = [
+            { id: 0, slot: document.getElementById('slot0'), canvas: document.getElementById('catCanvas0'), tag: document.getElementById('tag0'), pal: CAT_PALETTES[0], state: 'sit', timer: 3.5, x: 0, dir: 1, frame: 0 },
+            { id: 1, slot: document.getElementById('slot1'), canvas: document.getElementById('catCanvas1'), tag: document.getElementById('tag1'), pal: CAT_PALETTES[1], state: 'sleep', timer: 5.0, x: 0, dir: -1, frame: 0 },
+            { id: 2, slot: document.getElementById('slot2'), canvas: document.getElementById('catCanvas2'), tag: document.getElementById('tag2'), pal: CAT_PALETTES[2], state: 'walk', timer: 4.5, x: 0, dir: 1, frame: 0 }
+        ];
+
+        catActors.forEach(cat => {
+            cat.canvas.onclick = (e) => {
+                const lines = ['purr~', 'mrrp.', 'meow ✿', '*blink*'];
+                spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
+                cat.state = cat.state === 'sleep' ? 'sit' : 'walk';
+                cat.timer = 4;
+                cat.tag.textContent = cat.state;
+            };
+        });
+
+        function drawMiniCats() {
+            drawSprite(document.getElementById('miniCatLoves').getContext('2d'), CAT_SIT_A, CAT_PALETTES[2], false, false);
+            drawSprite(document.getElementById('miniCatCorner1').getContext('2d'), CAT_SIT_B, CAT_PALETTES[0], false, false);
+            drawSprite(document.getElementById('miniCatCorner2').getContext('2d'), CAT_SLEEP_A, CAT_PALETTES[1], false, true);
+        }
+        drawMiniCats();
+
+        function meowMini(e) {
+            const meows = ['meow~', 'mrrp? ✿', '*purr*'];
+            spawnPopupAt(e.clientX, e.clientY, meows[Math.floor(Math.random() * meows.length)]);
+        }
+
+        const fishGrid = [
+            "................",
+            "....ooooooo...o.",
+            "..oobbbbbbbbooo.",
+            ".obbbwbbbbbbbbo.",
+            "obobbbbbbbbbbbo.",
+            "obbbbbbbbbbbboo.",
+            ".obbbbbbbbbbbo..",
+            "..oobbbbbbboo...",
+            "....ooooooo...o.",
+            "................"
+        ];
+        const fishPal = { o: '#1e3a8a', b: '#60a5fa', w: '#ffffff' };
+        const fishCanvas = document.getElementById('draggableFish');
+        (function drawFish() {
+            const ctx = fishCanvas.getContext('2d');
+            for (let y = 0; y < fishGrid.length; y++) {
+                for (let x = 0; x < fishGrid[y].length; x++) {
+                    const ch = fishGrid[y][x];
+                    if (ch === '.') continue;
+                    ctx.fillStyle = fishPal[ch];
+                    ctx.fillRect(x, y, 1, 1);
+                }
+            }
+        })();
+
+        // Pixel-art holiday scene (240x135) matching 126583.jpg composition with crisp pixels
+        const sceneCanvas = document.getElementById('sceneCanvas');
+        const sCtx = sceneCanvas.getContext('2d');
+        sCtx.imageSmoothingEnabled = false;
+
+        function pxRect(x, y, w, h, color) {
+            sCtx.fillStyle = color;
+            sCtx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+        }
+
+        function drawPixelHolidayScene(now) {
+            const blink = !chillMode && (Math.floor(now / 500) % 2 === 0);
+            const eyeClosed = !chillMode && (now % 4200 > 4060);
+
+            // Dark teal-green room backdrop
+            pxRect(0, 0, 240, 135, '#0b1915');
+            pxRect(0, 0, 240, 62, '#10241d');
+            pxRect(0, 58, 240, 16, '#153024');
+
+            // Dithered warm bokeh circles
+            const bokeh = [[32, 22, 10, '#8ba848'], [66, 16, 7, '#a7c957'], [172, 20, 11, '#b5c95d'], [216, 32, 8, '#7ea149'], [134, 15, 6, '#90b452']];
             for (const [bx, by, br, col] of bokeh) {
-                ctx.save();
-                ctx.globalAlpha = 0.14 + pulse * 0.08;
-                ctx.fillStyle = col;
-                ctx.beginPath();
-                ctx.arc(bx, by, br, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                for (let dy = -br; dy <= br; dy += 2) {
+                    for (let dx = -br; dx <= br; dx += 2) {
+                        if (dx * dx + dy * dy <= br * br) {
+                            pxRect(bx + dx, by + dy, 2, 2, ((dx + dy) & 2) ? col : '#264733');
+                        }
+                    }
+                }
             }
 
-            ctx.fillStyle = '#0d261d';
-            ctx.beginPath();
-            ctx.moveTo(640, 390); ctx.lineTo(780, 90); ctx.lineTo(920, 390); ctx.closePath();
-            ctx.fill();
-            ctx.fillStyle = '#14382a';
-            ctx.beginPath();
-            ctx.moveTo(665, 330); ctx.lineTo(780, 140); ctx.lineTo(895, 330); ctx.closePath();
-            ctx.fill();
+            // Pine tree silhouette on right
+            for (let row = 0; row < 38; row++) {
+                const half = Math.floor(row * 0.85) + 4;
+                pxRect(194 - half, 26 + row, half * 2, 1, row % 4 === 0 ? '#18422f' : '#0f2e21');
+            }
+            // String lights on tree
+            pxRect(184, 38, 2, 2, blink ? '#fef08a' : '#ca8a04');
+            pxRect(202, 46, 2, 2, blink ? '#fca5a5' : '#991b1b');
+            pxRect(176, 54, 2, 2, blink ? '#93c5fd' : '#1d4ed8');
+            pxRect(212, 58, 2, 2, blink ? '#fef08a' : '#ca8a04');
 
-            ctx.fillStyle = '#3b1d2f';
-            ctx.fillRect(0, 378, w, 162);
-            ctx.fillStyle = '#f5d0e6';
-            ctx.fillRect(360, 370, 560, 22);
+            // Desk & background wall edge
+            pxRect(0, 92, 240, 26, '#3a1f32');
+            pxRect(0, 92, 240, 3, '#f7cfe6');
+            pxRect(98, 98, 130, 16, '#e5c1d8'); // notebook paper on desk
+            pxRect(142, 102, 46, 2, '#5a948c'); // pen
 
-            const gx = 708, gy = 318, gw = 152, gh = 112;
-            ctx.save();
-            ctx.shadowColor = '#fbbf24';
-            ctx.shadowBlur = 22 + pulse * 24;
-            ctx.fillStyle = '#16a34a';
-            ctx.strokeStyle = '#fde68a';
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.roundRect(gx, gy, gw, gh, 14);
-            ctx.fill();
-            ctx.stroke();
+            // Highlighted gift box (near her, separated cleanly on the right)
+            const gx = 186, gy = 70;
+            // Subtle pixel highlight glow border around box
+            pxRect(gx - 2, gy - 2, 34, 26, blink ? '#fef08a' : '#d97706');
+            pxRect(gx, gy, 30, 22, '#228b22');
+            pxRect(gx, gy, 30, 4, '#32a852');
+            pxRect(gx + 13, gy, 4, 22, '#dc2626');
+            pxRect(gx, gy + 9, 30, 4, '#dc2626');
+            // Bow pixels
+            pxRect(gx + 8, gy - 5, 6, 4, '#dc2626');
+            pxRect(gx + 16, gy - 5, 6, 4, '#dc2626');
+            pxRect(gx + 13, gy - 3, 4, 3, '#fef08a');
 
-            ctx.fillStyle = '#dc2626';
-            ctx.fillRect(gx + gw / 2 - 15, gy, 30, gh);
-            ctx.fillRect(gx, gy + gh / 2 - 13, gw, 26);
+            // Girl (brown hair, Santa hat, blue sweater, letter & pink flip phone)
+            // Hair back
+            pxRect(54, 24, 52, 48, '#3b2016');
+            pxRect(50, 36, 60, 42, '#2b160e');
+            pxRect(54, 34, 52, 40, '#4a291c');
 
-            ctx.strokeStyle = '#fef08a';
-            ctx.lineWidth = 8;
-            ctx.beginPath();
-            ctx.ellipse(gx + gw / 2 - 24, gy - 8, 22, 13, -0.35, 0, Math.PI * 2);
-            ctx.ellipse(gx + gw / 2 + 24, gy - 8, 22, 13, 0.35, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
+            // Sweater shoulders & torso
+            pxRect(42, 68, 72, 34, '#6d83cf');
+            pxRect(46, 66, 64, 30, '#8ba0e8');
+            pxRect(66, 70, 20, 24, '#a7b8f5');
 
-            ctx.fillStyle = '#7c93e6';
-            ctx.beginPath();
-            ctx.roundRect(225, 290, 260, 250, 72);
-            ctx.fill();
+            // Neck & face
+            pxRect(72, 60, 14, 10, '#c86a52');
+            pxRect(60, 36, 38, 28, '#e38368');
+            pxRect(64, 34, 30, 32, '#e38368');
+            pxRect(64, 64, 30, 2, '#c86a52');
 
-            ctx.fillStyle = '#e08e79';
-            ctx.beginPath();
-            ctx.ellipse(355, 225, 76, 86, 0, 0, Math.PI * 2);
-            ctx.fill();
+            // Hair bangs
+            pxRect(56, 28, 46, 12, '#3b2016');
+            pxRect(58, 38, 10, 6, '#3b2016');
+            pxRect(72, 38, 14, 4, '#3b2016');
+            pxRect(90, 38, 8, 6, '#3b2016');
 
-            ctx.fillStyle = '#4a2c22';
-            ctx.beginPath();
-            ctx.arc(355, 202, 82, Math.PI * 0.92, Math.PI * 2.08);
-            ctx.lineTo(436, 365); ctx.lineTo(400, 365); ctx.lineTo(395, 232);
-            ctx.lineTo(315, 232); ctx.lineTo(308, 365); ctx.lineTo(274, 365);
-            ctx.closePath();
-            ctx.fill();
+            // Santa hat (red + green trim + white pom)
+            pxRect(52, 22, 54, 6, '#a3e635');
+            pxRect(52, 26, 54, 2, '#4d7c0f');
+            pxRect(56, 12, 42, 10, '#dc2626');
+            pxRect(62, 6, 28, 6, '#b91c1c');
+            pxRect(42, 24, 10, 10, '#f8fafc');
+            pxRect(44, 22, 6, 14, '#e2e8f0');
 
-            ctx.fillStyle = '#dc2626';
-            ctx.beginPath();
-            ctx.moveTo(268, 178); ctx.quadraticCurveTo(355, 92, 445, 172); ctx.closePath();
-            ctx.fill();
-            ctx.fillStyle = '#84cc16';
-            ctx.fillRect(268, 168, 177, 20);
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(448, 174, 24, 0, Math.PI * 2);
-            ctx.fill();
+            // Eyes & mouth
+            if (eyeClosed) {
+                pxRect(66, 48, 8, 2, '#1f1622');
+                pxRect(84, 48, 8, 2, '#1f1622');
+            } else {
+                pxRect(66, 44, 8, 9, '#1f1622');
+                pxRect(84, 44, 8, 9, '#1f1622');
+                pxRect(68, 45, 2, 2, '#ffffff');
+                pxRect(86, 45, 2, 2, '#ffffff');
+            }
+            pxRect(76, 57, 6, 2, '#9c3a2b');
 
-            ctx.fillStyle = '#1f1622';
-            ctx.ellipse(326, 224, 9, 12, 0, 0, Math.PI * 2);
-            ctx.ellipse(384, 224, 9, 12, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(329, 220, 3.3, 0, Math.PI * 2);
-            ctx.arc(387, 220, 3.3, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = '#7f2d28';
-            ctx.lineWidth = 3.5;
-            ctx.beginPath();
-            ctx.arc(355, 255, 11, 0.2, Math.PI - 0.2);
-            ctx.stroke();
+            // White envelope/letter in hands
+            pxRect(58, 66, 42, 26, '#e2e8f0');
+            pxRect(60, 68, 38, 22, '#f8fafc');
+            pxRect(60, 68, 18, 2, '#cbd5e1');
+            pxRect(80, 68, 18, 2, '#cbd5e1');
 
-            ctx.fillStyle = '#f8fafc';
-            ctx.strokeStyle = '#475569';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(295, 345); ctx.lineTo(435, 315); ctx.lineTo(450, 415); ctx.lineTo(308, 442); ctx.closePath();
-            ctx.fill(); ctx.stroke();
+            // Pink flip phone in right hand
+            pxRect(102, 52, 16, 28, '#db2777');
+            pxRect(104, 54, 12, 24, '#f472b6');
+            pxRect(106, 56, 8, 9, '#4ade80'); // green screen
+            pxRect(106, 68, 8, 8, '#fce7f3'); // keypad
+            pxRect(114, 46, 3, 6, '#9d174d'); // antenna
 
-            ctx.fillStyle = '#f472b6';
-            ctx.strokeStyle = '#312e81';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.roundRect(455, 245, 76, 134, 14);
-            ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#86efac';
-            ctx.fillRect(467, 260, 52, 54);
-            ctx.fillStyle = '#fce7f3';
-            ctx.fillRect(472, 330, 42, 36);
+            // Hands holding letter & phone
+            pxRect(56, 74, 10, 12, '#e38368');
+            pxRect(96, 66, 10, 12, '#e38368');
 
-            ctx.fillStyle = '#e08e79';
-            ctx.beginPath();
-            ctx.roundRect(275, 378, 52, 46, 16);
-            ctx.roundRect(435, 352, 52, 44, 16);
-            ctx.fill();
-
-            ctx.fillStyle = 'rgba(15, 11, 34, 0.85)';
-            ctx.fillRect(0, 474, w, 66);
-            ctx.fillStyle = '#fef3c7';
-            ctx.font = '700 22px "Courier Prime", monospace';
-            ctx.fillText('Oh, hey. Merry Christmas. The gift is right here—tap to open.', 26, 514);
+            // Dialogue box matching exact 126583.jpg text
+            pxRect(0, 109, 240, 26, '#05050a');
+            pxRect(0, 109, 240, 2, '#cbd5e1');
+            sCtx.fillStyle = '#f8fafc';
+            sCtx.font = 'bold 8px "Courier Prime", monospace';
+            sCtx.fillText("Oh, hey. Merry Christmas. I'm just... hanging", 8, 120);
+            sCtx.fillText("out with the tree. It's pret", 8, 130);
         }
 
+        // Lavender bouquet
         const bouquetCanvas = document.getElementById('lavenderCanvas');
         const bCtx = bouquetCanvas.getContext('2d');
         const topShowcase = document.getElementById('topShowcase');
@@ -793,22 +960,18 @@
             stemLayerCanvas = document.createElement('canvas');
             stemLayerCanvas.width = w;
             stemLayerCanvas.height = h;
-            const sCtx = stemLayerCanvas.getContext('2d');
+            const s = stemLayerCanvas.getContext('2d');
 
-            const bg = sCtx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, w * 0.65);
+            const bg = s.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, w * 0.65);
             bg.addColorStop(0, '#1e133b');
             bg.addColorStop(1, '#070510');
-            sCtx.fillStyle = bg;
-            sCtx.fillRect(0, 0, w, h);
+            s.fillStyle = bg;
+            s.fillRect(0, 0, w, h);
 
-            sCtx.fillStyle = 'rgba(129, 140, 248, 0.16)';
-            sCtx.beginPath();
-            sCtx.moveTo(w * 0.5, 435);
-            sCtx.lineTo(w * 0.22, 175);
-            sCtx.lineTo(w * 0.5, 255);
-            sCtx.lineTo(w * 0.78, 175);
-            sCtx.closePath();
-            sCtx.fill();
+            s.fillStyle = 'rgba(129, 140, 248, 0.16)';
+            s.beginPath();
+            s.moveTo(w * 0.5, 435); s.lineTo(w * 0.22, 175); s.lineTo(w * 0.5, 255); s.lineTo(w * 0.78, 175); s.closePath();
+            s.fill();
 
             stemsData = [];
             for (let i = 0; i < 62; i++) {
@@ -820,12 +983,12 @@
                 const ctrlY = 305;
                 const depth = 0.45 + 0.55 * Math.cos((t - 0.5) * Math.PI);
 
-                sCtx.strokeStyle = `rgba(92, 128, 114, ${0.35 + depth * 0.45})`;
-                sCtx.lineWidth = 2.2 + depth * 2;
-                sCtx.beginPath();
-                sCtx.moveTo(w * 0.5, 540);
-                sCtx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
-                sCtx.stroke();
+                s.strokeStyle = `rgba(92, 128, 114, ${0.35 + depth * 0.45})`;
+                s.lineWidth = 2.2 + depth * 2;
+                s.beginPath();
+                s.moveTo(w * 0.5, 540);
+                s.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                s.stroke();
 
                 const florets = [];
                 for (let f = 0; f < 13; f++) {
@@ -840,21 +1003,15 @@
                 stemsData.push({ tipX, tipY, depth, florets, phase: i * 0.37 });
             }
 
-            sCtx.fillStyle = '#6d28d9';
-            sCtx.beginPath();
-            sCtx.roundRect(w * 0.5 - 66, 422, 132, 34, 14);
-            sCtx.fill();
-            sCtx.strokeStyle = '#e9d5ff';
-            sCtx.lineWidth = 2;
-            sCtx.stroke();
+            s.fillStyle = '#6d28d9';
+            s.beginPath();
+            s.roundRect(w * 0.5 - 66, 422, 132, 34, 14);
+            s.fill();
+            s.strokeStyle = '#e9d5ff';
+            s.lineWidth = 2;
+            s.stroke();
 
-            motes = Array.from({ length: 36 }, (_, i) => ({
-                x: (i * 97) % w,
-                y: (i * 71) % h,
-                r: 1.5 + (i % 3) * 1.4,
-                vy: 0.35 + (i % 4) * 0.18,
-                phase: i * 0.6
-            }));
+            motes = Array.from({ length: 36 }, (_, i) => ({ x: (i * 97) % w, y: (i * 71) % h, r: 1.5 + (i % 3) * 1.4, vy: 0.35 + (i % 4) * 0.18, phase: i * 0.6 }));
             bouquetBaked = true;
         }
 
@@ -892,71 +1049,71 @@
             topShowcase.classList.toggle('open', open);
             giftToggleBtn.textContent = open ? 'close gift' : 'open gift';
             bouquetToggle.style.display = open ? 'inline-block' : 'none';
-            if (open) {
-                bouquetPaused = false;
-                bouquetToggle.textContent = 'pause';
-                bakeLavenderBouquet();
-            }
+            if (open) { bouquetPaused = false; bouquetToggle.textContent = 'pause'; bakeLavenderBouquet(); }
         }
-
         giftToggleBtn.onclick = () => setGiftOpen(!giftOpen);
         bouquetToggle.onclick = () => { bouquetPaused = !bouquetPaused; bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause'; };
-        document.getElementById('sceneCanvas').onclick = () => setGiftOpen(true);
-        bouquetCanvas.onclick = (e) => {
-            const rect = bouquetCanvas.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * bouquetCanvas.width;
-            const y = ((e.clientY - rect.top) / rect.height) * bouquetCanvas.height;
-            motes.push({ x, y, r: 4, vy: 1.4, phase: Math.random() * 6 });
-        };
+        sceneCanvas.onclick = () => setGiftOpen(true);
 
-        function animLoop(now) {
-            const dt = Math.min(0.05, (now - lastFrameTs) / 1000);
-            lastFrameTs = now;
+        let lastTs = performance.now();
+        function mainLoop(now) {
+            const dt = Math.min(0.05, (now - lastTs) / 1000);
+            lastTs = now;
 
-            if (!giftOpen) drawHolidayScene(now);
+            if (!giftOpen) drawPixelHolidayScene(now);
             else if (!bouquetPaused) drawLavenderBouquet(now);
 
-            const laneW = catLane.clientWidth || 680;
-            for (const wCat of walkers) {
+            for (const cat of catActors) {
+                const maxOffset = Math.max(0, (cat.slot.clientWidth - 84) / 2 - 6);
                 if (!chillMode) {
-                    wCat.x += wCat.dir * wCat.speed * dt;
-                    if (wCat.x <= 8) { wCat.x = 8; wCat.dir = 1; }
-                    if (wCat.x >= laneW - 120) { wCat.x = laneW - 120; wCat.dir = -1; }
+                    cat.timer -= dt;
+                    if (cat.timer <= 0) {
+                        const states = ['sit', 'sleep', 'walk'];
+                        cat.state = states[(states.indexOf(cat.state) + 1 + Math.floor(Math.random() * 2)) % 3];
+                        cat.timer = cat.state === 'sleep' ? 5.5 : 4.2;
+                        cat.tag.textContent = cat.state;
+                    }
+                    if (cat.state === 'walk') {
+                        cat.x += cat.dir * 26 * dt;
+                        if (cat.x >= maxOffset) { cat.x = maxOffset; cat.dir = -1; }
+                        if (cat.x <= -maxOffset) { cat.x = -maxOffset; cat.dir = 1; }
+                    }
+                    cat.frame = Math.floor(now / (cat.state === 'sleep' ? 900 : 420)) % 2;
+                } else {
+                    cat.frame = 0;
                 }
-                const stepBob = chillMode ? 0 : Math.abs(Math.sin(now * 0.008 + wCat.phase)) * -6;
-                const scaleX = wCat.dir === -1 ? -1 : 1;
-                wCat.el.style.transform = `translate3d(${wCat.x}px, ${stepBob}px, 0) scaleX(${scaleX})`;
-            }
-            requestAnimationFrame(animLoop);
-        }
-        requestAnimationFrame(animLoop);
 
-        const catStyles = [
-            { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
-            { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#78350f' },
-            { body: '#ede9fe', shade: '#c4b5fd', trim: '#7c3aed', eye: '#4c1d95' }
-        ];
-        let catIndex = 0;
-        const newCatSvg = document.getElementById('newCatSvg'), newCatStatus = document.getElementById('newCatStatus'), dropzone = document.getElementById('newCatDropzone'), fishEl = document.getElementById('draggableFish');
-        function renderNewCat(happy = false) {
-            const c = catStyles[catIndex % catStyles.length];
-            const eyes = happy
-                ? `<path d="M35 37 Q40 31 45 37" fill="none" stroke="${c.eye}" stroke-width="3" stroke-linecap="round"/><path d="M51 37 Q56 31 61 37" fill="none" stroke="${c.eye}" stroke-width="3" stroke-linecap="round"/>`
-                : `<ellipse cx="40" cy="36" rx="3.2" ry="4.2" fill="${c.eye}"/><ellipse cx="56" cy="36" rx="3.2" ry="4.2" fill="${c.eye}"/>`;
-            newCatSvg.innerHTML = `<ellipse cx="48" cy="77" rx="26" ry="4.5" fill="rgba(15,23,42,0.22)"/><path fill="${c.shade}" d="M68 54 Q85 43 81 27 Q78 22 74 29 Q77 39 65 49 Z"/><rect x="26" y="34" width="44" height="36" rx="16" fill="${c.body}" stroke="${c.trim}" stroke-width="2.2"/><polygon points="30,36 24,14 41,30" fill="${c.trim}"/><polygon points="66,36 72,14 55,30" fill="${c.trim}"/><circle cx="48" cy="36" r="18" fill="${c.body}" stroke="${c.trim}" stroke-width="2.2"/>${eyes}<polygon points="46,42 50,42 48,45" fill="#fb7185"/>`;
+                const ctx = cat.canvas.getContext('2d');
+                if (cat.state === 'sit') drawSprite(ctx, cat.frame ? CAT_SIT_B : CAT_SIT_A, cat.pal, cat.dir === -1, false);
+                else if (cat.state === 'sleep') drawSprite(ctx, cat.frame ? CAT_SLEEP_B : CAT_SLEEP_A, cat.pal, cat.dir === -1, cat.frame === 1);
+                else drawSprite(ctx, cat.frame ? CAT_WALK_B : CAT_WALK_A, cat.pal, cat.dir === -1, false);
+
+                cat.canvas.style.transform = `translateX(${cat.x}px)`;
+            }
+            requestAnimationFrame(mainLoop);
         }
-        function spawnNewCat() { catIndex++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); bounceEl(newCatSvg); }
+        requestAnimationFrame(mainLoop);
+
+        // Fish + New Cat (pixelated)
+        let newCatIdx = 0;
+        const newCatCanvas = document.getElementById('newCatCanvas'), newCatStatus = document.getElementById('newCatStatus'), dropzone = document.getElementById('newCatDropzone');
+        function renderNewCat(sleepy = false) {
+            const pal = CAT_PALETTES[newCatIdx % CAT_PALETTES.length];
+            drawSprite(newCatCanvas.getContext('2d'), sleepy ? CAT_SLEEP_A : CAT_SIT_A, pal, false, sleepy);
+        }
+        function spawnNewCat() { newCatIdx++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); }
         let isDragging = false;
-        function moveFish(x, y) { fishEl.style.left = (x - 36) + 'px'; fishEl.style.top = (y - 22) + 'px'; }
-        fishEl.addEventListener('pointerdown', (e) => { isDragging = true; fishEl.setPointerCapture(e.pointerId); fishEl.classList.add('dragging'); moveFish(e.clientX, e.clientY); });
-        fishEl.addEventListener('pointermove', (e) => { if (!isDragging) return; moveFish(e.clientX, e.clientY); const r = dropzone.getBoundingClientRect(); dropzone.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); });
-        fishEl.addEventListener('pointerup', (e) => {
-            if (!isDragging) return; isDragging = false; fishEl.classList.remove('dragging'); fishEl.style.left = fishEl.style.top = ''; dropzone.classList.remove('over');
+        function moveFish(x, y) { fishCanvas.style.left = (x - 32) + 'px'; fishCanvas.style.top = (y - 20) + 'px'; }
+        fishCanvas.addEventListener('pointerdown', (e) => { isDragging = true; fishCanvas.setPointerCapture(e.pointerId); fishCanvas.classList.add('dragging'); moveFish(e.clientX, e.clientY); });
+        fishCanvas.addEventListener('pointermove', (e) => { if (!isDragging) return; moveFish(e.clientX, e.clientY); const r = dropzone.getBoundingClientRect(); dropzone.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); });
+        fishCanvas.addEventListener('pointerup', (e) => {
+            if (!isDragging) return; isDragging = false; fishCanvas.classList.remove('dragging'); fishCanvas.style.left = fishCanvas.style.top = ''; dropzone.classList.remove('over');
             const r = dropzone.getBoundingClientRect();
-            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); bounceEl(newCatSvg); newCatStatus.textContent = 'yum! happy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom! ♡'); }
+            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); newCatStatus.textContent = 'yum! sleepy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom~'); }
         });
         renderNewCat(false);
 
+        // Butterfly Gacha
         const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_200_v1', RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
         const RARITY_WEIGHTS = [{ rarity: 'common', weight: 50 }, { rarity: 'rare', weight: 25 }, { rarity: 'epic', weight: 14 }, { rarity: 'legendary', weight: 8 }, { rarity: 'mythic', weight: 3 }];
         const WING_PALETTES = [['#60a5fa','#1d4ed8','#dbeafe','#0f172a'],['#f472b6','#be185d','#fce7f3','#2a0818'],['#a78bfa','#6d28d9','#ede9fe','#1e1038'],['#34d399','#047857','#d1fae5','#06281e'],['#fbbf24','#b45309','#fef3c7','#291504'],['#38bdf8','#0369a1','#e0f2fe','#082032'],['#fb7185','#be123c','#ffe4e6','#2b0912'],['#2dd4bf','#0f766e','#ccfbf1','#062624'],['#f97316','#c2410c','#ffedd5','#2c1104'],['#818cf8','#4338ca','#e0e7ff','#13163b']];
@@ -1002,6 +1159,7 @@
         function toggleButterflyVault() { const p = document.getElementById('butterflyVaultPanel'); if (!p.toggleAttribute('hidden')) renderButterflyVault(); }
         updateButterflyCounter();
 
+        // 8x8 Chess
         const realBoardEl = document.getElementById('realChessBoard8'), realStatusEl = document.getElementById('realChessStatus8'), chessGlyphs = { wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟' };
         let realGrid = [], realSelected = null, realTurn = 'w', realOver = false;
         const initRealChess = () => [['bR','bN','bB','bQ','bK','bB','bN','bR'],['bP','bP','bP','bP','bP','bP','bP','bP'],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],['wP','wP','wP','wP','wP','wP','wP','wP'],['wR','wN','wB','wQ','wK','wB','wN','wR']];
@@ -1045,7 +1203,8 @@
         function resetRealChess() { realGrid = initRealChess(); realSelected = null; realTurn = 'w'; realOver = false; realStatusEl.textContent = '✿ 8×8 chess: your turn (white)'; renderRealChess(); }
         resetRealChess();
 
-        const surprises = [{ title: '✦ Case File #019: Midnight Observation ✦', note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.' }, { title: '✦ Secret Starlight Blessing ✦', note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!' }, { title: '✦ Cat Council Decree ✦', note: 'All pacing cats officially declare this page 100% certified cozy.' }];
+        // Surprise
+        const surprises = [{ title: '✦ Case File #019: Midnight Observation ✦', note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.' }, { title: '✦ Secret Starlight Blessing ✦', note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!' }, { title: '✦ Cat Council Decree ✦', note: 'All cats officially declare this page 100% certified cozy.' }];
         let surpriseIdx = 0;
         function triggerSurprise(e) {
             const item = surprises[surpriseIdx++ % surprises.length];
@@ -1055,6 +1214,7 @@
             if (!chillMode) confetti({ particleCount: 85, spread: 95, origin: { y: 0.78 }, colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff'] });
         }
 
+        // Comments (reset to 0)
         const commentList = document.getElementById('commentList'), postBtn = document.getElementById('postBtn');
         let comments = [];
         function escapeHTML(str) { return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
@@ -1066,6 +1226,7 @@
         }
         loadComments();
 
+        // Music player
         const mpTracks = [{ title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" }, { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" }, { title: "Coldplay - Adventure Of A Lifetime", src: "Coldplay - Adventure Of A Lifetime (Lyrics).mp3", color: "#f59e0b", bg: "#fffbeb" }, { title: "Alyssa Grace - bloodstream", src: "Alyssa Grace - bloodstream (Lyrics).mp3", color: "#0ea5e9", bg: "#f0f9ff" }];
         const mpAudio = document.getElementById('mpAudio'), mpDiscs = document.getElementById('mpDiscs'), mpToggle = document.getElementById('mpToggle'), mpScrub = document.getElementById('mpScrub'), mpNow = document.getElementById('mpNow');
         let mpIdx = 0, isSeeking = false;
