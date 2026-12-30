@@ -1099,14 +1099,52 @@
         }
         renderSurpriseStamps();
 
+        const NOTES_STORAGE_KEY = 'aya_notes_v1';
         const commentList = document.getElementById('commentList'), postBtn = document.getElementById('postBtn');
         let comments = [];
         function escapeHTML(str) { return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
         function renderComments() { commentList.innerHTML = comments.length ? comments.map(c => `<div class="comment-item"><div class="comment-header"><span>✿ ${escapeHTML(c.name || 'anon')}</span><span>${escapeHTML(c.date || '')}</span></div><div class="comment-text">${escapeHTML(c.text)}</div></div>`).join('') : '<div class="empty-comments">no notes yet — be the first! ✿</div>'; }
-        function loadComments() { comments = []; renderComments(); }
+        function saveLocalComments() { try { localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(comments)); } catch {} }
+        function loadComments() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || '[]');
+                comments = Array.isArray(raw) ? raw : [];
+            } catch {
+                comments = [];
+            }
+            renderComments();
+            fetch('/api/notes').then(r => r.ok ? r.json() : null).then(data => {
+                if (Array.isArray(data) && data.length) {
+                    comments = data;
+                    saveLocalComments();
+                    renderComments();
+                }
+            }).catch(() => {});
+        }
         async function addComment(e) {
-            e.preventDefault(); const n = document.getElementById('commentName'), t = document.getElementById('commentText'); if (!t.value.trim()) return; postBtn.disabled = true;
-            try { const r = await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n.value.trim() || 'anon', text: t.value.trim() }) }); if (!r.ok) throw 0; comments.unshift(await r.json()); t.value = ''; renderComments(); } catch { alert('Could not post note right now. Please try again!'); } finally { postBtn.disabled = false; }
+            e.preventDefault();
+            const n = document.getElementById('commentName'), t = document.getElementById('commentText');
+            const text = t.value.trim();
+            if (!text) return;
+            const name = n.value.trim() || 'anon';
+            const entry = { name, text, date: new Date().toLocaleDateString([], { month: 'short', day: 'numeric' }) };
+            postBtn.disabled = true;
+            try {
+                const r = await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, text }) });
+                if (r.ok) {
+                    const saved = await r.json();
+                    comments.unshift(saved && saved.text ? saved : entry);
+                } else {
+                    comments.unshift(entry);
+                }
+            } catch {
+                comments.unshift(entry);
+            } finally {
+                saveLocalComments();
+                t.value = '';
+                renderComments();
+                postBtn.disabled = false;
+            }
         }
         loadComments();
 
@@ -1121,7 +1159,7 @@
         mpAudio.onpause = () => { mpToggle.textContent = 'play'; };
         mpAudio.ontimeupdate = () => { if (!isSeeking && mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
         mpScrub.onpointerdown = () => { isSeeking = true; };
-        mpScrub.oninput = () => { if (mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
+        mpScrub.oninput = () => { if (mpAudio.duration) mpAudio.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
         const endSeek = () => { if (!isSeeking) return; if (mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); isSeeking = false; };
         mpScrub.onpointerup = endSeek; mpScrub.onchange = endSeek; mpAudio.onended = () => selectMp(mpIdx + 1, true);
         selectMp(0, false);
