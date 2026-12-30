@@ -1,869 +1,373 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aya's Page</title>
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-    <style>
-        :root {
-            --page-bg: #ffffff;
-            --surface-bg: #f0f7ff;
-            --card-bg: #ffffff;
-            --header-bg: #f8fafc;
-            --ink: #1e3a8a;
-            --accent: #3b82f6;
-            --accent-strong: #2563eb;
-            --border-soft: #93c5fd;
-            --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15);
-            --font-main: 'Quicksand', sans-serif;
-            --font-display: 'Fraunces', serif;
-            --radius-box: 16px;
-            --radius-card: 12px;
-        }
-
-        html, body {
-            margin: 0;
-            width: 100%;
-            max-width: 100vw;
-            overflow-x: hidden;
-            min-height: 100vh;
-            background-color: var(--page-bg);
-            color: var(--ink);
-            font-family: var(--font-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-bottom: 64px;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        body[data-vibe="cozy blue"] { --page-bg: #ffffff; --surface-bg: #f0f7ff; --card-bg: #ffffff; --header-bg: #f8fafc; --ink: #1e3a8a; --accent: #3b82f6; --accent-strong: #2563eb; --border-soft: #93c5fd; --shadow-soft: 0 6px 20px rgba(59, 130, 246, 0.15); }
-        body[data-vibe="mentalist tea"] { --page-bg: #f7f1e3; --surface-bg: #efe3c8; --card-bg: #fffdf7; --header-bg: #e7d5b0; --ink: #451a03; --accent: #b45309; --accent-strong: #78350f; --border-soft: #d97706; --shadow-soft: 0 8px 22px rgba(120, 53, 15, 0.16); }
-        body[data-vibe="cat nap"] { --page-bg: #faf5ff; --surface-bg: #f3e8ff; --card-bg: #ffffff; --header-bg: #ede9fe; --ink: #4c1d95; --accent: #8b5cf6; --accent-strong: #7c3aed; --border-soft: #c4b5fd; --shadow-soft: 0 8px 24px rgba(139, 92, 246, 0.2); }
-        body[data-vibe="goth"] { --page-bg: #09090b; --surface-bg: #18181b; --card-bg: #111115; --header-bg: #141418; --ink: #f4f4f5; --accent: #a855f7; --accent-strong: #9333ea; --border-soft: #7e22ce; --shadow-soft: 0 0 24px rgba(168, 85, 247, 0.28); }
-        body[data-vibe="midnight rain"] { --page-bg: #0b1320; --surface-bg: #132238; --card-bg: #182b46; --header-bg: #0f1c2e; --ink: #e0f2fe; --accent: #38bdf8; --accent-strong: #0284c7; --border-soft: #0ea5e9; --shadow-soft: 0 10px 26px rgba(14, 165, 233, 0.22); }
-        body[data-vibe="crimson page"] { --page-bg: #2a070c; --surface-bg: #450a14; --card-bg: #1c0508; --header-bg: #3b0811; --ink: #ffe4e6; --accent: #f43f5e; --accent-strong: #e11d48; --border-soft: #fb7185; --shadow-soft: 0 10px 26px rgba(244, 63, 94, 0.24); }
-        body[data-vibe="new year"] { --page-bg: #090b1a; --surface-bg: #131936; --card-bg: #1a2247; --header-bg: #0e132b; --ink: #fef3c7; --accent: #f59e0b; --accent-strong: #d97706; --border-soft: #fde68a; --shadow-soft: 0 10px 30px rgba(245, 158, 11, 0.28); }
-
-        .hero-header {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 16px 14px;
-            text-align: center;
-            background: var(--header-bg);
-            border-bottom: 3px solid var(--accent);
-            margin-bottom: 22px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-        }
-        .hero-title {
-            font-family: var(--font-display);
-            font-size: 3.1rem;
-            font-weight: 700;
-            letter-spacing: 5px;
-            margin: 0;
-            color: var(--ink);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-        }
-        .header-meta {
-            margin-top: 8px;
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
-        .clock-pill, .ny-pill, .chill-btn {
-            background: var(--card-bg);
-            color: var(--ink);
-            border: 1.5px solid var(--border-soft);
-            border-radius: 999px;
-            padding: 4px 13px;
-            font-family: var(--font-main);
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .chill-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent-strong); }
-        .ny-pill { display: none; background: linear-gradient(135deg, #f59e0b, #a855f7); color: #ffffff; border-color: #fde68a; }
-        body[data-vibe="new year"] .ny-pill { display: inline-block; }
-        .flower-icon { font-size: 2rem; color: var(--accent); animation: spin-slow 9s linear infinite; }
-        body.chill .flower-icon,
-        body.chill .mp-disc-btn.active .mp-disc,
-        body.chill .cat-sprite,
-        body.chill .eyelid { animation-play-state: paused !important; }
-        @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        .main-container {
-            width: 92%;
-            max-width: 780px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-        }
-        h2 { font-family: var(--font-display); font-size: 1.65rem; color: var(--ink); margin: 0 0 12px 0; font-weight: 700; }
-
-        .top-showcase, .bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .butterfly-box, .mini-chess-box, .extra-square-box, .comments-box {
-            width: 100%;
-            background: var(--surface-bg);
-            border: 2.5px solid var(--accent);
-            border-radius: var(--radius-box);
-            padding: 18px 22px;
-            margin-bottom: 26px;
-            box-sizing: border-box;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .top-showcase {
-            background: linear-gradient(180deg, #131126 0%, #090814 100%);
-            color: #f5f3ff;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            padding: 20px;
-        }
-        .showcase-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .showcase-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
-        .showcase-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-        .showcase-btn {
-            font-family: var(--font-main);
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #ffffff;
-            background: #6d28d9;
-            border: 1px solid #c4b5fd;
-            border-radius: 10px;
-            padding: 7px 14px;
-            cursor: pointer;
-        }
-        .showcase-stage {
-            position: relative;
-            width: 100%;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 2px solid rgba(196, 181, 253, 0.45);
-            background: #070611;
-        }
-        .scene-photo-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            background: #070611;
-        }
-        .scene-photo {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-            object-position: center 22%;
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
-        }
-        .gift-box-hit {
-            position: absolute;
-            right: 4%;
-            bottom: 18%;
-            width: 24%;
-            height: 22%;
-            background: transparent;
-            border: 2px dashed rgba(253, 230, 138, 0.75);
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
-        }
-        .bouquet-canvas {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            display: none;
-            cursor: pointer;
-        }
-        .top-showcase.open .scene-photo-wrap { display: none; }
-        .top-showcase.open .bouquet-canvas { display: block; }
-
-        .vibe-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-        .vibe-label { font-weight: 700; font-size: 0.98rem; }
-        .vibe-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-        .vibe-btn {
-            font-family: var(--font-main);
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--ink);
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-soft);
-            border-radius: 20px;
-            padding: 5px 13px;
-            cursor: pointer;
-        }
-        .vibe-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent-strong); }
-
-        .interactive-area {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 20px 24px;
-            background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1.5px, transparent 1.5px);
-            background-size: 18px 18px;
-        }
-        @media (max-width: 600px) {
-            .interactive-area { flex-wrap: wrap; justify-content: center; padding: 16px 12px; }
-            .cat-sprite { height: 78px; }
-        }
-        .cat-sprite {
-            height: 92px;
-            width: auto;
-            shape-rendering: crispEdges;
-            cursor: pointer;
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
-            animation: cat-breathe 3.2s ease-in-out infinite;
-        }
-        .cat-sprite.right { animation-delay: 1.1s; }
-        @keyframes cat-breathe {
-            0%, 100% { transform: translate(0px, 0px); }
-            50% { transform: translate(2px, -2.5px); }
-        }
-        .eyelid {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: cat-blink 4.6s infinite;
-        }
-        .cat-sprite.right .eyelid { animation-delay: 1.9s; }
-        @keyframes cat-blink {
-            0%, 92%, 100% { transform: scaleY(0); opacity: 0; }
-            95%, 97% { transform: scaleY(1); opacity: 1; }
-        }
-
-        .cool-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .cool-btn {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
-            color: #ffffff;
-            border: 2px solid var(--border-soft);
-            padding: 12px 34px;
-            font-family: var(--font-main);
-            font-size: 1.2rem;
-            font-weight: 700;
-            border-radius: 30px;
-            cursor: pointer;
-        }
-        .cool-count { font-size: 0.9rem; font-weight: 700; background: var(--card-bg); border: 1.5px solid var(--border-soft); padding: 4px 12px; border-radius: 20px; }
-
-        .meow-pop {
-            position: fixed;
-            pointer-events: none;
-            font-family: 'Courier Prime', monospace;
-            font-weight: 700;
-            color: var(--ink);
-            background: var(--card-bg);
-            border: 1.5px solid var(--accent);
-            padding: 2px 9px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            animation: pop-up 1s ease-out forwards;
-            z-index: 99;
-        }
-        @keyframes pop-up {
-            0% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-34px); }
-        }
-
-        .bio-box { display: flex; flex-direction: column; gap: 12px; }
-        .basics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-        .bio-row { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 11px 14px; min-height: 44px; box-sizing: border-box; }
-        .bio-label { font-weight: 700; font-size: 0.96rem; color: var(--ink); display: block; margin-bottom: 4px; }
-        .bio-space { min-height: 20px; user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-        .nick-zombie { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
-        .nick-avastar { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #60a5fa; border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
-        .hobby-chip { border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
-        .hobby-drawing { background: #fae8ff; color: #86198f; border: 1.5px solid #e879f9; }
-        .hobby-photography { background: #ffedd5; color: #9a3412; border: 1.5px solid #fb923c; }
-        .hobby-nature { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
-        .hobby-reading { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
-        .mini-meow-cat { height: 44px; width: auto; shape-rendering: crispEdges; cursor: pointer; }
-
-        .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-        .fish-tray { display: flex; align-items: center; gap: 12px; }
-        .fish-sprite { width: 56px; height: 36px; shape-rendering: crispEdges; cursor: grab; touch-action: none; }
-        .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; pointer-events: none; }
-        .new-cat-dropzone { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-card); padding: 8px 12px; max-width: 100%; box-sizing: border-box; justify-content: center; }
-        .new-cat-dropzone.over { outline: 2px dashed var(--accent-strong); background: color-mix(in srgb, var(--card-bg) 55%, transparent); }
-        .new-cat-sprite { height: 76px; width: auto; shape-rendering: crispEdges; cursor: pointer; }
-        .new-cat-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-        .new-cat-status { font-size: 0.92rem; font-weight: 700; }
-
-        .next-cat-btn, .vault-open-btn, .pull-btn, .vault-close-btn, .mini-chess-reset, .post-btn, .mp-toggle {
-            font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; color: #ffffff;
-            background: var(--accent); border: none; border-radius: 10px; padding: 6px 12px; cursor: pointer;
-        }
-        .butterfly-box { display: flex; flex-direction: column; gap: 12px; }
-        .butterfly-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .butterfly-title { font-size: 1rem; font-weight: 700; }
-        .butterfly-sub { font-size: 0.85rem; opacity: 0.85; }
-        .butterfly-pull-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .butterfly-pull-stage { min-height: 120px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-        .butterfly-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 10px; background: var(--surface-bg); border: 1px solid var(--border-soft); min-width: 96px; }
-        .butterfly-card canvas { width: 84px; height: 84px; image-rendering: pixelated; border-radius: 6px; }
-        .butterfly-name { font-size: 0.78rem; font-weight: 700; text-align: center; }
-        .butterfly-rarity { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; }
-        .rarity-common { background: #e5e7eb; color: #374151; } .rarity-rare { background: #dbeafe; color: #1d4ed8; } .rarity-epic { background: #ede9fe; color: #6d28d9; } .rarity-legendary { background: #fef3c7; color: #b45309; } .rarity-mythic { background: #fce7f3; color: #be185d; }
-        .butterfly-vault-panel { border-top: 2px dashed var(--accent); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-        .butterfly-vault-panel[hidden] { display: none; }
-        .butterfly-vault-header { display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; font-weight: 700; }
-        .butterfly-vault-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; max-height: 280px; overflow-y: auto; }
-
-        .chess-row-wrapper { width: 100%; display: flex; justify-content: center; margin-bottom: 26px; }
-        .mini-chess-box.real-chess { width: 100%; max-width: 440px; margin-bottom: 0; display: flex; flex-direction: column; gap: 12px; }
-        .mini-chess-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-        .mini-chess-status { font-size: 0.88rem; font-weight: 700; }
-        .real-chess-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; max-width: 336px; aspect-ratio: 1 / 1; border: 2px solid var(--accent); border-radius: 10px; overflow: hidden; align-self: center; }
-        .chess-cell { display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; color: #1e3a8a; font-size: clamp(1rem, 4vw, 1.35rem); }
-        .chess-cell.light { background: #ffffff; }
-        .chess-cell.dark { background: color-mix(in srgb, var(--border-soft) 45%, #ffffff); }
-        .chess-cell.selected { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
-        .chess-cell.valid-move::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--accent-strong) 55%, transparent); }
-
-        .extra-square-box { display: flex; flex-direction: column; gap: 14px; }
-        .extra-square-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .meow-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .surprise-btn { font-family: var(--font-main); font-size: 0.92rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-        .surprise-stage { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 14px; min-height: 76px; display: flex; flex-direction: column; gap: 8px; }
-        .surprise-banner { font-weight: 700; font-size: 1rem; }
-        .surprise-quote { font-size: 0.9rem; opacity: 0.92; line-height: 1.4; }
-
-        .comments-box { display: flex; flex-direction: column; gap: 14px; }
-        .comment-form { display: flex; flex-direction: column; gap: 10px; }
-        .comment-row-top { display: flex; gap: 10px; flex-wrap: wrap; }
-        .comment-input, .comment-textarea { font-family: var(--font-main); font-size: 0.98rem; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 14px; outline: none; box-sizing: border-box; }
-        .comment-input { flex: 1; min-width: 160px; }
-        .comment-textarea { width: 100%; min-height: 68px; resize: vertical; }
-        .comment-list { display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; user-select: text; }
-        .comment-item { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 14px; }
-        .comment-header { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
-        .comment-text { font-size: 0.98rem; word-break: break-word; }
-        .empty-comments { font-size: 0.95rem; color: var(--accent); font-weight: 700; text-align: center; padding: 8px 0; }
-
-        .mp-wrap { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-        .mp-discs { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; }
-        .mp-disc-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 8px 6px; cursor: pointer; font-family: var(--font-main); }
-        .mp-disc-btn.active { background: var(--mood-bg); border-color: var(--mood-color); }
-        .mp-disc { width: 42px; height: 42px; border-radius: 50%; background: conic-gradient(var(--mood-color) 0deg 95deg, #1e293b 95deg 185deg, var(--mood-color) 185deg 275deg, #334155 275deg 360deg); display: flex; align-items: center; justify-content: center; border: 2px solid var(--mood-color); }
-        .mp-disc::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: #ffffff; border: 2px solid var(--mood-color); }
-        .mp-disc-btn.active .mp-disc { animation: spin-slow 4s linear infinite; }
-        .mp-disc-name { font-size: 0.78rem; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.2; }
-        .mp-bar { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; }
-        .mp-scrub { flex: 1; min-width: 0; height: 6px; cursor: pointer; accent-color: var(--accent); }
-        .mp-now { font-size: 0.82rem; font-weight: 700; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aya</title>
+  <style>
+    :root {
+      --bg: #121017;
+      --surface: #1b1824;
+      --text: #f3effa;
+      --muted: #b6aec7;
+      --accent: #b794f4;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    body[data-theme="rose"] {
+      --bg: #191016;
+      --surface: #251722;
+      --text: #fdf2f8;
+      --muted: #d8b4c8;
+      --accent: #f472b6;
+    }
+    body[data-theme="moss"] {
+      --bg: #0f1613;
+      --surface: #18231e;
+      --text: #ecfdf5;
+      --muted: #a7c4b5;
+      --accent: #6ee7b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .holiday-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .holiday-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0b0a0f;
+    }
+    .holiday-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+    }
+    .holiday-img.broken {
+      display: none;
+    }
+    /* Gift box only (bottom-right bow/present area) */
+    .gift-hotspot {
+      position: absolute;
+      right: 3%;
+      bottom: 13%;
+      width: 26%;
+      height: 22%;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .holiday-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    button.ui-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.ui-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .section {
+      margin-top: 32px;
+    }
+    .section-title {
+      font-size: 15px;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .note-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: none;
+    }
+    .note-box.open {
+      display: block;
+    }
+    .bouquet-wrap {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+    .theme-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+    .cat-stage {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .cat-slot {
+      flex: 0 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+    }
+    .cool-tag {
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 6px;
+      white-space: nowrap;
+    }
+    .cat-svg {
+      display: block;
+      height: auto;
+      transform-origin: 50% 100%;
+      animation: cat-breathe 3.6s ease-in-out infinite;
+    }
+    .cat-duo { width: clamp(118px, 34vw, 190px); }
+    .cat-ragdoll { width: clamp(82px, 24vw, 136px); animation-delay: -1.4s; }
+    @keyframes cat-breathe {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(1.025) translateY(-1px); }
+    }
+    .eyelid {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cat-blink 5.5s infinite;
+    }
+    .eyelid.b2 { animation-delay: -2.2s; }
+    @keyframes cat-blink {
+      0%, 94%, 100% { transform: scaleY(0); }
+      96%, 98% { transform: scaleY(1); }
+    }
+    @keyframes dust-float {
+      0%, 100% { transform: translateY(0); opacity: 0.35; }
+      50% { transform: translateY(-6px); opacity: 0.9; }
+    }
+    .dust { animation: dust-float 3.4s ease-in-out infinite; }
+    .dust.d2 { animation-delay: -1.2s; }
+    .dust.d3 { animation-delay: -2.4s; }
+  </style>
 </head>
-<body data-vibe="cozy blue">
-    <div class="hero-header">
-        <h1 class="hero-title"><span class="flower-icon">✿</span>AYA<span class="flower-icon">✿</span></h1>
-        <div class="header-meta">
-            <span class="clock-pill" id="liveClock">--:--:--</span>
-            <span class="ny-pill">✦ Happy New Year! ✦</span>
-            <button type="button" class="chill-btn" id="chillBtn">chill mode: off</button>
+<body data-theme="default">
+  <main class="wrap">
+    <section class="holiday-card" aria-label="Holiday showcase">
+      <div class="holiday-stage">
+        <img
+          id="holidayImg"
+          class="holiday-img"
+          src="126583_2.jpg"
+          alt="Holiday scene"
+          onerror="this.classList.add('broken')"
+        />
+        <button
+          type="button"
+          class="gift-hotspot"
+          id="giftHotspot"
+          aria-label="Open gift box"
+          title="Open gift"
+        ></button>
+      </div>
+
+      <div class="holiday-actions">
+        <button type="button" class="ui-btn" id="openGiftBtn">open gift</button>
+        <button type="button" class="ui-btn" id="nextNoteBtn">next note</button>
+      </div>
+
+      <div class="note-box" id="surpriseBox" aria-live="polite">
+        <p id="surpriseText" style="margin:0;"></p>
+        <div class="bouquet-wrap" id="bouquetWrap" hidden>
+          <svg viewBox="0 0 240 190" width="240" height="190" role="img" aria-label="Lavender bouquet">
+            <defs>
+              <radialGradient id="lavGlow" cx="50%" cy="42%" r="52%">
+                <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="120" cy="86" rx="86" ry="62" fill="url(#lavGlow)" />
+            <!-- Soft floating dust -->
+            <circle class="dust" cx="44" cy="48" r="1.8" fill="#ddd6fe" />
+            <circle class="dust d2" cx="196" cy="40" r="1.6" fill="#ede9fe" />
+            <circle class="dust d3" cx="172" cy="108" r="1.5" fill="#c4b5fd" />
+            <circle class="dust d2" cx="64" cy="104" r="1.4" fill="#ddd6fe" />
+
+            <!-- Stems -->
+            <g stroke="#6f7d6b" stroke-width="2.4" fill="none" stroke-linecap="round">
+              <path d="M120 132 Q84 96 66 56" />
+              <path d="M120 132 Q100 88 94 40" />
+              <path d="M120 132 Q120 84 120 32" />
+              <path d="M120 132 Q142 88 148 42" />
+              <path d="M120 132 Q156 96 176 60" />
+              <path d="M120 132 L104 176" />
+              <path d="M120 132 L120 180" />
+              <path d="M120 132 L136 176" />
+            </g>
+
+            <!-- Stacked lavender spikes -->
+            <g id="lavenderSpikes"></g>
+
+            <!-- Ribbon / twine wrap -->
+            <path d="M98 128 Q120 138 142 128 L138 141 Q120 150 102 141 Z" fill="#c9a87c" />
+            <path d="M120 137 L107 156 L115 157 L122 142 Z" fill="#b59265" />
+            <path d="M120 137 L133 156 L125 157 L118 142 Z" fill="#d8b98e" />
+          </svg>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="About Aya">
+      <h2 class="section-title">abt-aya:</h2>
+      <p style="margin:0; color:var(--muted);">
+        Quiet corners, pixel nostalgia, late-night playlists, and small visual details kept intact.
+      </p>
+    </section>
+
+    <div class="theme-bar" role="group" aria-label="Theme switcher">
+      <button type="button" class="ui-btn active" data-set-theme="default">default</button>
+      <button type="button" class="ui-btn" data-set-theme="rose">rose</button>
+      <button type="button" class="ui-btn" data-set-theme="moss">moss</button>
     </div>
 
-    <div class="main-container">
-        <section class="top-showcase" id="topShowcase">
-            <div class="showcase-head">
-                <span class="showcase-title">✦ holiday note</span>
-                <div class="showcase-controls">
-                    <button type="button" class="showcase-btn" id="giftToggleBtn">open gift</button>
-                    <button type="button" class="showcase-btn" id="bouquetToggle" style="display:none;">pause</button>
-                </div>
-            </div>
-            <div class="showcase-stage">
-                <div class="scene-photo-wrap" id="scenePhotoWrap">
-                    <img id="holidayPhoto" class="scene-photo" src="126583_2.jpg" alt="Oh, hey. Merry Christmas. I'm just... hanging out with the tree. It's pret">
-                    <button type="button" class="gift-box-hit" id="giftBoxHit" aria-label="Open gift box"></button>
-                </div>
-                <canvas id="lavenderCanvas" class="bouquet-canvas" width="960" height="600"></canvas>
-            </div>
-        </section>
+    <div class="cat-stage" aria-label="Cats">
+      <div class="cat-slot">
+        <svg class="cat-svg cat-duo" viewBox="0 0 96 48" shape-rendering="crispEdges" aria-label="Duo cats">
+          <!-- Left cat -->
+          <polygon points="10,18 14,8 22,16" fill="#3a3547" />
+          <polygon points="34,18 30,8 22,16" fill="#3a3547" />
+          <rect x="10" y="16" width="24" height="26" fill="#3a3547" />
+          <rect x="15" y="24" width="4" height="4" fill="#f3effa" />
+          <rect x="25" y="24" width="4" height="4" fill="#f3effa" />
+          <rect class="eyelid" x="15" y="24" width="4" height="4" fill="#3a3547" />
+          <rect class="eyelid" x="25" y="24" width="4" height="4" fill="#3a3547" />
+          <!-- Right cat -->
+          <polygon points="54,20 58,10 66,18" fill="#8b7d9b" />
+          <polygon points="78,20 74,10 66,18" fill="#8b7d9b" />
+          <rect x="54" y="18" width="24" height="24" fill="#8b7d9b" />
+          <rect x="59" y="26" width="4" height="4" fill="#1b1824" />
+          <rect x="69" y="26" width="4" height="4" fill="#1b1824" />
+          <rect class="eyelid b2" x="59" y="26" width="4" height="4" fill="#8b7d9b" />
+          <rect class="eyelid b2" x="69" y="26" width="4" height="4" fill="#8b7d9b" />
+        </svg>
+      </div>
 
-        <div class="interactive-area">
-            <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28" shape-rendering="crispEdges">
-                <path fill="#2d3748" d="M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z"/>
-                <path fill="#7c6f64" d="M8 5h1v1h4V5h1v13H7V7h1V5z"/>
-                <path fill="#a89984" d="M9 6h4v4H9V6zm0 6h4v5H9v-5z"/>
-                <path fill="#f6ad55" d="M11 6h3v3h-3V6zm-2 6h3v3H9v-3z"/>
-                <path fill="#7c6f64" d="M3 12h1v3h2v2H3v-5z"/>
-                <path fill="#1a202c" d="M9 7h2v1H9V7zm3 0h2v1h-2V7zm-2 2h3v1h-3V9z"/>
+      <span class="cool-tag">cool!</span>
 
-                <path fill="#4a5568" d="M16 1h1v2h1v1h4V3h1V1h1v5h1v8h2v-2h2v1h1v5h-1v1H16V1z"/>
-                <path fill="#edf2f7" d="M17 4h1v1h4V4h1v14h-6V4z"/>
-                <path fill="#cbd5e0" d="M18 5h4v3h-4V5zm1 8h4v5h-4v-5z"/>
-                <path fill="#64748b" d="M24 13h4v4h-4v-4z"/>
-                <path fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6zm-2 2h3v1h-3V8z"/>
-                <path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
-
-                <path class="eyelid" fill="#7c6f64" d="M9 7h5v1H9V7z"/>
-                <path class="eyelid" fill="#edf2f7" d="M18 6h5v1h-5V6z"/>
-            </svg>
-
-            <div class="cool-wrapper">
-                <button type="button" class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
-                <span class="cool-count" id="coolCount">clicked 0 times</span>
-            </div>
-
-            <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28" shape-rendering="crispEdges">
-                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
-                <path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
-                <path fill="#cbd5e1" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
-                <path fill="#475569" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm-7 3h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z"/>
-                <path fill="#3b82f6" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
-                <path fill="#93c5fd" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>
-                <path fill="#64748b" d="M21 14h4v6h-4v-6z"/>
-                <path fill="#94a3b8" d="M22 15h2v4h-2v-4z"/>
-                <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
-                <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
-
-                <path class="eyelid" fill="#f1f5f9" d="M10 8h6v1h-6V8z"/>
-            </svg>
-        </div>
-
-        <div class="vibe-bar">
-            <span class="vibe-label">✿ current mood: <span id="vibeStatus">cozy blue</span></span>
-            <div class="vibe-buttons">
-                <button type="button" class="vibe-btn active" onclick="setVibe('cozy blue', this)">cozy blue</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('mentalist tea', this)">mentalist tea</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('cat nap', this)">cat nap</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('goth', this)">goth</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('midnight rain', this)">midnight rain</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('crimson page', this)">crimson page</button>
-                <button type="button" class="vibe-btn" onclick="setVibe('new year', this)">new year ✦</button>
-            </div>
-        </div>
-
-        <h2>abt-aya:</h2>
-        <div class="bio-box">
-            <div class="basics-grid">
-                <div class="bio-row"><span class="bio-label">✿ name:</span><div class="bio-space">Aya</div></div>
-                <div class="bio-row"><span class="bio-label">✿ nickname:</span><div class="bio-space"><span class="nick-zombie">zombie</span><span class="nick-avastar">ava★</span></div></div>
-                <div class="bio-row"><span class="bio-label">✿ age / bday:</span><div class="bio-space">19</div></div>
-                <div class="bio-row"><span class="bio-label">✿ height:</span><div class="bio-space">163</div></div>
-                <div class="bio-row"><span class="bio-label">✿ weight:</span><div class="bio-space">62 kg</div></div>
-                <div class="bio-row"><span class="bio-label">✿ fav color:</span><div class="bio-space">blue</div></div>
-                <div class="bio-row"><span class="bio-label">✿ mbti / zodiac:</span><div class="bio-space"></div></div>
-            </div>
-            <div class="bio-row"><span class="bio-label">✿ about aya:</span><div class="bio-space"></div></div>
-            <div class="bio-row"><span class="bio-label">✿ occupation:</span><div class="bio-space">student</div></div>
-            <div class="bio-row"><span class="bio-label">✿ hobbies:</span><div class="bio-space"><span class="hobby-chip hobby-drawing">drawing</span><span class="hobby-chip hobby-photography">photography</span><span class="hobby-chip hobby-nature">nature lover</span><span class="hobby-chip hobby-reading">reading books</span></div></div>
-            <div class="bio-row">
-                <span class="bio-label">✿ loves:</span>
-                <div class="bio-space" style="justify-content: space-between;">
-                    <span>cats</span>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
-                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
-                        <path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
-                        <path fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
-                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="bio-row"><span class="bio-label">✿ current obsession:</span><div class="bio-space">Patrick Jane (The Mentalist)</div></div>
-            <div class="bio-row">
-                <span class="bio-label">✿ currently listening to:</span>
-                <div class="bio-space">
-                    <div class="mp-wrap">
-                        <div class="mp-discs" id="mpDiscs"></div>
-                        <div class="mp-bar">
-                            <button type="button" class="mp-toggle" id="mpToggle">play</button>
-                            <input type="range" class="mp-scrub" id="mpScrub" min="0" max="1000" value="0" step="1">
-                            <span class="mp-now" id="mpNow">pick a disc</span>
-                        </div>
-                        <audio id="mpAudio" preload="metadata"></audio>
-                    </div>
-                </div>
-            </div>
-            <div class="bio-row"><span class="bio-label">✿ notes:</span><div class="bio-space"></div></div>
-        </div>
-
-        <div class="fish-cat-box">
-            <div class="fish-tray">
-                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" shape-rendering="crispEdges" title="drag me to the cat!">
-                    <path fill="#1e3a8a" d="M18 3h2v2h2v4h-2v2h-2V9h-1v1h-2v1H7v-1H5V9H3V8H1V6h2V5h2V4h2V3h8v1h2V3z"/>
-                    <path fill="#60a5fa" d="M7 4h8v1h2v4h-2v1H7V9H5V5h2V4z"/>
-                    <path fill="#93c5fd" d="M8 5h6v1H8V5z"/>
-                    <path fill="#3b82f6" d="M18 5h2v4h-2V5z"/>
-                    <path fill="#ffffff" d="M5 6h1v1H5V6z"/>
-                </svg>
-                <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
-            </div>
-            <div id="newCatDropzone" class="new-cat-dropzone">
-                <svg id="newCatSvg" class="new-cat-sprite" onclick="meowCat(event, 'newcat')" viewBox="0 0 28 28" shape-rendering="crispEdges"></svg>
-                <div class="new-cat-meta">
-                    <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
-                    <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="butterfly-box">
-            <div class="butterfly-top">
-                <div>
-                    <div class="butterfly-title">✿ butterfly gacha (200×200 pixel sprites)</div>
-                    <div class="butterfly-sub" id="butterflyCount">0 / 200 collected</div>
-                </div>
-                <button type="button" class="vault-open-btn" onclick="toggleButterflyVault()">vault ✿</button>
-            </div>
-            <div class="butterfly-pull-row">
-                <button type="button" class="pull-btn" onclick="pullButterfly(1)">catch 1 ✿</button>
-                <button type="button" class="pull-btn" onclick="pullButterfly(5)">catch 5 ✿</button>
-            </div>
-            <div id="butterflyPullStage" class="butterfly-pull-stage"><span class="butterfly-hint">click catch to find 200×200 pixel butterflies!</span></div>
-            <div id="butterflyVaultPanel" class="butterfly-vault-panel" hidden>
-                <div class="butterfly-vault-header"><span>✿ caught butterflies (rarest first)</span><button type="button" class="vault-close-btn" onclick="toggleButterflyVault()">✕</button></div>
-                <div id="butterflyVaultList" class="butterfly-vault-list"></div>
-            </div>
-        </div>
-
-        <div class="chess-row-wrapper">
-            <div class="mini-chess-box real-chess">
-                <div class="mini-chess-top"><span id="realChessStatus8" class="mini-chess-status">✿ 8×8 chess: your turn (white)</span><button type="button" class="mini-chess-reset" onclick="resetRealChess()">restart ✿</button></div>
-                <div id="realChessBoard8" class="real-chess-board"></div>
-            </div>
-        </div>
-
-        <div class="extra-square-box">
-            <div class="extra-square-top">
-                <div class="meow-row">
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
-                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
-                        <path fill="#ddd6fe" d="M8 7h12v12H8V7z"/>
-                        <path fill="#5b21b6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
-                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
-                    </svg>
-                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
-                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
-                        <path fill="#fed7aa" d="M8 7h12v12H8V7z"/>
-                        <path fill="#9a3412" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
-                        <path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
-                    </svg>
-                    <span style="font-size: 0.88rem; font-weight: 700;">click the cats for meow ✿</span>
-                </div>
-                <button type="button" class="surprise-btn" onclick="triggerSurprise(event)">✦ open surprise ✦</button>
-            </div>
-            <div id="surpriseStage" class="surprise-stage">
-                <div class="surprise-banner">✿ hidden starlight &amp; case-file vault</div>
-                <div class="surprise-quote">press "open surprise" for a secret note, chime, and cosmic burst~</div>
-            </div>
-        </div>
-
-        <h2>leave a note for aya:</h2>
-        <div class="comments-box">
-            <form class="comment-form" onsubmit="addComment(event)">
-                <div class="comment-row-top">
-                    <input type="text" id="commentName" class="comment-input" placeholder="your name (optional)" maxlength="25">
-                    <button type="submit" id="postBtn" class="post-btn">post ✿</button>
-                </div>
-                <textarea id="commentText" class="comment-textarea" placeholder="write something nice..." maxlength="250" required></textarea>
-            </form>
-            <div class="comment-list" id="commentList"></div>
-        </div>
+      <div class="cat-slot">
+        <svg class="cat-svg cat-ragdoll" viewBox="0 0 64 48" shape-rendering="crispEdges" aria-label="Ragdoll cat">
+          <polygon points="14,16 18,6 26,14" fill="#5b5368" />
+          <polygon points="48,16 44,6 36,14" fill="#5b5368" />
+          <rect x="14" y="14" width="34" height="28" fill="#ece8f2" />
+          <rect x="20" y="14" width="22" height="12" fill="#5b5368" />
+          <rect x="22" y="24" width="4" height="4" fill="#60a5fa" />
+          <rect x="36" y="24" width="4" height="4" fill="#60a5fa" />
+          <rect class="eyelid" x="22" y="24" width="4" height="4" fill="#5b5368" />
+          <rect class="eyelid" x="36" y="24" width="4" height="4" fill="#5b5368" />
+        </svg>
+      </div>
     </div>
+  </main>
 
-    <script>
-        let chillMode = false;
-        const chillBtn = document.getElementById('chillBtn');
-        chillBtn.onclick = () => {
-            chillMode = !chillMode;
-            document.body.classList.toggle('chill', chillMode);
-            chillBtn.classList.toggle('active', chillMode);
-            chillBtn.textContent = chillMode ? 'chill mode: on' : 'chill mode: off';
-        };
+  <script>
+    const notes = [
+      "Hope the winter air stayed gentle where you are today. I left a small bundle of dried lavender tucked inside the note so it still smells like quiet evenings even after the holidays pass.",
+      "No rush on replying to anything—just wanted a corner that feels warm the second you open it, with the songs you like and none of the noise.",
+      "If today felt heavy, set the phone face-down for a bit, grab something warm to drink, and let the small things carry the weight for an hour."
+    ];
+    let noteIndex = 0;
 
-        function updateClock() {
-            const el = document.getElementById('liveClock');
-            if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        }
-        updateClock();
-        setInterval(updateClock, 1000);
+    const surpriseBox = document.getElementById("surpriseBox");
+    const surpriseText = document.getElementById("surpriseText");
+    const bouquetWrap = document.getElementById("bouquetWrap");
 
-        let clicks = Number(localStorage.getItem('aya_cool_clicks') || 0);
-        const countEl = document.getElementById('coolCount');
-        countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
+    function openGift(cycle = false) {
+      if (cycle) noteIndex = (noteIndex + 1) % notes.length;
+      surpriseText.textContent = notes[noteIndex];
+      surpriseBox.classList.add("open");
+      bouquetWrap.hidden = false;
+    }
 
-        function setVibe(label, btnEl) {
-            document.body.dataset.vibe = label;
-            document.getElementById('vibeStatus').textContent = label;
-            document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('active'));
-            btnEl.classList.add('active');
-            if (!chillMode && label === 'new year') confetti({ particleCount: 110, spread: 100, origin: { y: 0.45 }, colors: ['#f59e0b', '#fde68a', '#a855f7', '#38bdf8', '#ffffff'] });
-        }
+    document.getElementById("giftHotspot").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openGift(false);
+    });
+    document.getElementById("openGiftBtn").addEventListener("click", () => openGift(false));
+    document.getElementById("nextNoteBtn").addEventListener("click", () => openGift(true));
 
-        function triggerConfetti() {
-            clicks++;
-            localStorage.setItem('aya_cool_clicks', clicks);
-            countEl.textContent = `clicked ${clicks} time${clicks === 1 ? '' : 's'}`;
-            if (!chillMode) confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: ['#3b82f6', '#60a5fa', '#93c5fd', '#1e3a8a', '#ffffff'] });
-        }
+    // Build detailed lavender spikes (calyx + stacked buds)
+    const spikesGroup = document.getElementById("lavenderSpikes");
+    const spikeConfigs = [
+      { x: 66, y: 56, angle: -24, tiers: 6 },
+      { x: 94, y: 40, angle: -12, tiers: 7 },
+      { x: 120, y: 32, angle: 0, tiers: 8 },
+      { x: 148, y: 42, angle: 12, tiers: 7 },
+      { x: 176, y: 60, angle: 24, tiers: 6 }
+    ];
+    const budColors = ["#9d85c9", "#896fb8", "#785ea6", "#b19cd9"];
 
-        function spawnPopupAt(x, y, text) {
-            const pop = document.createElement('div');
-            pop.className = 'meow-pop';
-            pop.textContent = text;
-            pop.style.left = (x - 28) + 'px';
-            pop.style.top = (y - 26) + 'px';
-            document.body.appendChild(pop);
-            setTimeout(() => pop.remove(), 1000);
-        }
+    spikeConfigs.forEach((s, idx) => {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("transform", `translate(${s.x},${s.y}) rotate(${s.angle})`);
+      for (let t = 0; t < s.tiers; t++) {
+        const ty = t * 7.5;
+        const calyx = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+        calyx.setAttribute("cx", "0");
+        calyx.setAttribute("cy", ty + 3);
+        calyx.setAttribute("rx", "4.2");
+        calyx.setAttribute("ry", "2.2");
+        calyx.setAttribute("fill", "#768773");
+        g.appendChild(calyx);
 
-        function meowCat(e, tag = 'cat') {
-            const meows = ['meow~', 'meaow!', 'mrrp? ✿', 'meow♡', '*purr*'];
-            spawnPopupAt(e.clientX, e.clientY, meows[(Math.abs(tag.charCodeAt(0) + Math.floor(Math.random() * 10))) % meows.length]);
-        }
-
-        function petCat(e, which) {
-            const lines = which === 'duo'
-                ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!']
-                : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
-            spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
-        }
-
-        // Gift-only trigger (never opens on girl or empty scene taps)
-        const bouquetCanvas = document.getElementById('lavenderCanvas');
-        const bCtx = bouquetCanvas.getContext('2d');
-        const topShowcase = document.getElementById('topShowcase');
-        const giftToggleBtn = document.getElementById('giftToggleBtn');
-        const bouquetToggle = document.getElementById('bouquetToggle');
-        const giftBoxHit = document.getElementById('giftBoxHit');
-        let giftOpen = false, bouquetPaused = false, bouquetBaked = false;
-        let stemsData = [], motes = [], stemLayerCanvas, bouquetRafId = null;
-
-        function bakeLavenderBouquet() {
-            if (bouquetBaked) return;
-            const w = bouquetCanvas.width, h = bouquetCanvas.height;
-            stemLayerCanvas = document.createElement('canvas');
-            stemLayerCanvas.width = w; stemLayerCanvas.height = h;
-            const s = stemLayerCanvas.getContext('2d');
-            const bg = s.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, w * 0.65);
-            bg.addColorStop(0, '#1e133b'); bg.addColorStop(1, '#070510');
-            s.fillStyle = bg; s.fillRect(0, 0, w, h);
-            stemsData = [];
-            for (let i = 0; i < 62; i++) {
-                const t = i / 61, spread = (t - 0.5) * 440;
-                const tipX = w * 0.5 + spread + Math.sin(i * 2.3) * 28;
-                const tipY = 82 + Math.abs(t - 0.5) * 145 + (i % 5) * 14;
-                const ctrlX = w * 0.5 + spread * 0.55, ctrlY = 305;
-                const depth = 0.45 + 0.55 * Math.cos((t - 0.5) * Math.PI);
-                s.strokeStyle = `rgba(92, 128, 114, ${0.35 + depth * 0.45})`;
-                s.lineWidth = 2.2 + depth * 2;
-                s.beginPath(); s.moveTo(w * 0.5, 540); s.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY); s.stroke();
-                const florets = [];
-                for (let f = 0; f < 13; f++) {
-                    const along = f / 12;
-                    florets.push({ fx: tipX + (ctrlX - tipX) * along * 0.42, fy: tipY + along * 86, r: (1 - along * 0.45) * (5.5 + depth * 4.2), color: `hsl(${258 + (i * 5 + f * 3) % 34}, 78%, ${46 + (1 - along) * 32}%)` });
-                }
-                stemsData.push({ depth, florets, phase: i * 0.37 });
-            }
-            s.fillStyle = '#6d28d9'; s.beginPath(); s.roundRect(w * 0.5 - 66, 422, 132, 34, 14); s.fill();
-            motes = Array.from({ length: 36 }, (_, i) => ({ x: (i * 97) % w, y: (i * 71) % h, r: 1.5 + (i % 3) * 1.4, vy: 0.35 + (i % 4) * 0.18, phase: i * 0.6 }));
-            bouquetBaked = true;
-        }
-
-        function drawLavenderBouquet(now) {
-            bakeLavenderBouquet();
-            const w = bouquetCanvas.width, h = bouquetCanvas.height;
-            bCtx.clearRect(0, 0, w, h); bCtx.drawImage(stemLayerCanvas, 0, 0);
-            for (const st of stemsData) {
-                const sway = chillMode ? 0 : Math.sin(now * 0.0018 + st.phase) * (5 + st.depth * 7);
-                for (const fl of st.florets) { bCtx.fillStyle = fl.color; bCtx.beginPath(); bCtx.arc(fl.fx + sway, fl.fy, fl.r, 0, Math.PI * 2); bCtx.fill(); }
-            }
-            for (const m of motes) {
-                if (!chillMode && !bouquetPaused) { m.y -= m.vy; if (m.y < -12) m.y = h + 12; }
-                bCtx.fillStyle = `rgba(243, 232, 255, ${0.35 + 0.45 * Math.sin(now * 0.003 + m.phase)})`;
-                bCtx.beginPath(); bCtx.arc(m.x + Math.sin(now * 0.0015 + m.phase) * 10, m.y, m.r, 0, Math.PI * 2); bCtx.fill();
-            }
-            if (giftOpen && !bouquetPaused) bouquetRafId = requestAnimationFrame(drawLavenderBouquet);
-        }
-
-        function setGiftOpen(open) {
-            giftOpen = open;
-            topShowcase.classList.toggle('open', open);
-            giftToggleBtn.textContent = open ? 'close gift' : 'open gift';
-            bouquetToggle.style.display = open ? 'inline-block' : 'none';
-            if (bouquetRafId) { cancelAnimationFrame(bouquetRafId); bouquetRafId = null; }
-            if (open) { bouquetPaused = false; bouquetToggle.textContent = 'pause'; bouquetRafId = requestAnimationFrame(drawLavenderBouquet); }
-        }
-        giftBoxHit.onclick = () => setGiftOpen(true);
-        giftToggleBtn.onclick = () => setGiftOpen(!giftOpen);
-        bouquetToggle.onclick = () => {
-            bouquetPaused = !bouquetPaused;
-            bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause';
-            if (!bouquetPaused && giftOpen) bouquetRafId = requestAnimationFrame(drawLavenderBouquet);
-        };
-
-        // Fish + New Cat
-        const catStyles = [
-            { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
-            { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' },
-            { body: '#e0e7ff', shade: '#a5b4fc', trim: '#4f46e5', eye: '#1e3a8a' }
-        ];
-        let catIndex = 0;
-        const newCatSvg = document.getElementById('newCatSvg'), newCatStatus = document.getElementById('newCatStatus'), dropzone = document.getElementById('newCatDropzone'), fishEl = document.getElementById('draggableFish');
-        function renderNewCat(happy = false) {
-            const c = catStyles[catIndex % catStyles.length];
-            const eyes = happy ? `<path fill="${c.eye}" d="M9 8h2v1H9V8zm5 0h2v1h-2V8z"/>` : `<path fill="${c.eye}" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>`;
-            newCatSvg.innerHTML = `<path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v6h1v10H6V13h1V7H7V3z"/><path fill="${c.body}" d="M8 6h10v6h1v11H7V12h1V6z"/><path fill="${c.shade}" d="M9 13h8v5H9v-5zm-1 6h3v4H8v-4zm7 0h3v4h-3v-4z"/><path fill="${c.trim}" d="M8 4h1v2H8V4zm9 0h1v2h-1V4z"/>${eyes}<path fill="#f472b6" d="M12 11h2v1h-2v-1z"/>`;
-        }
-        function spawnNewCat() { catIndex++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); }
-        let isDragging = false;
-        function moveFish(x, y) { fishEl.style.left = (x - 28) + 'px'; fishEl.style.top = (y - 18) + 'px'; }
-        fishEl.addEventListener('pointerdown', (e) => { isDragging = true; fishEl.setPointerCapture(e.pointerId); fishEl.classList.add('dragging'); moveFish(e.clientX, e.clientY); });
-        fishEl.addEventListener('pointermove', (e) => { if (!isDragging) return; moveFish(e.clientX, e.clientY); const r = dropzone.getBoundingClientRect(); dropzone.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); });
-        fishEl.addEventListener('pointerup', (e) => {
-            if (!isDragging) return; isDragging = false; fishEl.classList.remove('dragging'); fishEl.style.left = fishEl.style.top = ''; dropzone.classList.remove('over');
-            const r = dropzone.getBoundingClientRect();
-            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); newCatStatus.textContent = 'yum! happy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom! ♡'); }
+        [-3.4, 3.4].forEach((bx, bi) => {
+          const bud = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+          bud.setAttribute("cx", bx);
+          bud.setAttribute("cy", ty);
+          bud.setAttribute("rx", "3.1");
+          bud.setAttribute("ry", "4.6");
+          bud.setAttribute("fill", budColors[(idx + t + bi) % budColors.length]);
+          g.appendChild(bud);
         });
-        renderNewCat(false);
+      }
+      spikesGroup.appendChild(g);
+    });
 
-        // Butterfly Gacha
-        const BUTTERFLY_STORAGE_KEY = 'aya_butterfly_vault_200_v1', RARITY_ORDER = { mythic: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
-        const RARITY_WEIGHTS = [{ rarity: 'common', weight: 50 }, { rarity: 'rare', weight: 25 }, { rarity: 'epic', weight: 14 }, { rarity: 'legendary', weight: 8 }, { rarity: 'mythic', weight: 3 }];
-        const WING_PALETTES = [['#60a5fa','#1d4ed8','#dbeafe','#0f172a'],['#f472b6','#be185d','#fce7f3','#2a0818'],['#a78bfa','#6d28d9','#ede9fe','#1e1038'],['#34d399','#047857','#d1fae5','#06281e'],['#fbbf24','#b45309','#fef3c7','#291504'],['#38bdf8','#0369a1','#e0f2fe','#082032'],['#fb7185','#be123c','#ffe4e6','#2b0912'],['#2dd4bf','#0f766e','#ccfbf1','#062624'],['#f97316','#c2410c','#ffedd5','#2c1104'],['#818cf8','#4338ca','#e0e7ff','#13163b']];
-        const WING_SHAPES = ['swallowtail', 'monarch', 'morpho', 'tiger'];
-        const BUTTERFLY_NAMES = ['Dewdrop Morpho','Pebble Skipper','Cloud Flitter','Mossy Wing','Breeze Dart','Petal Drift','Soft Fern','Puddle Hopper','Dusk Mothlet','Mist Skimmer','Clover Spot','Lilac Flicker','Sunbeam Dust','Acorn Wing','Willow Glider','Raindrop Pearl','Honeycomb Spark','Thistle Lace','Cinder Flit','Bramble Gem','Seafoam Swirl','Lavender Puff','Amber Speck','Frost Whisper','Meadow Charm','Starlight Fritillary','Cobalt Swallowtail','Rose Quartz Wing','Velvet Luna','Prism Monarch','Sapphire Admiral','Coral Hairstreak','Jade Empress','Violet Zephyr','Honey Opal','Glacier Blue','Peach Blossom','Indigo Sprite','Mint Dew','Twilight Ribbon','Moonlit Tiger','Gilded Atlas','Amethyst Morpho','Solar Flarewing','Aurora Glider','Crimson Sultan','Opaline Leafwing','Starry Peacock','Celestial Skipper','Velvet Dusk','Crown Jewelwing','Sunburst Monarch','Frostfire Swallowtail','Astral Silk','Golden Reverie','Nebula Clipper','Emerald Sovereign','Royal Prism','Dawn Chorus','Starfall Baron','Aetheria Crown','Infinity Gossamer','Dreamweaver Wing','Voidstar Morpho','Sovereign of Bloom'];
-        const BUTTERFLIES = Array.from({ length: 200 }, (_, i) => ({ id: i + 1, name: i < BUTTERFLY_NAMES.length ? BUTTERFLY_NAMES[i] : `${BUTTERFLY_NAMES[i % BUTTERFLY_NAMES.length]} #${i + 1}`, rarity: i + 1 > 192 ? 'mythic' : i + 1 > 174 ? 'legendary' : i + 1 > 140 ? 'epic' : i + 1 > 80 ? 'rare' : 'common', palette: WING_PALETTES[i % WING_PALETTES.length], shape: WING_SHAPES[Math.floor(i / 3) % WING_SHAPES.length], patternSeed: (i * 7 + 3) % 11 }));
-        let caughtButterflies = (() => { try { const r = JSON.parse(localStorage.getItem(BUTTERFLY_STORAGE_KEY) || '[]'); return Array.isArray(r) ? r.filter(n => typeof n === 'number' && n >= 1 && n <= 200) : []; } catch { return []; } })();
-        function drawButterflyCanvas(canvas, b) {
-            const size = 200; canvas.width = canvas.height = size; const ctx = canvas.getContext('2d'); ctx.imageSmoothingEnabled = false;
-            const [mainColor, shadeColor, highlightColor, borderColor] = b.palette;
-            ctx.fillStyle = b.rarity === 'mythic' ? '#1e1b4b' : '#f8fafc'; ctx.fillRect(0, 0, size, size);
-            const px = 4, rect = (gx, gy, gw, gh, col) => { ctx.fillStyle = col; ctx.fillRect(gx * px, gy * px, gw * px, gh * px); };
-            for (let gy = 8; gy <= 41; gy++) {
-                let span = 0;
-                if (b.shape === 'swallowtail') span = gy <= 23 ? Math.round(18 * Math.sin(((gy - 8) / 16) * Math.PI * 0.85)) : gy <= 35 ? Math.max(4, Math.round(13 - (gy - 23) * 0.7)) : (gy >= 37 && gy <= 40 ? 4 : 0);
-                else if (b.shape === 'monarch') span = gy <= 24 ? Math.round(19 * Math.sin(((gy - 8) / 17) * Math.PI * 0.9)) : gy <= 37 ? Math.round(14 * Math.sin(((gy - 24) / 14) * Math.PI * 0.85)) : 0;
-                else if (b.shape === 'morpho') { const norm = (gy - 9) / 27; span = (norm >= 0 && norm <= 1) ? Math.round(18 * Math.sin(norm * Math.PI)) : 0; }
-                else span = gy <= 26 ? Math.round(17 * Math.sin(((gy - 7) / 20) * Math.PI * 0.88)) : gy <= 36 ? Math.round(11 * Math.cos(((gy - 26) / 12) * Math.PI * 0.45)) : 0;
-                if (span > 0) {
-                    const off = (b.shape === 'swallowtail' && gy > 35) ? 9 : 2;
-                    rect(25 + off, gy, span, 1, borderColor); rect(25 - off - span, gy, span, 1, borderColor);
-                    if (span > 2) { const tone = (gy + b.patternSeed) % 3 === 0 ? shadeColor : mainColor; rect(25 + off + 1, gy, span - 2, 1, tone); rect(25 - off - span + 1, gy, span - 2, 1, tone); }
-                    if ((gy + b.patternSeed) % 4 === 0 && span > 6) { rect(25 + off + Math.floor(span * 0.45), gy, 2, 1, highlightColor); rect(25 - off - Math.floor(span * 0.45) - 1, gy, 2, 1, highlightColor); }
-                }
-            }
-            rect(24, 11, 2, 26, '#0f172a'); rect(22, 6, 1, 3, '#0f172a'); rect(27, 6, 1, 3, '#0f172a');
-        }
-        function rollOneButterfly() { const tot = RARITY_WEIGHTS.reduce((s, x) => s + x.weight, 0); let r = Math.random() * tot, rar = 'common'; for (const x of RARITY_WEIGHTS) { r -= x.weight; if (r <= 0) { rar = x.rarity; break; } } const pool = BUTTERFLIES.filter(b => b.rarity === rar); return pool[Math.floor(Math.random() * pool.length)]; }
-        function createButterflyCard(b) { const card = document.createElement('div'); card.className = 'butterfly-card'; const cv = document.createElement('canvas'); drawButterflyCanvas(cv, b); card.append(cv, Object.assign(document.createElement('div'), { className: 'butterfly-name', textContent: b.name }), Object.assign(document.createElement('div'), { className: `butterfly-rarity rarity-${b.rarity}`, textContent: b.rarity })); return card; }
-        function updateButterflyCounter() { document.getElementById('butterflyCount').textContent = `${caughtButterflies.length} / 200 collected`; }
-        function pullButterfly(count) {
-            const stage = document.getElementById('butterflyPullStage'); stage.innerHTML = '';
-            for (let i = 0; i < count; i++) { const b = rollOneButterfly(); if (!caughtButterflies.includes(b.id)) caughtButterflies.push(b.id); stage.appendChild(createButterflyCard(b)); }
-            localStorage.setItem(BUTTERFLY_STORAGE_KEY, JSON.stringify(caughtButterflies)); updateButterflyCounter();
-            const vp = document.getElementById('butterflyVaultPanel'); if (vp && !vp.hasAttribute('hidden')) renderButterflyVault();
-        }
-        function renderButterflyVault() {
-            const list = document.getElementById('butterflyVaultList'); list.innerHTML = '';
-            const sorted = caughtButterflies.map(id => BUTTERFLIES.find(b => b.id === id)).filter(Boolean).sort((a, b) => (RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity]) || (a.id - b.id));
-            if (!sorted.length) { list.innerHTML = '<div class="butterfly-hint">no butterflies caught yet!</div>'; return; }
-            sorted.forEach(b => list.appendChild(createButterflyCard(b)));
-        }
-        function toggleButterflyVault() { const p = document.getElementById('butterflyVaultPanel'); if (!p.toggleAttribute('hidden')) renderButterflyVault(); }
-        updateButterflyCounter();
-
-        // 8x8 Chess
-        const realBoardEl = document.getElementById('realChessBoard8'), realStatusEl = document.getElementById('realChessStatus8'), chessGlyphs = { wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟' };
-        let realGrid = [], realSelected = null, realTurn = 'w', realOver = false;
-        const initRealChess = () => [['bR','bN','bB','bQ','bK','bB','bN','bR'],['bP','bP','bP','bP','bP','bP','bP','bP'],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],['wP','wP','wP','wP','wP','wP','wP','wP'],['wR','wN','wB','wQ','wK','wB','wN','wR']];
-        function getRealMoves(r, c, g) {
-            const p = g[r][c]; if (!p) return []; const side = p[0], type = p[1], moves = [], ok = (nr, nc) => nr >= 0 && nr < 8 && nc >= 0 && nc < 8;
-            const slide = (dirs) => { for (const [dr, dc] of dirs) { let nr = r + dr, nc = c + dc; while (ok(nr, nc)) { if (!g[nr][nc]) moves.push([nr, nc]); else { if (g[nr][nc][0] !== side) moves.push([nr, nc]); break; } nr += dr; nc += dc; } } };
-            if (type === 'P') { const d = side === 'w' ? -1 : 1, sr = side === 'w' ? 6 : 1; if (ok(r + d, c) && !g[r + d][c]) { moves.push([r + d, c]); if (r === sr && !g[r + d * 2][c]) moves.push([r + d * 2, c]); } for (const dc of [-1, 1]) if (ok(r + d, c + dc) && g[r + d][c + dc] && g[r + d][c + dc][0] !== side) moves.push([r + d, c + dc]); }
-            else if (type === 'R') slide([[1,0],[-1,0],[0,1],[0,-1]]); else if (type === 'B') slide([[1,1],[1,-1],[-1,1],[-1,-1]]); else if (type === 'Q') slide([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]);
-            else if (type === 'N') for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) if (ok(r + dr, c + dc) && (!g[r + dr][c + dc] || g[r + dr][c + dc][0] !== side)) moves.push([r + dr, c + dc]);
-            else for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if ((dr || dc) && ok(r + dr, c + dc) && (!g[r + dr][c + dc] || g[r + dr][c + dc][0] !== side)) moves.push([r + dr, c + dc]);
-            return moves;
-        }
-        function renderRealChess() {
-            const valid = realSelected ? getRealMoves(realSelected.r, realSelected.c, realGrid) : []; realBoardEl.innerHTML = '';
-            for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
-                const cell = document.createElement('div'); cell.className = `chess-cell ${(r + c) % 2 ? 'dark' : 'light'}`;
-                if (realSelected && realSelected.r === r && realSelected.c === c) cell.classList.add('selected');
-                if (valid.some(([vr, vc]) => vr === r && vc === c)) cell.classList.add('valid-move');
-                if (realGrid[r][c]) cell.textContent = chessGlyphs[realGrid[r][c]];
-                cell.onclick = () => {
-                    if (realOver || realTurn !== 'w') return; const p = realGrid[r][c];
-                    if (realSelected && getRealMoves(realSelected.r, realSelected.c, realGrid).some(([mr, mc]) => mr === r && mc === c)) {
-                        const cap = realGrid[r][c]; let mv = realGrid[realSelected.r][realSelected.c]; if (mv === 'wP' && r === 0) mv = 'wQ';
-                        realGrid[r][c] = mv; realGrid[realSelected.r][realSelected.c] = null; realSelected = null;
-                        if (cap === 'bK') { realOver = true; realStatusEl.textContent = '✿ 8×8 chess: white wins!'; renderRealChess(); return; }
-                        realTurn = 'b'; renderRealChess(); realStatusEl.textContent = '✿ 8×8 chess: black thinking...';
-                        setTimeout(() => {
-                            if (realOver) return; const val = { Q:9, R:5, B:3, N:3, P:1, K:100 }, all = [];
-                            for (let br = 0; br < 8; br++) for (let bc = 0; bc < 8; bc++) if (realGrid[br][bc]?.startsWith('b')) for (const [nr, nc] of getRealMoves(br, bc, realGrid)) all.push({ br, bc, nr, nc, t: realGrid[nr][nc], s: (realGrid[nr][nc] ? (val[realGrid[nr][nc][1]] || 1) * 10 : 0) + Math.random() * 2 });
-                            if (!all.length) { realOver = true; realStatusEl.textContent = '✿ 8×8 chess: white wins!'; return; }
-                            all.sort((a, b) => b.s - a.s); const pk = all[0]; let mv = realGrid[pk.br][pk.bc]; if (mv === 'bP' && pk.nr === 7) mv = 'bQ';
-                            realGrid[pk.nr][pk.nc] = mv; realGrid[pk.br][pk.bc] = null;
-                            realOver = pk.t === 'wK'; realTurn = realOver ? 'b' : 'w'; realStatusEl.textContent = realOver ? '✿ 8×8 chess: black wins!' : '✿ 8×8 chess: your turn (white)'; renderRealChess();
-                        }, 260); return;
-                    }
-                    realSelected = p?.startsWith('w') ? { r, c } : null; renderRealChess();
-                };
-                realBoardEl.appendChild(cell);
-            }
-        }
-        function resetRealChess() { realGrid = initRealChess(); realSelected = null; realTurn = 'w'; realOver = false; realStatusEl.textContent = '✿ 8×8 chess: your turn (white)'; renderRealChess(); }
-        resetRealChess();
-
-        // Surprise
-        const surprises = [{ title: '✦ Case File #019: Midnight Observation ✦', note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.' }, { title: '✦ Secret Starlight Blessing ✦', note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!' }, { title: '✦ Cat Council Decree ✦', note: 'All cats officially declare this page 100% certified cozy.' }];
-        let surpriseIdx = 0;
-        function triggerSurprise(e) {
-            const item = surprises[surpriseIdx++ % surprises.length];
-            document.getElementById('surpriseStage').innerHTML = `<div class="surprise-banner">${escapeHTML(item.title)}</div><div class="surprise-quote">${escapeHTML(item.note)}</div>`;
-            try { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) { const ctx = new Ctx(); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.08); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.35); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.36); }); } } catch {}
-            spawnPopupAt(e.clientX, e.clientY, 'surprise! ✦');
-            if (!chillMode) confetti({ particleCount: 85, spread: 95, origin: { y: 0.78 }, colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff'] });
-        }
-
-        // Comments (reset to 0)
-        const commentList = document.getElementById('commentList'), postBtn = document.getElementById('postBtn');
-        let comments = [];
-        function escapeHTML(str) { return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
-        function renderComments() { commentList.innerHTML = comments.length ? comments.map(c => `<div class="comment-item"><div class="comment-header"><span>✿ ${escapeHTML(c.name || 'anon')}</span><span>${escapeHTML(c.date || '')}</span></div><div class="comment-text">${escapeHTML(c.text)}</div></div>`).join('') : '<div class="empty-comments">no notes yet — be the first! ✿</div>'; }
-        function loadComments() { comments = []; renderComments(); }
-        async function addComment(e) {
-            e.preventDefault(); const n = document.getElementById('commentName'), t = document.getElementById('commentText'); if (!t.value.trim()) return; postBtn.disabled = true;
-            try { const r = await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n.value.trim() || 'anon', text: t.value.trim() }) }); if (!r.ok) throw 0; comments.unshift(await r.json()); t.value = ''; renderComments(); } catch { alert('Could not post note right now. Please try again!'); } finally { postBtn.disabled = false; }
-        }
-        loadComments();
-
-        // Music player
-        const mpTracks = [{ title: "Jade LeMac - Constellations", src: "Jade LeMac - Constellations.mp3", color: "#6366f1", bg: "#eef2ff" }, { title: "Heartburn - WAFIA", src: "Heartburn - WAFIA.mp3", color: "#ec4899", bg: "#fdf2f8" }, { title: "Coldplay - Adventure Of A Lifetime", src: "Coldplay - Adventure Of A Lifetime (Lyrics).mp3", color: "#f59e0b", bg: "#fffbeb" }, { title: "Alyssa Grace - bloodstream", src: "Alyssa Grace - bloodstream (Lyrics).mp3", color: "#0ea5e9", bg: "#f0f9ff" }];
-        const mpAudio = document.getElementById('mpAudio'), mpDiscs = document.getElementById('mpDiscs'), mpToggle = document.getElementById('mpToggle'), mpScrub = document.getElementById('mpScrub'), mpNow = document.getElementById('mpNow');
-        let mpIdx = 0, isSeeking = false;
-        mpTracks.forEach((t, idx) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-disc-btn'; b.style.setProperty('--mood-color', t.color); b.style.setProperty('--mood-bg', t.bg); b.innerHTML = `<span class="mp-disc"></span><span class="mp-disc-name">${escapeHTML(t.title)}</span>`; b.onclick = () => selectMp(idx, true); mpDiscs.appendChild(b); });
-        function highlightDisc() { [...mpDiscs.children].forEach((el, i) => el.classList.toggle('active', i === mpIdx)); mpNow.textContent = mpTracks[mpIdx].title; mpScrub.style.accentColor = mpTracks[mpIdx].color; }
-        function selectMp(idx, autoplay) { mpIdx = (idx + mpTracks.length) % mpTracks.length; mpAudio.src = mpTracks[mpIdx].src; mpScrub.value = 0; highlightDisc(); if (autoplay) mpAudio.play().catch(() => {}); else mpToggle.textContent = 'play'; }
-        mpToggle.onclick = () => (mpAudio.paused ? mpAudio.play().catch(() => {}) : mpAudio.pause());
-        mpAudio.onplay = () => { mpToggle.textContent = 'pause'; highlightDisc(); };
-        mpAudio.onpause = () => { mpToggle.textContent = 'play'; };
-        mpAudio.ontimeupdate = () => { if (!isSeeking && mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
-        mpScrub.onpointerdown = () => { isSeeking = true; };
-        mpScrub.oninput = () => { if (mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
-        const endSeek = () => { if (!isSeeking) return; if (mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); isSeeking = false; };
-        mpScrub.onpointerup = endSeek; mpScrub.onchange = endSeek; mpAudio.onended = () => selectMp(mpIdx + 1, true);
-        selectMp(0, false);
-    </script>
+    // Theme switcher
+    const themeBtns = document.querySelectorAll("[data-set-theme]");
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const theme = btn.getAttribute("data-set-theme");
+        document.body.setAttribute("data-theme", theme);
+        themeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+  </script>
 </body>
 </html>
