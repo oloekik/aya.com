@@ -149,7 +149,7 @@
             width: 100%;
             aspect-ratio: 16 / 9;
             display: block;
-            cursor: pointer;
+            cursor: default;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
         }
@@ -173,7 +173,7 @@
             font-family: 'Courier Prime', monospace;
             font-size: 0.78rem;
             font-weight: 700;
-            pointer-events: none;
+            cursor: pointer;
             box-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
         }
         .top-showcase.open .gift-hotspot-hint { display: none; }
@@ -202,49 +202,25 @@
             background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1.5px, transparent 1.5px);
             background-size: 18px 18px;
         }
-        .cat-stage {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            width: 100%;
-            align-items: end;
-        }
-        @media (max-width: 520px) {
-            .cat-stage { gap: 6px; }
-            .cat-slot { height: 112px; }
-        }
-        .cat-slot {
-            position: relative;
-            height: 124px;
-            border-radius: 10px;
-            background: color-mix(in srgb, var(--card-bg) 78%, transparent);
-            border: 1.5px solid var(--border-soft);
-            overflow: hidden;
+        .cat-row {
             display: flex;
             align-items: flex-end;
-            justify-content: center;
+            justify-content: space-between;
+            gap: 14px;
+            width: 100%;
+            flex-wrap: wrap;
         }
-        .cat-sprite {
-            position: absolute;
-            bottom: 8px;
-            width: 84px;
-            height: 84px;
+        .cat-duo-canvas, .cat-ragdoll-canvas {
             image-rendering: pixelated;
             image-rendering: crisp-edges;
             cursor: pointer;
-            will-change: left, transform;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
+            transition: transform 0.15s ease;
         }
-        .cat-state-tag {
-            position: absolute;
-            top: 5px;
-            left: 6px;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--ink);
-            opacity: 0.7;
-            pointer-events: none;
-        }
+        .cat-duo-canvas { width: 144px; height: 112px; }
+        .cat-ragdoll-canvas { width: 112px; height: 112px; }
+        .cat-duo-canvas:hover, .cat-ragdoll-canvas:hover { transform: translateY(-3px); }
+
         .cool-center { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
         .cool-btn {
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
@@ -290,15 +266,15 @@
         .hobby-photography { background: #ffedd5; color: #9a3412; border: 1.5px solid #fb923c; }
         .hobby-nature { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
         .hobby-reading { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
-        .mini-px-cat { width: 52px; height: 52px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; }
+        .mini-meow-cat { height: 44px; width: auto; image-rendering: pixelated; cursor: pointer; }
 
         .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
         .fish-tray { display: flex; align-items: center; gap: 12px; }
-        .fish-sprite { width: 64px; height: 40px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: grab; touch-action: none; }
+        .fish-sprite { width: 56px; height: 36px; image-rendering: pixelated; cursor: grab; touch-action: none; }
         .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; pointer-events: none; }
         .new-cat-dropzone { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-card); padding: 8px 12px; min-width: 260px; justify-content: center; }
         .new-cat-dropzone.over { outline: 2px dashed var(--accent-strong); background: color-mix(in srgb, var(--card-bg) 55%, transparent); }
-        .new-cat-canvas { width: 92px; height: 92px; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; }
+        .new-cat-sprite { height: 76px; width: auto; image-rendering: pixelated; cursor: pointer; }
         .new-cat-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
         .new-cat-status { font-size: 0.92rem; font-weight: 700; }
 
@@ -386,30 +362,20 @@
                 </div>
             </div>
             <div class="showcase-stage">
-                <canvas id="sceneCanvas" class="scene-canvas" width="240" height="135"></canvas>
+                <canvas id="sceneCanvas" class="scene-canvas" width="480" height="270"></canvas>
                 <canvas id="lavenderCanvas" class="bouquet-canvas" width="960" height="600"></canvas>
-                <div class="gift-hotspot-hint">✦ tap the gift</div>
+                <button type="button" class="gift-hotspot-hint" id="giftHintBtn">✦ tap the gift</button>
             </div>
         </section>
 
         <div class="interactive-area">
-            <div class="cat-stage" id="catStage">
-                <div class="cat-slot" id="slot0">
-                    <span class="cat-state-tag" id="tag0">sit</span>
-                    <canvas class="cat-sprite" id="catCanvas0" width="24" height="24"></canvas>
+            <div class="cat-row">
+                <canvas id="catDuoCanvas" class="cat-duo-canvas" width="72" height="56" onclick="petCat(event, 'duo')"></canvas>
+                <div class="cool-center">
+                    <button type="button" class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
+                    <span class="cool-count" id="coolCount">clicked 0 times</span>
                 </div>
-                <div class="cat-slot" id="slot1">
-                    <span class="cat-state-tag" id="tag1">sleep</span>
-                    <canvas class="cat-sprite" id="catCanvas1" width="24" height="24"></canvas>
-                </div>
-                <div class="cat-slot" id="slot2">
-                    <span class="cat-state-tag" id="tag2">walk</span>
-                    <canvas class="cat-sprite" id="catCanvas2" width="24" height="24"></canvas>
-                </div>
-            </div>
-            <div class="cool-center">
-                <button type="button" class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
-                <span class="cool-count" id="coolCount">clicked 0 times</span>
+                <canvas id="catRagdollCanvas" class="cat-ragdoll-canvas" width="56" height="56" onclick="petCat(event, 'ragdoll')"></canvas>
             </div>
         </div>
 
@@ -444,7 +410,12 @@
                 <span class="bio-label">✿ loves:</span>
                 <div class="bio-space" style="justify-content: space-between;">
                     <span>cats</span>
-                    <canvas class="mini-px-cat" id="miniCatLoves" width="24" height="24" onclick="meowMini(event, 'loves')"></canvas>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'loves')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="click for meow!">
+                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                        <path fill="#f8fafc" d="M8 7h12v12H8V7z"/>
+                        <path fill="#3b82f6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
+                    </svg>
                 </div>
             </div>
             <div class="bio-row"><span class="bio-label">✿ current obsession:</span><div class="bio-space">Patrick Jane (The Mentalist)</div></div>
@@ -467,11 +438,17 @@
 
         <div class="fish-cat-box">
             <div class="fish-tray">
-                <canvas id="draggableFish" class="fish-sprite" width="16" height="10"></canvas>
+                <svg id="draggableFish" class="fish-sprite" viewBox="0 0 22 14" shape-rendering="crispEdges" title="drag me to the cat!">
+                    <path fill="#1e3a8a" d="M18 3h2v2h2v4h-2v2h-2V9h-1v1h-2v1H7v-1H5V9H3V8H1V6h2V5h2V4h2V3h8v1h2V3z"/>
+                    <path fill="#60a5fa" d="M7 4h8v1h2v4h-2v1H7V9H5V5h2V4z"/>
+                    <path fill="#93c5fd" d="M8 5h6v1H8V5z"/>
+                    <path fill="#3b82f6" d="M18 5h2v4h-2V5z"/>
+                    <path fill="#ffffff" d="M5 6h1v1H5V6z"/>
+                </svg>
                 <span style="font-size: 0.9rem; font-weight: 700;">drag fish ✿</span>
             </div>
             <div id="newCatDropzone" class="new-cat-dropzone">
-                <canvas id="newCatCanvas" class="new-cat-canvas" width="24" height="24" onclick="meowMini(event, 'newcat')"></canvas>
+                <svg id="newCatSvg" class="new-cat-sprite" onclick="meowCat(event, 'newcat')" viewBox="0 0 28 28" shape-rendering="crispEdges"></svg>
                 <div class="new-cat-meta">
                     <span id="newCatStatus" class="new-cat-status">drop fish on new cat!</span>
                     <button type="button" class="next-cat-btn" onclick="spawnNewCat()">new cat ✿</button>
@@ -508,8 +485,18 @@
         <div class="extra-square-box">
             <div class="extra-square-top">
                 <div class="meow-row">
-                    <canvas class="mini-px-cat" id="miniCatCorner1" width="24" height="24" onclick="meowMini(event, 'c1')"></canvas>
-                    <canvas class="mini-px-cat" id="miniCatCorner2" width="24" height="24" onclick="meowMini(event, 'c2')"></canvas>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner1')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
+                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                        <path fill="#ddd6fe" d="M8 7h12v12H8V7z"/>
+                        <path fill="#5b21b6" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                        <path fill="#f472b6" d="M13 14h2v1h-2v-1z"/>
+                    </svg>
+                    <svg class="mini-meow-cat" onclick="meowCat(event, 'corner2')" viewBox="0 0 28 28" shape-rendering="crispEdges" title="meow!">
+                        <path fill="#1e293b" d="M7 4h2v2h10V4h2v5h1v12H6V9h1V4z"/>
+                        <path fill="#fed7aa" d="M8 7h12v12H8V7z"/>
+                        <path fill="#9a3412" d="M10 11h2v2h-2v-2zm6 0h2v2h-2v-2z"/>
+                        <path fill="#fb7185" d="M13 14h2v1h-2v-1z"/>
+                    </svg>
                     <span style="font-size: 0.88rem; font-weight: 700;">click the cats for meow ✿</span>
                 </div>
                 <button type="button" class="surprise-btn" onclick="triggerSurprise(event)">✦ open surprise ✦</button>
@@ -579,371 +566,219 @@
             setTimeout(() => pop.remove(), 1000);
         }
 
-        const CAT_PALETTES = [
-            { o: '#15151d', b: '#40404c', m: '#5c5c6b', l: '#828291', p: '#e59ea8', e: '#111115', w: '#d4d4dc' }, // dark grey
-            { o: '#18141c', b: '#c48358', m: '#e2a373', l: '#f7d5b5', p: '#e89ba8', e: '#1a1218', w: '#fff1e6' }, // ginger
-            { o: '#181a24', b: '#94a0b8', m: '#c2ccdf', l: '#f1f5f9', p: '#f09cae', e: '#1d4ed8', w: '#ffffff' }, // silver/ragdoll
-            { o: '#191414', b: '#3d251b', m: '#5c392b', l: '#875a45', p: '#dc939e', e: '#141010', w: '#c9a693' }  // brown
-        ];
-
-        const CAT_SIT_A = [
-            "........................",
-            "....oo.......oo.........",
-            "...obbo.....obbo........",
-            "...obpbo...obpbo........",
-            "...obbbooooobbbo........",
-            "...obbbbbbbbbbbo........",
-            "..obbmbbbbbbmbbbo...oo..",
-            "..obbbbbbbbbbbbbo..obbo.",
-            ".obbbebbbbbebbbbbo.obmo.",
-            ".obbbbbbbbbbbbbbbo.obbo.",
-            "..obbpbbllbbpbbbo..obmo.",
-            "...obbbllllbbbbo...obbo.",
-            "...oobbbllbbbooo..obmbo.",
-            "...obbmbbbbmmbo...obbo..",
-            "...obbbbbbbbbbo...obbo..",
-            "...obbmbbbbbbbo..obbo...",
-            "...obbbbbbbbbbo.obbo....",
-            "...obbbbmbbbbo..obbo....",
-            "...obbbbbbbbbo.obbo.....",
-            "...obloblloblobbo.......",
-            "...obloblloblobo........",
-            "...oooooooooooo.........",
-            "........................",
-            "........................"
-        ];
-        const CAT_SIT_B = [
-            "........................",
-            "....oo.......oo.........",
-            "...obbo.....obbo........",
-            "...obpbo...obpbo........",
-            "...obbbooooobbbo........",
-            "...obbbbbbbbbbbo........",
-            "..obbmbbbbbbmbbbo....oo.",
-            "..obbbbbbbbbbbbbo...obbo",
-            ".obbbebbbbbebbbbbo..obmo",
-            ".obbbbbbbbbbbbbbbo..obbo",
-            "..obbpbbllbbpbbbo..obmo.",
-            "...obbbllllbbbbo...obbo.",
-            "...oobbbllbbbooo..obmbo.",
-            "...obbmbbbbmmbo...obbo..",
-            "...obbbbbbbbbbo..obbo...",
-            "...obbmbbbbbbbo..obbo...",
-            "...obbbbbbbbbbo.obbo....",
-            "...obbbbmbbbbo.obbo.....",
-            "...obbbbbbbbboobbo......",
-            "...obloblloblobbo.......",
-            "...obloblloblobo........",
-            "...oooooooooooo.........",
-            "........................",
-            "........................"
-        ];
-        const CAT_SLEEP_A = [
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "....oo....oo............",
-            "...obbo..obbo...........",
-            "...obbboobbbo...ooooo...",
-            "..obbbbbbbbbbooobmmmbo..",
-            ".obbmbbbbmbbbbbbbmbmbo..",
-            ".obbbeebbebbbbbbbbbbbo..",
-            ".obbbpbbbbbbbbbbmbbbbo..",
-            ".obbbbllllbbbbbbbbbbbo..",
-            ".obbbbbllbbbbmmbbmbbbo..",
-            "..obbbbbbbbbbbbbbbbbo...",
-            "...oobbblllbbbbbbboo....",
-            "....ooooooooooooooo.....",
-            "........................",
-            "........................",
-            "........................"
-        ];
-        const CAT_SLEEP_B = [
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "........................",
-            "....oo....oo............",
-            "...obbo..obbo...........",
-            "...obbboobbbo...ooooo...",
-            "..obbbbbbbbbbooobmmmbo..",
-            ".obbmbbbbmbbbbbbbmbmbo..",
-            ".obbbeebbebbbbbbbbbbbo..",
-            ".obbbpbbbbbbbbbbmbbbbo..",
-            ".obbbbllllbbbbbbbbbbbo..",
-            ".obbbbbllbbbbmmbbmbbbo..",
-            ".obbbbbbbbbbbbbbbbbbbo..",
-            "..obbbbbbbbbbbbbbbbbo...",
-            "...oobbblllbbbbbbboo....",
-            "....ooooooooooooooo.....",
-            "........................",
-            "........................",
-            "........................"
-        ];
-        const CAT_WALK_A = [
-            "........................",
-            "....oo.......oo.........",
-            "...obbo.....obbo........",
-            "...obpbo...obpbo........",
-            "...obbbooooobbbo........",
-            "...obbbbbbbbbbbo........",
-            "..obbmbbbbbbmbbbo.......",
-            "..obbbbbbbbbbbbbo.......",
-            ".obbbebbbbbebbbbbo..oo..",
-            ".obbbbbbbbbbbbbbbo.obbo.",
-            "..obbpbbllbbpbbbo..obmo.",
-            "...obbbllllbbbbo..obbo..",
-            "...oobbbllbbbooo..obbo..",
-            "..obbmbbbbmmbbo..obbo...",
-            "..obbbbbbbbbbbboobbo....",
-            "..obbmbbbbbbbbbbooo.....",
-            "..obbbbbbbbbbbbbo.......",
-            "..obbbbbbbbbbbbbo.......",
-            "...obob....obob.........",
-            "...obbo.....obbo........",
-            "...oloo.....oloo........",
-            "...ooo......ooo.........",
-            "........................",
-            "........................"
-        ];
-        const CAT_WALK_B = [
-            "........................",
-            "....oo.......oo.........",
-            "...obbo.....obbo........",
-            "...obpbo...obpbo........",
-            "...obbbooooobbbo........",
-            "...obbbbbbbbbbbo........",
-            "..obbmbbbbbbmbbbo.......",
-            "..obbbbbbbbbbbbbo.......",
-            ".obbbebbbbbebbbbbo...oo.",
-            ".obbbbbbbbbbbbbbbo..obbo",
-            "..obbpbbllbbpbbbo...obmo",
-            "...obbbllllbbbbo...obbo.",
-            "...oobbbllbbbooo..obbo..",
-            "..obbmbbbbmmbbo..obbo...",
-            "..obbbbbbbbbbbboobbo....",
-            "..obbmbbbbbbbbbbooo.....",
-            "..obbbbbbbbbbbbbo.......",
-            "..obbbbbbbbbbbbbo.......",
-            "....obob..obob..........",
-            "....obbo..obbo..........",
-            "....oloo..oloo..........",
-            "....ooo...ooo...........",
-            "........................",
-            "........................"
-        ];
-
-        function drawSprite(ctx, grid, pal, flipX = false, zzz = false) {
-            ctx.clearRect(0, 0, 24, 24);
-            for (let y = 0; y < grid.length; y++) {
-                const row = grid[y];
-                for (let x = 0; x < row.length; x++) {
-                    const ch = row[x];
-                    if (ch === '.') continue;
-                    ctx.fillStyle = pal[ch] || '#000';
-                    const px = flipX ? (23 - x) : x;
-                    ctx.fillRect(px, y, 1, 1);
-                }
-            }
-            if (zzz) {
-                ctx.fillStyle = '#60a5fa';
-                ctx.fillRect(18, 4, 3, 1); ctx.fillRect(19, 5, 1, 1); ctx.fillRect(18, 6, 3, 1);
-            }
+        function meowCat(e, tag = 'cat') {
+            const meows = ['meow~', 'meaow!', 'mrrp? ✿', 'meow♡', '*purr*'];
+            spawnPopupAt(e.clientX, e.clientY, meows[(Math.abs(tag.charCodeAt(0) + Math.floor(Math.random() * 10))) % meows.length]);
         }
 
-        const catActors = [
-            { id: 0, slot: document.getElementById('slot0'), canvas: document.getElementById('catCanvas0'), tag: document.getElementById('tag0'), pal: CAT_PALETTES[0], state: 'sit', timer: 3.5, x: 0, dir: 1, frame: 0 },
-            { id: 1, slot: document.getElementById('slot1'), canvas: document.getElementById('catCanvas1'), tag: document.getElementById('tag1'), pal: CAT_PALETTES[1], state: 'sleep', timer: 5.0, x: 0, dir: -1, frame: 0 },
-            { id: 2, slot: document.getElementById('slot2'), canvas: document.getElementById('catCanvas2'), tag: document.getElementById('tag2'), pal: CAT_PALETTES[2], state: 'walk', timer: 4.5, x: 0, dir: 1, frame: 0 }
-        ];
-
-        catActors.forEach(cat => {
-            cat.canvas.onclick = (e) => {
-                const lines = ['purr~', 'mrrp.', 'meow ✿', '*blink*'];
-                spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
-                cat.state = cat.state === 'sleep' ? 'sit' : 'walk';
-                cat.timer = 4;
-                cat.tag.textContent = cat.state;
-            };
-        });
-
-        function drawMiniCats() {
-            drawSprite(document.getElementById('miniCatLoves').getContext('2d'), CAT_SIT_A, CAT_PALETTES[2], false, false);
-            drawSprite(document.getElementById('miniCatCorner1').getContext('2d'), CAT_SIT_B, CAT_PALETTES[0], false, false);
-            drawSprite(document.getElementById('miniCatCorner2').getContext('2d'), CAT_SLEEP_A, CAT_PALETTES[1], false, true);
-        }
-        drawMiniCats();
-
-        function meowMini(e) {
-            const meows = ['meow~', 'mrrp? ✿', '*purr*'];
-            spawnPopupAt(e.clientX, e.clientY, meows[Math.floor(Math.random() * meows.length)]);
+        function petCat(e, which) {
+            const lines = which === 'duo'
+                ? ['purr purr ♡', 'we love aya!', 'meow~ ✿', 'cuddle time!']
+                : ['*fluffy stare*', 'mrrp? ✿', 'aya is cool!', 'pet me more~'];
+            spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
         }
 
-        const fishGrid = [
-            "................",
-            "....ooooooo...o.",
-            "..oobbbbbbbbooo.",
-            ".obbbwbbbbbbbbo.",
-            "obobbbbbbbbbbbo.",
-            "obbbbbbbbbbbboo.",
-            ".obbbbbbbbbbbo..",
-            "..oobbbbbbboo...",
-            "....ooooooo...o.",
-            "................"
+        // Upscaled original cats (duo + ragdoll) with real blinking & subtle breathing/shift
+        const duoCanvas = document.getElementById('catDuoCanvas');
+        const ragCanvas = document.getElementById('catRagdollCanvas');
+        const dCtx = duoCanvas.getContext('2d');
+        const rCtx = ragCanvas.getContext('2d');
+        dCtx.imageSmoothingEnabled = false;
+        rCtx.imageSmoothingEnabled = false;
+
+        const DUO_PATHS = [
+            { fill: '#2d3748', d: 'M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z' },
+            { fill: '#7c6f64', d: 'M8 5h1v1h4V5h1v13H7V7h1V5z' },
+            { fill: '#a89984', d: 'M9 6h4v4H9V6zm0 6h4v5H9v-5z' },
+            { fill: '#f6ad55', d: 'M11 6h3v3h-3V6zm-2 6h3v3H9v-3z' },
+            { fill: '#7c6f64', d: 'M3 12h1v3h2v2H3v-5z' },
+            { fill: '#4a5568', d: 'M16 1h1v2h1v1h4V3h1V1h1v5h1v8h2v-2h2v1h1v5h-1v1H16V1z' },
+            { fill: '#edf2f7', d: 'M17 4h1v1h4V4h1v14h-6V4z' },
+            { fill: '#cbd5e0', d: 'M18 5h4v3h-4V5zm1 8h4v5h-4v-5z' },
+            { fill: '#64748b', d: 'M24 13h4v4h-4v-4z' },
+            { fill: '#3b82f6', d: 'M15 4h2v2h-2V4z' }
         ];
-        const fishPal = { o: '#1e3a8a', b: '#60a5fa', w: '#ffffff' };
-        const fishCanvas = document.getElementById('draggableFish');
-        (function drawFish() {
-            const ctx = fishCanvas.getContext('2d');
-            for (let y = 0; y < fishGrid.length; y++) {
-                for (let x = 0; x < fishGrid[y].length; x++) {
-                    const ch = fishGrid[y][x];
-                    if (ch === '.') continue;
-                    ctx.fillStyle = fishPal[ch];
-                    ctx.fillRect(x, y, 1, 1);
-                }
+
+        const RAG_PATHS = [
+            { fill: '#1e293b', d: 'M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z' },
+            { fill: '#f1f5f9', d: 'M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z' },
+            { fill: '#cbd5e1', d: 'M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z' },
+            { fill: '#475569', d: 'M8 4h1v2H8V4zm9 0h1v2h-1V4zm-7 3h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z' },
+            { fill: '#64748b', d: 'M21 14h4v6h-4v-6z' },
+            { fill: '#94a3b8', d: 'M22 15h2v4h-2v-4z' },
+            { fill: '#3b82f6', d: 'M11 12h4v2h-4v-2z' },
+            { fill: '#93c5fd', d: 'M12 12h2v2h-2v-2z' }
+        ];
+
+        function drawSvgToPixelCanvas(ctx, scale, paths, blinkLeft, blinkRight, shiftX, shiftY, isRagdoll) {
+            ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+            ctx.save();
+            ctx.scale(scale, scale);
+            ctx.translate(shiftX, shiftY);
+            for (const p of paths) {
+                ctx.fillStyle = p.fill;
+                ctx.fill(new Path2D(p.d));
             }
-        })();
+            if (isRagdoll) {
+                ctx.fillStyle = blinkLeft ? '#475569' : '#3b82f6';
+                ctx.fillRect(10, blinkLeft ? 8.5 : 8, 2, blinkLeft ? 0.6 : 1);
+                ctx.fillStyle = blinkRight ? '#475569' : '#3b82f6';
+                ctx.fillRect(14, blinkRight ? 8.5 : 8, 2, blinkRight ? 0.6 : 1);
+                if (!blinkLeft) { ctx.fillStyle = '#93c5fd'; ctx.fillRect(10, 8, 1, 1); }
+                if (!blinkRight) { ctx.fillStyle = '#93c5fd'; ctx.fillRect(14, 8, 1, 1); }
+            } else {
+                ctx.fillStyle = blinkLeft ? '#2d3748' : '#1a202c';
+                ctx.fillRect(9, blinkLeft ? 7.5 : 7, 2, blinkLeft ? 0.6 : 1);
+                ctx.fillRect(12, blinkLeft ? 7.5 : 7, 2, blinkLeft ? 0.6 : 1);
+                ctx.fillStyle = blinkRight ? '#4a5568' : '#1e3a8a';
+                ctx.fillRect(18, blinkRight ? 6.5 : 6, 2, blinkRight ? 0.6 : 1);
+                ctx.fillRect(21, blinkRight ? 6.5 : 6, 2, blinkRight ? 0.6 : 1);
+            }
+            ctx.restore();
+        }
 
-        // Pixel-art holiday scene (240x135) matching 126583.jpg composition with crisp pixels
+        // Pixelated holiday showcase (480x270) with dithering & shaded girl matching 126583.jpg
         const sceneCanvas = document.getElementById('sceneCanvas');
         const sCtx = sceneCanvas.getContext('2d');
         sCtx.imageSmoothingEnabled = false;
+
+        // Gift box bounds in 480x270 canvas (only clicking here opens gift)
+        const GIFT_BOX = { x: 356, y: 152, w: 94, h: 58 };
 
         function pxRect(x, y, w, h, color) {
             sCtx.fillStyle = color;
             sCtx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
         }
 
-        function drawPixelHolidayScene(now) {
-            const blink = !chillMode && (Math.floor(now / 500) % 2 === 0);
-            const eyeClosed = !chillMode && (now % 4200 > 4060);
-
-            // Dark teal-green room backdrop
-            pxRect(0, 0, 240, 135, '#0b1915');
-            pxRect(0, 0, 240, 62, '#10241d');
-            pxRect(0, 58, 240, 16, '#153024');
-
-            // Dithered warm bokeh circles
-            const bokeh = [[32, 22, 10, '#8ba848'], [66, 16, 7, '#a7c957'], [172, 20, 11, '#b5c95d'], [216, 32, 8, '#7ea149'], [134, 15, 6, '#90b452']];
-            for (const [bx, by, br, col] of bokeh) {
-                for (let dy = -br; dy <= br; dy += 2) {
-                    for (let dx = -br; dx <= br; dx += 2) {
-                        if (dx * dx + dy * dy <= br * br) {
-                            pxRect(bx + dx, by + dy, 2, 2, ((dx + dy) & 2) ? col : '#264733');
-                        }
+        function drawDitherCircle(cx, cy, r, mainCol, edgeCol) {
+            for (let y = -r; y <= r; y += 2) {
+                for (let x = -r; x <= r; x += 2) {
+                    const d2 = x * x + y * y;
+                    if (d2 <= r * r) {
+                        const checker = ((x + y) & 2) === 0;
+                        pxRect(cx + x, cy + y, 2, 2, d2 > (r - 4) * (r - 4) ? edgeCol : (checker ? mainCol : edgeCol));
                     }
                 }
             }
+        }
 
-            // Pine tree silhouette on right
-            for (let row = 0; row < 38; row++) {
-                const half = Math.floor(row * 0.85) + 4;
-                pxRect(194 - half, 26 + row, half * 2, 1, row % 4 === 0 ? '#18422f' : '#0f2e21');
+        function drawHolidayScene(now) {
+            const blink = !chillMode && (Math.floor(now / 520) % 2 === 0);
+            const eyeClosed = !chillMode && (now % 4600 > 4440);
+            const bob = chillMode ? 0 : Math.round(Math.sin(now * 0.0022));
+
+            // Room backdrop + dithered bokeh
+            pxRect(0, 0, 480, 270, '#0c1c17');
+            pxRect(0, 0, 480, 148, '#143326');
+            drawDitherCircle(72, 46, 20, '#9cb84f', '#284a36');
+            drawDitherCircle(344, 42, 24, '#b8cc5a', '#284a36');
+            drawDitherCircle(438, 62, 18, '#87a846', '#213d2d');
+            drawDitherCircle(268, 34, 14, '#a5c252', '#264733');
+
+            // Tree & garland edge
+            for (let y = 126; y < 192; y += 2) {
+                const span = Math.floor((y - 126) * 0.9) + 12;
+                pxRect(396 - span, y, span * 2, 2, (y % 4 === 0) ? '#1b4d37' : '#123828');
             }
-            // String lights on tree
-            pxRect(184, 38, 2, 2, blink ? '#fef08a' : '#ca8a04');
-            pxRect(202, 46, 2, 2, blink ? '#fca5a5' : '#991b1b');
-            pxRect(176, 54, 2, 2, blink ? '#93c5fd' : '#1d4ed8');
-            pxRect(212, 58, 2, 2, blink ? '#fef08a' : '#ca8a04');
+            pxRect(298, 144, 182, 6, '#e2e8f0');
+            pxRect(298, 150, 182, 6, '#1e5631');
 
-            // Desk & background wall edge
-            pxRect(0, 92, 240, 26, '#3a1f32');
-            pxRect(0, 92, 240, 3, '#f7cfe6');
-            pxRect(98, 98, 130, 16, '#e5c1d8'); // notebook paper on desk
-            pxRect(142, 102, 46, 2, '#5a948c'); // pen
+            // Desk & notebook
+            pxRect(0, 186, 480, 38, '#4a233d');
+            pxRect(0, 186, 480, 6, '#f8d7ea');
+            pxRect(198, 198, 250, 26, '#e9c8dc');
+            pxRect(284, 206, 98, 5, '#4b8f86');
 
-            // Highlighted gift box (near her, separated cleanly on the right)
-            const gx = 186, gy = 70;
-            // Subtle pixel highlight glow border around box
-            pxRect(gx - 2, gy - 2, 34, 26, blink ? '#fef08a' : '#d97706');
-            pxRect(gx, gy, 30, 22, '#228b22');
-            pxRect(gx, gy, 30, 4, '#32a852');
-            pxRect(gx + 13, gy, 4, 22, '#dc2626');
-            pxRect(gx, gy + 9, 30, 4, '#dc2626');
-            // Bow pixels
-            pxRect(gx + 8, gy - 5, 6, 4, '#dc2626');
-            pxRect(gx + 16, gy - 5, 6, 4, '#dc2626');
-            pxRect(gx + 13, gy - 3, 4, 3, '#fef08a');
-
-            // Girl (brown hair, Santa hat, blue sweater, letter & pink flip phone)
+            // Girl (shaded brown hair, warm red-orange dithered face, Santa hat, sweater, letter & pink flip phone)
+            const gy0 = 20 + bob;
             // Hair back
-            pxRect(54, 24, 52, 48, '#3b2016');
-            pxRect(50, 36, 60, 42, '#2b160e');
-            pxRect(54, 34, 52, 40, '#4a291c');
-
-            // Sweater shoulders & torso
-            pxRect(42, 68, 72, 34, '#6d83cf');
-            pxRect(46, 66, 64, 30, '#8ba0e8');
-            pxRect(66, 70, 20, 24, '#a7b8f5');
-
-            // Neck & face
-            pxRect(72, 60, 14, 10, '#c86a52');
-            pxRect(60, 36, 38, 28, '#e38368');
-            pxRect(64, 34, 30, 32, '#e38368');
-            pxRect(64, 64, 30, 2, '#c86a52');
-
-            // Hair bangs
-            pxRect(56, 28, 46, 12, '#3b2016');
-            pxRect(58, 38, 10, 6, '#3b2016');
-            pxRect(72, 38, 14, 4, '#3b2016');
-            pxRect(90, 38, 8, 6, '#3b2016');
-
-            // Santa hat (red + green trim + white pom)
-            pxRect(52, 22, 54, 6, '#a3e635');
-            pxRect(52, 26, 54, 2, '#4d7c0f');
-            pxRect(56, 12, 42, 10, '#dc2626');
-            pxRect(62, 6, 28, 6, '#b91c1c');
-            pxRect(42, 24, 10, 10, '#f8fafc');
-            pxRect(44, 22, 6, 14, '#e2e8f0');
-
+            pxRect(104, gy0 + 24, 114, 112, '#3a2016');
+            pxRect(96, gy0 + 52, 130, 88, '#26140d');
+            // Sweater
+            pxRect(74, gy0 + 132, 168, 86, '#7a8fd6');
+            pxRect(84, gy0 + 138, 148, 76, '#93a8eb');
+            for (let sy = gy0 + 144; sy < gy0 + 210; sy += 6) {
+                pxRect(102, sy, 18, 2, '#5e73ba');
+                pxRect(194, sy + 2, 20, 2, '#5e73ba');
+            }
+            // Face with warm shaded dithering
+            pxRect(128, gy0 + 66, 76, 68, '#d96b4d');
+            for (let fy = gy0 + 70; fy < gy0 + 130; fy += 2) {
+                for (let fx = gy0 ? 132 : 132; fx < 200; fx += 2) {
+                    const isCheek = (fx > 136 && fx < 158 && fy > gy0 + 96 && fy < gy0 + 116) ||
+                                    (fx > 176 && fx < 198 && fy > gy0 + 96 && fy < gy0 + 116);
+                    const isShadow = fy > gy0 + 116 || fx > 188;
+                    if (isShadow) pxRect(fx, fy, 2, 2, '#b54b37');
+                    else if (isCheek && ((fx + fy) & 2)) pxRect(fx, fy, 2, 2, '#c84a39');
+                    else if (((fx + fy) & 2) === 0) pxRect(fx, fy, 2, 2, '#e88263');
+                }
+            }
+            // Bangs
+            pxRect(108, gy0 + 48, 106, 26, '#3b2016');
+            pxRect(114, gy0 + 72, 22, 16, '#3b2016');
+            pxRect(142, gy0 + 72, 34, 10, '#3b2016');
+            pxRect(184, gy0 + 72, 20, 16, '#3b2016');
+            // Santa hat
+            pxRect(102, gy0 + 34, 118, 18, '#a3e635');
+            pxRect(102, gy0 + 46, 118, 6, '#4d7c0f');
+            pxRect(110, gy0 + 12, 98, 22, '#dc2626');
+            pxRect(128, gy0 + 2, 62, 12, '#991b1b');
+            pxRect(82, gy0 + 38, 24, 24, '#f8fafc');
+            pxRect(86, gy0 + 34, 16, 32, '#cbd5e1');
             // Eyes & mouth
             if (eyeClosed) {
-                pxRect(66, 48, 8, 2, '#1f1622');
-                pxRect(84, 48, 8, 2, '#1f1622');
+                pxRect(138, gy0 + 96, 18, 4, '#1b111a');
+                pxRect(178, gy0 + 96, 18, 4, '#1b111a');
             } else {
-                pxRect(66, 44, 8, 9, '#1f1622');
-                pxRect(84, 44, 8, 9, '#1f1622');
-                pxRect(68, 45, 2, 2, '#ffffff');
-                pxRect(86, 45, 2, 2, '#ffffff');
+                pxRect(138, gy0 + 88, 18, 20, '#1a1119');
+                pxRect(178, gy0 + 88, 18, 20, '#1a1119');
+                pxRect(142, gy0 + 90, 5, 5, '#ffffff');
+                pxRect(182, gy0 + 90, 5, 5, '#ffffff');
             }
-            pxRect(76, 57, 6, 2, '#9c3a2b');
+            pxRect(160, gy0 + 120, 14, 4, '#8f3226');
+            // Envelope & pink flip phone
+            pxRect(122, gy0 + 136, 94, 58, '#e2e8f0');
+            pxRect(126, gy0 + 140, 86, 50, '#f8fafc');
+            pxRect(210, gy0 + 102, 34, 62, '#db2777');
+            pxRect(214, gy0 + 106, 26, 54, '#f472b6');
+            pxRect(218, gy0 + 112, 18, 20, '#4ade80');
+            pxRect(236, gy0 + 88, 6, 14, '#831843');
+            // Hands
+            pxRect(114, gy0 + 158, 28, 26, '#d96b4d');
+            pxRect(198, gy0 + 140, 28, 26, '#d96b4d');
 
-            // White envelope/letter in hands
-            pxRect(58, 66, 42, 26, '#e2e8f0');
-            pxRect(60, 68, 38, 22, '#f8fafc');
-            pxRect(60, 68, 18, 2, '#cbd5e1');
-            pxRect(80, 68, 18, 2, '#cbd5e1');
+            // Highlighted gift box (separated cleanly on the right, ONLY clickable region)
+            const { x: gx, y: gy, w: gw, h: gh } = GIFT_BOX;
+            pxRect(gx - 3, gy - 3, gw + 6, gh + 6, blink ? '#fef08a' : '#d97706');
+            pxRect(gx, gy, gw, gh, '#1f8a3b');
+            pxRect(gx + gw / 2 - 6, gy, 12, gh, '#dc2626');
+            pxRect(gx, gy + gh / 2 - 5, gw, 10, '#dc2626');
+            // Striped bow
+            pxRect(gx + gw / 2 - 22, gy - 12, 18, 12, '#dc2626');
+            pxRect(gx + gw / 2 + 4, gy - 12, 18, 12, '#dc2626');
+            pxRect(gx + gw / 2 - 20, gy - 9, 14, 3, '#4ade80');
+            pxRect(gx + gw / 2 + 6, gy - 9, 14, 3, '#4ade80');
 
-            // Pink flip phone in right hand
-            pxRect(102, 52, 16, 28, '#db2777');
-            pxRect(104, 54, 12, 24, '#f472b6');
-            pxRect(106, 56, 8, 9, '#4ade80'); // green screen
-            pxRect(106, 68, 8, 8, '#fce7f3'); // keypad
-            pxRect(114, 46, 3, 6, '#9d174d'); // antenna
-
-            // Hands holding letter & phone
-            pxRect(56, 74, 10, 12, '#e38368');
-            pxRect(96, 66, 10, 12, '#e38368');
-
-            // Dialogue box matching exact 126583.jpg text
-            pxRect(0, 109, 240, 26, '#05050a');
-            pxRect(0, 109, 240, 2, '#cbd5e1');
+            // Exact original dialogue box
+            pxRect(0, 220, 480, 50, '#05050a');
+            pxRect(0, 220, 480, 4, '#cbd5e1');
             sCtx.fillStyle = '#f8fafc';
-            sCtx.font = 'bold 8px "Courier Prime", monospace';
-            sCtx.fillText("Oh, hey. Merry Christmas. I'm just... hanging", 8, 120);
-            sCtx.fillText("out with the tree. It's pret", 8, 130);
+            sCtx.font = 'bold 16px "Courier Prime", monospace';
+            sCtx.fillText("Oh, hey. Merry Christmas. I'm just... hanging", 14, 242);
+            sCtx.fillText("out with the tree. It's pret", 14, 262);
         }
+
+        // Only open gift when clicking the gift box region or button/hint
+        sceneCanvas.addEventListener('click', (e) => {
+            const rect = sceneCanvas.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * sceneCanvas.width;
+            const y = ((e.clientY - rect.top) / rect.height) * sceneCanvas.height;
+            if (x >= GIFT_BOX.x - 8 && x <= GIFT_BOX.x + GIFT_BOX.w + 8 &&
+                y >= GIFT_BOX.y - 16 && y <= GIFT_BOX.y + GIFT_BOX.h + 8) {
+                setGiftOpen(true);
+            }
+        });
+        document.getElementById('giftHintBtn').onclick = () => setGiftOpen(true);
 
         // Lavender bouquet
         const bouquetCanvas = document.getElementById('lavenderCanvas');
@@ -958,59 +793,29 @@
             if (bouquetBaked) return;
             const w = bouquetCanvas.width, h = bouquetCanvas.height;
             stemLayerCanvas = document.createElement('canvas');
-            stemLayerCanvas.width = w;
-            stemLayerCanvas.height = h;
+            stemLayerCanvas.width = w; stemLayerCanvas.height = h;
             const s = stemLayerCanvas.getContext('2d');
-
             const bg = s.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, w * 0.65);
-            bg.addColorStop(0, '#1e133b');
-            bg.addColorStop(1, '#070510');
-            s.fillStyle = bg;
-            s.fillRect(0, 0, w, h);
-
-            s.fillStyle = 'rgba(129, 140, 248, 0.16)';
-            s.beginPath();
-            s.moveTo(w * 0.5, 435); s.lineTo(w * 0.22, 175); s.lineTo(w * 0.5, 255); s.lineTo(w * 0.78, 175); s.closePath();
-            s.fill();
-
+            bg.addColorStop(0, '#1e133b'); bg.addColorStop(1, '#070510');
+            s.fillStyle = bg; s.fillRect(0, 0, w, h);
             stemsData = [];
             for (let i = 0; i < 62; i++) {
-                const t = i / 61;
-                const spread = (t - 0.5) * 440;
+                const t = i / 61, spread = (t - 0.5) * 440;
                 const tipX = w * 0.5 + spread + Math.sin(i * 2.3) * 28;
                 const tipY = 82 + Math.abs(t - 0.5) * 145 + (i % 5) * 14;
-                const ctrlX = w * 0.5 + spread * 0.55;
-                const ctrlY = 305;
+                const ctrlX = w * 0.5 + spread * 0.55, ctrlY = 305;
                 const depth = 0.45 + 0.55 * Math.cos((t - 0.5) * Math.PI);
-
                 s.strokeStyle = `rgba(92, 128, 114, ${0.35 + depth * 0.45})`;
                 s.lineWidth = 2.2 + depth * 2;
-                s.beginPath();
-                s.moveTo(w * 0.5, 540);
-                s.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
-                s.stroke();
-
+                s.beginPath(); s.moveTo(w * 0.5, 540); s.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY); s.stroke();
                 const florets = [];
                 for (let f = 0; f < 13; f++) {
                     const along = f / 12;
-                    const fx = tipX + (ctrlX - tipX) * along * 0.42;
-                    const fy = tipY + along * 86;
-                    const r = (1 - along * 0.45) * (5.5 + depth * 4.2);
-                    const hue = 258 + (i * 5 + f * 3) % 34;
-                    const light = 46 + (1 - along) * 32;
-                    florets.push({ fx, fy, r, color: `hsl(${hue}, 78%, ${light}%)` });
+                    florets.push({ fx: tipX + (ctrlX - tipX) * along * 0.42, fy: tipY + along * 86, r: (1 - along * 0.45) * (5.5 + depth * 4.2), color: `hsl(${258 + (i * 5 + f * 3) % 34}, 78%, ${46 + (1 - along) * 32}%)` });
                 }
-                stemsData.push({ tipX, tipY, depth, florets, phase: i * 0.37 });
+                stemsData.push({ depth, florets, phase: i * 0.37 });
             }
-
-            s.fillStyle = '#6d28d9';
-            s.beginPath();
-            s.roundRect(w * 0.5 - 66, 422, 132, 34, 14);
-            s.fill();
-            s.strokeStyle = '#e9d5ff';
-            s.lineWidth = 2;
-            s.stroke();
-
+            s.fillStyle = '#6d28d9'; s.beginPath(); s.roundRect(w * 0.5 - 66, 422, 132, 34, 14); s.fill();
             motes = Array.from({ length: 36 }, (_, i) => ({ x: (i * 97) % w, y: (i * 71) % h, r: 1.5 + (i % 3) * 1.4, vy: 0.35 + (i % 4) * 0.18, phase: i * 0.6 }));
             bouquetBaked = true;
         }
@@ -1018,29 +823,15 @@
         function drawLavenderBouquet(now) {
             bakeLavenderBouquet();
             const w = bouquetCanvas.width, h = bouquetCanvas.height;
-            bCtx.clearRect(0, 0, w, h);
-            bCtx.drawImage(stemLayerCanvas, 0, 0);
-
+            bCtx.clearRect(0, 0, w, h); bCtx.drawImage(stemLayerCanvas, 0, 0);
             for (const st of stemsData) {
                 const sway = chillMode ? 0 : Math.sin(now * 0.0018 + st.phase) * (5 + st.depth * 7);
-                for (const fl of st.florets) {
-                    bCtx.fillStyle = fl.color;
-                    bCtx.beginPath();
-                    bCtx.arc(fl.fx + sway, fl.fy, fl.r, 0, Math.PI * 2);
-                    bCtx.fill();
-                }
+                for (const fl of st.florets) { bCtx.fillStyle = fl.color; bCtx.beginPath(); bCtx.arc(fl.fx + sway, fl.fy, fl.r, 0, Math.PI * 2); bCtx.fill(); }
             }
-
             for (const m of motes) {
-                if (!chillMode && !bouquetPaused) {
-                    m.y -= m.vy;
-                    if (m.y < -12) m.y = h + 12;
-                }
-                const alpha = 0.35 + 0.45 * Math.sin(now * 0.003 + m.phase);
-                bCtx.fillStyle = `rgba(243, 232, 255, ${alpha})`;
-                bCtx.beginPath();
-                bCtx.arc(m.x + Math.sin(now * 0.0015 + m.phase) * 10, m.y, m.r, 0, Math.PI * 2);
-                bCtx.fill();
+                if (!chillMode && !bouquetPaused) { m.y -= m.vy; if (m.y < -12) m.y = h + 12; }
+                bCtx.fillStyle = `rgba(243, 232, 255, ${0.35 + 0.45 * Math.sin(now * 0.003 + m.phase)})`;
+                bCtx.beginPath(); bCtx.arc(m.x + Math.sin(now * 0.0015 + m.phase) * 10, m.y, m.r, 0, Math.PI * 2); bCtx.fill();
             }
         }
 
@@ -1053,63 +844,46 @@
         }
         giftToggleBtn.onclick = () => setGiftOpen(!giftOpen);
         bouquetToggle.onclick = () => { bouquetPaused = !bouquetPaused; bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause'; };
-        sceneCanvas.onclick = () => setGiftOpen(true);
 
-        let lastTs = performance.now();
         function mainLoop(now) {
-            const dt = Math.min(0.05, (now - lastTs) / 1000);
-            lastTs = now;
-
-            if (!giftOpen) drawPixelHolidayScene(now);
+            if (!giftOpen) drawHolidayScene(now);
             else if (!bouquetPaused) drawLavenderBouquet(now);
 
-            for (const cat of catActors) {
-                const maxOffset = Math.max(0, (cat.slot.clientWidth - 84) / 2 - 6);
-                if (!chillMode) {
-                    cat.timer -= dt;
-                    if (cat.timer <= 0) {
-                        const states = ['sit', 'sleep', 'walk'];
-                        cat.state = states[(states.indexOf(cat.state) + 1 + Math.floor(Math.random() * 2)) % 3];
-                        cat.timer = cat.state === 'sleep' ? 5.5 : 4.2;
-                        cat.tag.textContent = cat.state;
-                    }
-                    if (cat.state === 'walk') {
-                        cat.x += cat.dir * 26 * dt;
-                        if (cat.x >= maxOffset) { cat.x = maxOffset; cat.dir = -1; }
-                        if (cat.x <= -maxOffset) { cat.x = -maxOffset; cat.dir = 1; }
-                    }
-                    cat.frame = Math.floor(now / (cat.state === 'sleep' ? 900 : 420)) % 2;
-                } else {
-                    cat.frame = 0;
-                }
+            const duoBlink = !chillMode && (now % 3800 > 3620);
+            const ragBlink = !chillMode && ((now + 1300) % 4400 > 4220);
+            const duoShiftY = chillMode ? 0 : Math.sin(now * 0.0028) * 1.4;
+            const duoShiftX = chillMode ? 0 : Math.sin(now * 0.0012) * 1.2;
+            const ragShiftY = chillMode ? 0 : Math.cos(now * 0.0025) * 1.4;
 
-                const ctx = cat.canvas.getContext('2d');
-                if (cat.state === 'sit') drawSprite(ctx, cat.frame ? CAT_SIT_B : CAT_SIT_A, cat.pal, cat.dir === -1, false);
-                else if (cat.state === 'sleep') drawSprite(ctx, cat.frame ? CAT_SLEEP_B : CAT_SLEEP_A, cat.pal, cat.dir === -1, cat.frame === 1);
-                else drawSprite(ctx, cat.frame ? CAT_WALK_B : CAT_WALK_A, cat.pal, cat.dir === -1, false);
+            drawSvgToPixelCanvas(dCtx, 2.2, DUO_PATHS, duoBlink, duoBlink, duoShiftX, duoShiftY, false);
+            drawSvgToPixelCanvas(rCtx, 2.0, RAG_PATHS, ragBlink, ragBlink, 0, ragShiftY, true);
 
-                cat.canvas.style.transform = `translateX(${cat.x}px)`;
-            }
             requestAnimationFrame(mainLoop);
         }
         requestAnimationFrame(mainLoop);
 
-        // Fish + New Cat (pixelated)
-        let newCatIdx = 0;
-        const newCatCanvas = document.getElementById('newCatCanvas'), newCatStatus = document.getElementById('newCatStatus'), dropzone = document.getElementById('newCatDropzone');
-        function renderNewCat(sleepy = false) {
-            const pal = CAT_PALETTES[newCatIdx % CAT_PALETTES.length];
-            drawSprite(newCatCanvas.getContext('2d'), sleepy ? CAT_SLEEP_A : CAT_SIT_A, pal, false, sleepy);
+        // Fish + New Cat
+        const catStyles = [
+            { body: '#dbeafe', shade: '#93c5fd', trim: '#2563eb', eye: '#1e3a8a' },
+            { body: '#fef3c7', shade: '#fcd34d', trim: '#d97706', eye: '#1e3a8a' },
+            { body: '#e0e7ff', shade: '#a5b4fc', trim: '#4f46e5', eye: '#1e3a8a' }
+        ];
+        let catIndex = 0;
+        const newCatSvg = document.getElementById('newCatSvg'), newCatStatus = document.getElementById('newCatStatus'), dropzone = document.getElementById('newCatDropzone'), fishEl = document.getElementById('draggableFish');
+        function renderNewCat(happy = false) {
+            const c = catStyles[catIndex % catStyles.length];
+            const eyes = happy ? `<path fill="${c.eye}" d="M9 8h2v1H9V8zm5 0h2v1h-2V8z"/>` : `<path fill="${c.eye}" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>`;
+            newCatSvg.innerHTML = `<path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v6h1v10H6V13h1V7H7V3z"/><path fill="${c.body}" d="M8 6h10v6h1v11H7V12h1V6z"/><path fill="${c.shade}" d="M9 13h8v5H9v-5zm-1 6h3v4H8v-4zm7 0h3v4h-3v-4z"/><path fill="${c.trim}" d="M8 4h1v2H8V4zm9 0h1v2h-1V4z"/>${eyes}<path fill="#f472b6" d="M12 11h2v1h-2v-1z"/>`;
         }
-        function spawnNewCat() { newCatIdx++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); }
+        function spawnNewCat() { catIndex++; newCatStatus.textContent = 'drop fish on new cat!'; renderNewCat(false); }
         let isDragging = false;
-        function moveFish(x, y) { fishCanvas.style.left = (x - 32) + 'px'; fishCanvas.style.top = (y - 20) + 'px'; }
-        fishCanvas.addEventListener('pointerdown', (e) => { isDragging = true; fishCanvas.setPointerCapture(e.pointerId); fishCanvas.classList.add('dragging'); moveFish(e.clientX, e.clientY); });
-        fishCanvas.addEventListener('pointermove', (e) => { if (!isDragging) return; moveFish(e.clientX, e.clientY); const r = dropzone.getBoundingClientRect(); dropzone.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); });
-        fishCanvas.addEventListener('pointerup', (e) => {
-            if (!isDragging) return; isDragging = false; fishCanvas.classList.remove('dragging'); fishCanvas.style.left = fishCanvas.style.top = ''; dropzone.classList.remove('over');
+        function moveFish(x, y) { fishEl.style.left = (x - 28) + 'px'; fishEl.style.top = (y - 18) + 'px'; }
+        fishEl.addEventListener('pointerdown', (e) => { isDragging = true; fishEl.setPointerCapture(e.pointerId); fishEl.classList.add('dragging'); moveFish(e.clientX, e.clientY); });
+        fishEl.addEventListener('pointermove', (e) => { if (!isDragging) return; moveFish(e.clientX, e.clientY); const r = dropzone.getBoundingClientRect(); dropzone.classList.toggle('over', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom); });
+        fishEl.addEventListener('pointerup', (e) => {
+            if (!isDragging) return; isDragging = false; fishEl.classList.remove('dragging'); fishEl.style.left = fishEl.style.top = ''; dropzone.classList.remove('over');
             const r = dropzone.getBoundingClientRect();
-            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); newCatStatus.textContent = 'yum! sleepy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom~'); }
+            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { renderNewCat(true); newCatStatus.textContent = 'yum! happy cat ✿'; spawnPopupAt(e.clientX, e.clientY, 'nom nom! ♡'); }
         });
         renderNewCat(false);
 
@@ -1238,7 +1012,7 @@
         mpAudio.onpause = () => { mpToggle.textContent = 'play'; };
         mpAudio.ontimeupdate = () => { if (!isSeeking && mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
         mpScrub.onpointerdown = () => { isSeeking = true; };
-        mpScrub.oninput = () => { if (mpAudio.duration) mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration; };
+        mpScrub.oninput = () => { if (mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
         const endSeek = () => { if (!isSeeking) return; if (mpAudio.duration) mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration; isSeeking = false; };
         mpScrub.onpointerup = endSeek; mpScrub.onchange = endSeek; mpAudio.onended = () => selectMp(mpIdx + 1, true);
         selectMp(0, false);
