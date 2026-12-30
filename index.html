@@ -23,8 +23,11 @@
             --radius-card: 12px;
         }
 
-        body {
+        html, body {
             margin: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
             min-height: 100vh;
             background-color: var(--page-bg);
             color: var(--ink);
@@ -48,6 +51,7 @@
 
         .hero-header {
             width: 100%;
+            box-sizing: border-box;
             padding: 16px 14px;
             text-align: center;
             background: var(--header-bg);
@@ -92,10 +96,20 @@
         .ny-pill { display: none; background: linear-gradient(135deg, #f59e0b, #a855f7); color: #ffffff; border-color: #fde68a; }
         body[data-vibe="new year"] .ny-pill { display: inline-block; }
         .flower-icon { font-size: 2rem; color: var(--accent); animation: spin-slow 9s linear infinite; }
-        body.chill .flower-icon, body.chill .mp-disc-btn.active .mp-disc { animation-play-state: paused; }
+        body.chill .flower-icon,
+        body.chill .mp-disc-btn.active .mp-disc,
+        body.chill .cat-sprite,
+        body.chill .eyelid { animation-play-state: paused !important; }
         @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        .main-container { width: 92%; max-width: 780px; display: flex; flex-direction: column; align-items: stretch; }
+        .main-container {
+            width: 92%;
+            max-width: 780px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
         h2 { font-family: var(--font-display); font-size: 1.65rem; color: var(--ink); margin: 0 0 12px 0; font-weight: 700; }
 
         .top-showcase, .bio-box, .vibe-bar, .interactive-area, .fish-cat-box, .butterfly-box, .mini-chess-box, .extra-square-box, .comments-box {
@@ -145,13 +159,32 @@
             border: 2px solid rgba(196, 181, 253, 0.45);
             background: #070611;
         }
-        .scene-canvas {
+        .scene-photo-wrap {
+            position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 16 / 10;
+            background: #070611;
+        }
+        .scene-photo {
+            width: 100%;
+            height: 100%;
             display: block;
-            cursor: default;
+            object-fit: cover;
+            object-position: center 22%;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
+        }
+        .gift-box-hit {
+            position: absolute;
+            right: 4%;
+            bottom: 18%;
+            width: 24%;
+            height: 22%;
+            background: transparent;
+            border: 2px dashed rgba(253, 230, 138, 0.75);
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
         }
         .bouquet-canvas {
             width: 100%;
@@ -159,24 +192,8 @@
             display: none;
             cursor: pointer;
         }
-        .top-showcase.open .scene-canvas { display: none; }
+        .top-showcase.open .scene-photo-wrap { display: none; }
         .top-showcase.open .bouquet-canvas { display: block; }
-        .gift-hotspot-hint {
-            position: absolute;
-            right: 12px;
-            top: 12px;
-            background: rgba(15, 11, 34, 0.9);
-            color: #fde68a;
-            border: 1.5px solid #fbbf24;
-            border-radius: 6px;
-            padding: 5px 10px;
-            font-family: 'Courier Prime', monospace;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
-        }
-        .top-showcase.open .gift-hotspot-hint { display: none; }
 
         .vibe-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
         .vibe-label { font-weight: 700; font-size: 0.98rem; }
@@ -196,32 +213,42 @@
 
         .interactive-area {
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
             gap: 14px;
-            padding: 20px 22px;
+            padding: 20px 24px;
             background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1.5px, transparent 1.5px);
             background-size: 18px 18px;
         }
-        .cat-row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 14px;
-            width: 100%;
-            flex-wrap: wrap;
+        @media (max-width: 600px) {
+            .interactive-area { flex-wrap: wrap; justify-content: center; padding: 16px 12px; }
+            .cat-sprite { height: 78px; }
         }
-        .cat-duo-canvas, .cat-ragdoll-canvas {
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
+        .cat-sprite {
+            height: 92px;
+            width: auto;
+            shape-rendering: crispEdges;
             cursor: pointer;
             filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
-            transition: transform 0.15s ease;
+            animation: cat-breathe 3.2s ease-in-out infinite;
         }
-        .cat-duo-canvas { width: 144px; height: 112px; }
-        .cat-ragdoll-canvas { width: 112px; height: 112px; }
-        .cat-duo-canvas:hover, .cat-ragdoll-canvas:hover { transform: translateY(-3px); }
+        .cat-sprite.right { animation-delay: 1.1s; }
+        @keyframes cat-breathe {
+            0%, 100% { transform: translate(0px, 0px); }
+            50% { transform: translate(2px, -2.5px); }
+        }
+        .eyelid {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: cat-blink 4.6s infinite;
+        }
+        .cat-sprite.right .eyelid { animation-delay: 1.9s; }
+        @keyframes cat-blink {
+            0%, 92%, 100% { transform: scaleY(0); opacity: 0; }
+            95%, 97% { transform: scaleY(1); opacity: 1; }
+        }
 
-        .cool-center { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        .cool-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
         .cool-btn {
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
             color: #ffffff;
@@ -255,7 +282,7 @@
         }
 
         .bio-box { display: flex; flex-direction: column; gap: 12px; }
-        .basics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+        .basics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
         .bio-row { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 11px 14px; min-height: 44px; box-sizing: border-box; }
         .bio-label { font-weight: 700; font-size: 0.96rem; color: var(--ink); display: block; margin-bottom: 4px; }
         .bio-space { min-height: 20px; user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -266,15 +293,15 @@
         .hobby-photography { background: #ffedd5; color: #9a3412; border: 1.5px solid #fb923c; }
         .hobby-nature { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
         .hobby-reading { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
-        .mini-meow-cat { height: 44px; width: auto; image-rendering: pixelated; cursor: pointer; }
+        .mini-meow-cat { height: 44px; width: auto; shape-rendering: crispEdges; cursor: pointer; }
 
         .fish-cat-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
         .fish-tray { display: flex; align-items: center; gap: 12px; }
-        .fish-sprite { width: 56px; height: 36px; image-rendering: pixelated; cursor: grab; touch-action: none; }
+        .fish-sprite { width: 56px; height: 36px; shape-rendering: crispEdges; cursor: grab; touch-action: none; }
         .fish-sprite.dragging { position: fixed; z-index: 120; cursor: grabbing; pointer-events: none; }
-        .new-cat-dropzone { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-card); padding: 8px 12px; min-width: 260px; justify-content: center; }
+        .new-cat-dropzone { display: flex; align-items: center; gap: 16px; border-radius: var(--radius-card); padding: 8px 12px; max-width: 100%; box-sizing: border-box; justify-content: center; }
         .new-cat-dropzone.over { outline: 2px dashed var(--accent-strong); background: color-mix(in srgb, var(--card-bg) 55%, transparent); }
-        .new-cat-sprite { height: 76px; width: auto; image-rendering: pixelated; cursor: pointer; }
+        .new-cat-sprite { height: 76px; width: auto; shape-rendering: crispEdges; cursor: pointer; }
         .new-cat-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
         .new-cat-status { font-size: 0.92rem; font-weight: 700; }
 
@@ -302,8 +329,8 @@
         .mini-chess-box.real-chess { width: 100%; max-width: 440px; margin-bottom: 0; display: flex; flex-direction: column; gap: 12px; }
         .mini-chess-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
         .mini-chess-status { font-size: 0.88rem; font-weight: 700; }
-        .real-chess-board { display: grid; grid-template-columns: repeat(8, 42px); grid-template-rows: repeat(8, 42px); width: 336px; height: 336px; border: 2px solid var(--accent); border-radius: 10px; overflow: hidden; align-self: center; }
-        .chess-cell { display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; color: #1e3a8a; width: 42px; height: 42px; font-size: 1.35rem; }
+        .real-chess-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; max-width: 336px; aspect-ratio: 1 / 1; border: 2px solid var(--accent); border-radius: 10px; overflow: hidden; align-self: center; }
+        .chess-cell { display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; color: #1e3a8a; font-size: clamp(1rem, 4vw, 1.35rem); }
         .chess-cell.light { background: #ffffff; }
         .chess-cell.dark { background: color-mix(in srgb, var(--border-soft) 45%, #ffffff); }
         .chess-cell.selected { outline: 3px solid var(--accent-strong); outline-offset: -3px; }
@@ -311,7 +338,7 @@
 
         .extra-square-box { display: flex; flex-direction: column; gap: 14px; }
         .extra-square-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .meow-row { display: flex; align-items: center; gap: 12px; }
+        .meow-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .surprise-btn { font-family: var(--font-main); font-size: 0.92rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
         .surprise-stage { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 14px; min-height: 76px; display: flex; flex-direction: column; gap: 8px; }
         .surprise-banner { font-weight: 700; font-size: 1rem; }
@@ -319,9 +346,9 @@
 
         .comments-box { display: flex; flex-direction: column; gap: 14px; }
         .comment-form { display: flex; flex-direction: column; gap: 10px; }
-        .comment-row-top { display: flex; gap: 10px; }
+        .comment-row-top { display: flex; gap: 10px; flex-wrap: wrap; }
         .comment-input, .comment-textarea { font-family: var(--font-main); font-size: 0.98rem; color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 14px; outline: none; box-sizing: border-box; }
-        .comment-input { flex: 1; }
+        .comment-input { flex: 1; min-width: 160px; }
         .comment-textarea { width: 100%; min-height: 68px; resize: vertical; }
         .comment-list { display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; user-select: text; }
         .comment-item { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 10px 14px; }
@@ -338,7 +365,7 @@
         .mp-disc-btn.active .mp-disc { animation: spin-slow 4s linear infinite; }
         .mp-disc-name { font-size: 0.78rem; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.2; }
         .mp-bar { display: flex; align-items: center; gap: 8px; background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; }
-        .mp-scrub { flex: 1; height: 6px; cursor: pointer; accent-color: var(--accent); }
+        .mp-scrub { flex: 1; min-width: 0; height: 6px; cursor: pointer; accent-color: var(--accent); }
         .mp-now { font-size: 0.82rem; font-weight: 700; }
     </style>
 </head>
@@ -362,21 +389,53 @@
                 </div>
             </div>
             <div class="showcase-stage">
-                <canvas id="sceneCanvas" class="scene-canvas" width="480" height="270"></canvas>
+                <div class="scene-photo-wrap" id="scenePhotoWrap">
+                    <img id="holidayPhoto" class="scene-photo" src="126583_2.jpg" alt="Oh, hey. Merry Christmas. I'm just... hanging out with the tree. It's pret">
+                    <button type="button" class="gift-box-hit" id="giftBoxHit" aria-label="Open gift box"></button>
+                </div>
                 <canvas id="lavenderCanvas" class="bouquet-canvas" width="960" height="600"></canvas>
-                <button type="button" class="gift-hotspot-hint" id="giftHintBtn">✦ tap the gift</button>
             </div>
         </section>
 
         <div class="interactive-area">
-            <div class="cat-row">
-                <canvas id="catDuoCanvas" class="cat-duo-canvas" width="72" height="56" onclick="petCat(event, 'duo')"></canvas>
-                <div class="cool-center">
-                    <button type="button" class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
-                    <span class="cool-count" id="coolCount">clicked 0 times</span>
-                </div>
-                <canvas id="catRagdollCanvas" class="cat-ragdoll-canvas" width="56" height="56" onclick="petCat(event, 'ragdoll')"></canvas>
+            <svg class="cat-sprite" onclick="petCat(event, 'duo')" viewBox="0 0 36 28" shape-rendering="crispEdges">
+                <path fill="#2d3748" d="M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z"/>
+                <path fill="#7c6f64" d="M8 5h1v1h4V5h1v13H7V7h1V5z"/>
+                <path fill="#a89984" d="M9 6h4v4H9V6zm0 6h4v5H9v-5z"/>
+                <path fill="#f6ad55" d="M11 6h3v3h-3V6zm-2 6h3v3H9v-3z"/>
+                <path fill="#7c6f64" d="M3 12h1v3h2v2H3v-5z"/>
+                <path fill="#1a202c" d="M9 7h2v1H9V7zm3 0h2v1h-2V7zm-2 2h3v1h-3V9z"/>
+
+                <path fill="#4a5568" d="M16 1h1v2h1v1h4V3h1V1h1v5h1v8h2v-2h2v1h1v5h-1v1H16V1z"/>
+                <path fill="#edf2f7" d="M17 4h1v1h4V4h1v14h-6V4z"/>
+                <path fill="#cbd5e0" d="M18 5h4v3h-4V5zm1 8h4v5h-4v-5z"/>
+                <path fill="#64748b" d="M24 13h4v4h-4v-4z"/>
+                <path fill="#1e3a8a" d="M18 6h2v1h-2V6zm3 0h2v1h-2V6zm-2 2h3v1h-3V8z"/>
+                <path fill="#3b82f6" d="M15 4h2v2h-2V4z"/>
+
+                <path class="eyelid" fill="#7c6f64" d="M9 7h5v1H9V7z"/>
+                <path class="eyelid" fill="#edf2f7" d="M18 6h5v1h-5V6z"/>
+            </svg>
+
+            <div class="cool-wrapper">
+                <button type="button" class="cool-btn" onclick="triggerConfetti()">cool! ✿</button>
+                <span class="cool-count" id="coolCount">clicked 0 times</span>
             </div>
+
+            <svg class="cat-sprite right" onclick="petCat(event, 'ragdoll')" viewBox="0 0 28 28" shape-rendering="crispEdges">
+                <path fill="#1e293b" d="M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z"/>
+                <path fill="#f1f5f9" d="M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z"/>
+                <path fill="#cbd5e1" d="M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z"/>
+                <path fill="#475569" d="M8 4h1v2H8V4zm9 0h1v2h-1V4zm-7 3h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z"/>
+                <path fill="#3b82f6" d="M10 8h2v1h-2V8zm4 0h2v1h-2V8z"/>
+                <path fill="#93c5fd" d="M10 8h1v1h-1V8zm4 0h1v1h-1V8z"/>
+                <path fill="#64748b" d="M21 14h4v6h-4v-6z"/>
+                <path fill="#94a3b8" d="M22 15h2v4h-2v-4z"/>
+                <path fill="#3b82f6" d="M11 12h4v2h-4v-2z"/>
+                <path fill="#93c5fd" d="M12 12h2v2h-2v-2z"/>
+
+                <path class="eyelid" fill="#f1f5f9" d="M10 8h6v1h-6V8z"/>
+            </svg>
         </div>
 
         <div class="vibe-bar">
@@ -578,216 +637,15 @@
             spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
         }
 
-        // Upscaled original cats (duo + ragdoll) with real blinking & subtle breathing/shift
-        const duoCanvas = document.getElementById('catDuoCanvas');
-        const ragCanvas = document.getElementById('catRagdollCanvas');
-        const dCtx = duoCanvas.getContext('2d');
-        const rCtx = ragCanvas.getContext('2d');
-        dCtx.imageSmoothingEnabled = false;
-        rCtx.imageSmoothingEnabled = false;
-
-        const DUO_PATHS = [
-            { fill: '#2d3748', d: 'M8 2h1v2h1v1h4V4h1V2h1v4h1v13H6v-2H3v-1H2v-4h1v-1h1v3h1v1h1V7h1V5h1V2z' },
-            { fill: '#7c6f64', d: 'M8 5h1v1h4V5h1v13H7V7h1V5z' },
-            { fill: '#a89984', d: 'M9 6h4v4H9V6zm0 6h4v5H9v-5z' },
-            { fill: '#f6ad55', d: 'M11 6h3v3h-3V6zm-2 6h3v3H9v-3z' },
-            { fill: '#7c6f64', d: 'M3 12h1v3h2v2H3v-5z' },
-            { fill: '#4a5568', d: 'M16 1h1v2h1v1h4V3h1V1h1v5h1v8h2v-2h2v1h1v5h-1v1H16V1z' },
-            { fill: '#edf2f7', d: 'M17 4h1v1h4V4h1v14h-6V4z' },
-            { fill: '#cbd5e0', d: 'M18 5h4v3h-4V5zm1 8h4v5h-4v-5z' },
-            { fill: '#64748b', d: 'M24 13h4v4h-4v-4z' },
-            { fill: '#3b82f6', d: 'M15 4h2v2h-2V4z' }
-        ];
-
-        const RAG_PATHS = [
-            { fill: '#1e293b', d: 'M7 3h2v1h1v1h6V4h1V3h2v4h1v5h1v6h2v-4h1v-2h3v2h1v6h-1v2h-4v2H6v-6h1v-6h1V7H7V3z' },
-            { fill: '#f1f5f9', d: 'M8 6h10v5h1v7h1v5H7v-5h1v-7h1V6z' },
-            { fill: '#cbd5e1', d: 'M9 12h8v5H9v-5zm-1 6h3v5H8v-5zm7 0h3v5h-3v-5z' },
-            { fill: '#475569', d: 'M8 4h1v2H8V4zm9 0h1v2h-1V4zm-7 3h6v4h-6V7zm-1 13h2v3H9v-3zm6 0h2v3h-2v-3z' },
-            { fill: '#64748b', d: 'M21 14h4v6h-4v-6z' },
-            { fill: '#94a3b8', d: 'M22 15h2v4h-2v-4z' },
-            { fill: '#3b82f6', d: 'M11 12h4v2h-4v-2z' },
-            { fill: '#93c5fd', d: 'M12 12h2v2h-2v-2z' }
-        ];
-
-        function drawSvgToPixelCanvas(ctx, scale, paths, blinkLeft, blinkRight, shiftX, shiftY, isRagdoll) {
-            ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-            ctx.save();
-            ctx.scale(scale, scale);
-            ctx.translate(shiftX, shiftY);
-            for (const p of paths) {
-                ctx.fillStyle = p.fill;
-                ctx.fill(new Path2D(p.d));
-            }
-            if (isRagdoll) {
-                ctx.fillStyle = blinkLeft ? '#475569' : '#3b82f6';
-                ctx.fillRect(10, blinkLeft ? 8.5 : 8, 2, blinkLeft ? 0.6 : 1);
-                ctx.fillStyle = blinkRight ? '#475569' : '#3b82f6';
-                ctx.fillRect(14, blinkRight ? 8.5 : 8, 2, blinkRight ? 0.6 : 1);
-                if (!blinkLeft) { ctx.fillStyle = '#93c5fd'; ctx.fillRect(10, 8, 1, 1); }
-                if (!blinkRight) { ctx.fillStyle = '#93c5fd'; ctx.fillRect(14, 8, 1, 1); }
-            } else {
-                ctx.fillStyle = blinkLeft ? '#2d3748' : '#1a202c';
-                ctx.fillRect(9, blinkLeft ? 7.5 : 7, 2, blinkLeft ? 0.6 : 1);
-                ctx.fillRect(12, blinkLeft ? 7.5 : 7, 2, blinkLeft ? 0.6 : 1);
-                ctx.fillStyle = blinkRight ? '#4a5568' : '#1e3a8a';
-                ctx.fillRect(18, blinkRight ? 6.5 : 6, 2, blinkRight ? 0.6 : 1);
-                ctx.fillRect(21, blinkRight ? 6.5 : 6, 2, blinkRight ? 0.6 : 1);
-            }
-            ctx.restore();
-        }
-
-        // Pixelated holiday showcase (480x270) with dithering & shaded girl matching 126583.jpg
-        const sceneCanvas = document.getElementById('sceneCanvas');
-        const sCtx = sceneCanvas.getContext('2d');
-        sCtx.imageSmoothingEnabled = false;
-
-        // Gift box bounds in 480x270 canvas (only clicking here opens gift)
-        const GIFT_BOX = { x: 356, y: 152, w: 94, h: 58 };
-
-        function pxRect(x, y, w, h, color) {
-            sCtx.fillStyle = color;
-            sCtx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
-        }
-
-        function drawDitherCircle(cx, cy, r, mainCol, edgeCol) {
-            for (let y = -r; y <= r; y += 2) {
-                for (let x = -r; x <= r; x += 2) {
-                    const d2 = x * x + y * y;
-                    if (d2 <= r * r) {
-                        const checker = ((x + y) & 2) === 0;
-                        pxRect(cx + x, cy + y, 2, 2, d2 > (r - 4) * (r - 4) ? edgeCol : (checker ? mainCol : edgeCol));
-                    }
-                }
-            }
-        }
-
-        function drawHolidayScene(now) {
-            const blink = !chillMode && (Math.floor(now / 520) % 2 === 0);
-            const eyeClosed = !chillMode && (now % 4600 > 4440);
-            const bob = chillMode ? 0 : Math.round(Math.sin(now * 0.0022));
-
-            // Room backdrop + dithered bokeh
-            pxRect(0, 0, 480, 270, '#0c1c17');
-            pxRect(0, 0, 480, 148, '#143326');
-            drawDitherCircle(72, 46, 20, '#9cb84f', '#284a36');
-            drawDitherCircle(344, 42, 24, '#b8cc5a', '#284a36');
-            drawDitherCircle(438, 62, 18, '#87a846', '#213d2d');
-            drawDitherCircle(268, 34, 14, '#a5c252', '#264733');
-
-            // Tree & garland edge
-            for (let y = 126; y < 192; y += 2) {
-                const span = Math.floor((y - 126) * 0.9) + 12;
-                pxRect(396 - span, y, span * 2, 2, (y % 4 === 0) ? '#1b4d37' : '#123828');
-            }
-            pxRect(298, 144, 182, 6, '#e2e8f0');
-            pxRect(298, 150, 182, 6, '#1e5631');
-
-            // Desk & notebook
-            pxRect(0, 186, 480, 38, '#4a233d');
-            pxRect(0, 186, 480, 6, '#f8d7ea');
-            pxRect(198, 198, 250, 26, '#e9c8dc');
-            pxRect(284, 206, 98, 5, '#4b8f86');
-
-            // Girl (shaded brown hair, warm red-orange dithered face, Santa hat, sweater, letter & pink flip phone)
-            const gy0 = 20 + bob;
-            // Hair back
-            pxRect(104, gy0 + 24, 114, 112, '#3a2016');
-            pxRect(96, gy0 + 52, 130, 88, '#26140d');
-            // Sweater
-            pxRect(74, gy0 + 132, 168, 86, '#7a8fd6');
-            pxRect(84, gy0 + 138, 148, 76, '#93a8eb');
-            for (let sy = gy0 + 144; sy < gy0 + 210; sy += 6) {
-                pxRect(102, sy, 18, 2, '#5e73ba');
-                pxRect(194, sy + 2, 20, 2, '#5e73ba');
-            }
-            // Face with warm shaded dithering
-            pxRect(128, gy0 + 66, 76, 68, '#d96b4d');
-            for (let fy = gy0 + 70; fy < gy0 + 130; fy += 2) {
-                for (let fx = gy0 ? 132 : 132; fx < 200; fx += 2) {
-                    const isCheek = (fx > 136 && fx < 158 && fy > gy0 + 96 && fy < gy0 + 116) ||
-                                    (fx > 176 && fx < 198 && fy > gy0 + 96 && fy < gy0 + 116);
-                    const isShadow = fy > gy0 + 116 || fx > 188;
-                    if (isShadow) pxRect(fx, fy, 2, 2, '#b54b37');
-                    else if (isCheek && ((fx + fy) & 2)) pxRect(fx, fy, 2, 2, '#c84a39');
-                    else if (((fx + fy) & 2) === 0) pxRect(fx, fy, 2, 2, '#e88263');
-                }
-            }
-            // Bangs
-            pxRect(108, gy0 + 48, 106, 26, '#3b2016');
-            pxRect(114, gy0 + 72, 22, 16, '#3b2016');
-            pxRect(142, gy0 + 72, 34, 10, '#3b2016');
-            pxRect(184, gy0 + 72, 20, 16, '#3b2016');
-            // Santa hat
-            pxRect(102, gy0 + 34, 118, 18, '#a3e635');
-            pxRect(102, gy0 + 46, 118, 6, '#4d7c0f');
-            pxRect(110, gy0 + 12, 98, 22, '#dc2626');
-            pxRect(128, gy0 + 2, 62, 12, '#991b1b');
-            pxRect(82, gy0 + 38, 24, 24, '#f8fafc');
-            pxRect(86, gy0 + 34, 16, 32, '#cbd5e1');
-            // Eyes & mouth
-            if (eyeClosed) {
-                pxRect(138, gy0 + 96, 18, 4, '#1b111a');
-                pxRect(178, gy0 + 96, 18, 4, '#1b111a');
-            } else {
-                pxRect(138, gy0 + 88, 18, 20, '#1a1119');
-                pxRect(178, gy0 + 88, 18, 20, '#1a1119');
-                pxRect(142, gy0 + 90, 5, 5, '#ffffff');
-                pxRect(182, gy0 + 90, 5, 5, '#ffffff');
-            }
-            pxRect(160, gy0 + 120, 14, 4, '#8f3226');
-            // Envelope & pink flip phone
-            pxRect(122, gy0 + 136, 94, 58, '#e2e8f0');
-            pxRect(126, gy0 + 140, 86, 50, '#f8fafc');
-            pxRect(210, gy0 + 102, 34, 62, '#db2777');
-            pxRect(214, gy0 + 106, 26, 54, '#f472b6');
-            pxRect(218, gy0 + 112, 18, 20, '#4ade80');
-            pxRect(236, gy0 + 88, 6, 14, '#831843');
-            // Hands
-            pxRect(114, gy0 + 158, 28, 26, '#d96b4d');
-            pxRect(198, gy0 + 140, 28, 26, '#d96b4d');
-
-            // Highlighted gift box (separated cleanly on the right, ONLY clickable region)
-            const { x: gx, y: gy, w: gw, h: gh } = GIFT_BOX;
-            pxRect(gx - 3, gy - 3, gw + 6, gh + 6, blink ? '#fef08a' : '#d97706');
-            pxRect(gx, gy, gw, gh, '#1f8a3b');
-            pxRect(gx + gw / 2 - 6, gy, 12, gh, '#dc2626');
-            pxRect(gx, gy + gh / 2 - 5, gw, 10, '#dc2626');
-            // Striped bow
-            pxRect(gx + gw / 2 - 22, gy - 12, 18, 12, '#dc2626');
-            pxRect(gx + gw / 2 + 4, gy - 12, 18, 12, '#dc2626');
-            pxRect(gx + gw / 2 - 20, gy - 9, 14, 3, '#4ade80');
-            pxRect(gx + gw / 2 + 6, gy - 9, 14, 3, '#4ade80');
-
-            // Exact original dialogue box
-            pxRect(0, 220, 480, 50, '#05050a');
-            pxRect(0, 220, 480, 4, '#cbd5e1');
-            sCtx.fillStyle = '#f8fafc';
-            sCtx.font = 'bold 16px "Courier Prime", monospace';
-            sCtx.fillText("Oh, hey. Merry Christmas. I'm just... hanging", 14, 242);
-            sCtx.fillText("out with the tree. It's pret", 14, 262);
-        }
-
-        // Only open gift when clicking the gift box region or button/hint
-        sceneCanvas.addEventListener('click', (e) => {
-            const rect = sceneCanvas.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * sceneCanvas.width;
-            const y = ((e.clientY - rect.top) / rect.height) * sceneCanvas.height;
-            if (x >= GIFT_BOX.x - 8 && x <= GIFT_BOX.x + GIFT_BOX.w + 8 &&
-                y >= GIFT_BOX.y - 16 && y <= GIFT_BOX.y + GIFT_BOX.h + 8) {
-                setGiftOpen(true);
-            }
-        });
-        document.getElementById('giftHintBtn').onclick = () => setGiftOpen(true);
-
-        // Lavender bouquet
+        // Gift-only trigger (never opens on girl or empty scene taps)
         const bouquetCanvas = document.getElementById('lavenderCanvas');
         const bCtx = bouquetCanvas.getContext('2d');
         const topShowcase = document.getElementById('topShowcase');
         const giftToggleBtn = document.getElementById('giftToggleBtn');
         const bouquetToggle = document.getElementById('bouquetToggle');
+        const giftBoxHit = document.getElementById('giftBoxHit');
         let giftOpen = false, bouquetPaused = false, bouquetBaked = false;
-        let stemsData = [], motes = [], stemLayerCanvas;
+        let stemsData = [], motes = [], stemLayerCanvas, bouquetRafId = null;
 
         function bakeLavenderBouquet() {
             if (bouquetBaked) return;
@@ -833,6 +691,7 @@
                 bCtx.fillStyle = `rgba(243, 232, 255, ${0.35 + 0.45 * Math.sin(now * 0.003 + m.phase)})`;
                 bCtx.beginPath(); bCtx.arc(m.x + Math.sin(now * 0.0015 + m.phase) * 10, m.y, m.r, 0, Math.PI * 2); bCtx.fill();
             }
+            if (giftOpen && !bouquetPaused) bouquetRafId = requestAnimationFrame(drawLavenderBouquet);
         }
 
         function setGiftOpen(open) {
@@ -840,27 +699,16 @@
             topShowcase.classList.toggle('open', open);
             giftToggleBtn.textContent = open ? 'close gift' : 'open gift';
             bouquetToggle.style.display = open ? 'inline-block' : 'none';
-            if (open) { bouquetPaused = false; bouquetToggle.textContent = 'pause'; bakeLavenderBouquet(); }
+            if (bouquetRafId) { cancelAnimationFrame(bouquetRafId); bouquetRafId = null; }
+            if (open) { bouquetPaused = false; bouquetToggle.textContent = 'pause'; bouquetRafId = requestAnimationFrame(drawLavenderBouquet); }
         }
+        giftBoxHit.onclick = () => setGiftOpen(true);
         giftToggleBtn.onclick = () => setGiftOpen(!giftOpen);
-        bouquetToggle.onclick = () => { bouquetPaused = !bouquetPaused; bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause'; };
-
-        function mainLoop(now) {
-            if (!giftOpen) drawHolidayScene(now);
-            else if (!bouquetPaused) drawLavenderBouquet(now);
-
-            const duoBlink = !chillMode && (now % 3800 > 3620);
-            const ragBlink = !chillMode && ((now + 1300) % 4400 > 4220);
-            const duoShiftY = chillMode ? 0 : Math.sin(now * 0.0028) * 1.4;
-            const duoShiftX = chillMode ? 0 : Math.sin(now * 0.0012) * 1.2;
-            const ragShiftY = chillMode ? 0 : Math.cos(now * 0.0025) * 1.4;
-
-            drawSvgToPixelCanvas(dCtx, 2.2, DUO_PATHS, duoBlink, duoBlink, duoShiftX, duoShiftY, false);
-            drawSvgToPixelCanvas(rCtx, 2.0, RAG_PATHS, ragBlink, ragBlink, 0, ragShiftY, true);
-
-            requestAnimationFrame(mainLoop);
-        }
-        requestAnimationFrame(mainLoop);
+        bouquetToggle.onclick = () => {
+            bouquetPaused = !bouquetPaused;
+            bouquetToggle.textContent = bouquetPaused ? 'resume' : 'pause';
+            if (!bouquetPaused && giftOpen) bouquetRafId = requestAnimationFrame(drawLavenderBouquet);
+        };
 
         // Fish + New Cat
         const catStyles = [
@@ -1013,7 +861,7 @@
         mpAudio.ontimeupdate = () => { if (!isSeeking && mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
         mpScrub.onpointerdown = () => { isSeeking = true; };
         mpScrub.oninput = () => { if (mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); };
-        const endSeek = () => { if (!isSeeking) return; if (mpAudio.duration) mpAudio.currentTime = (Number(mpScrub.value) / 1000) * mpAudio.duration; isSeeking = false; };
+        const endSeek = () => { if (!isSeeking) return; if (mpAudio.duration) mpScrub.value = Math.round((mpAudio.currentTime / mpAudio.duration) * 1000); isSeeking = false; };
         mpScrub.onpointerup = endSeek; mpScrub.onchange = endSeek; mpAudio.onended = () => selectMp(mpIdx + 1, true);
         selectMp(0, false);
     </script>
