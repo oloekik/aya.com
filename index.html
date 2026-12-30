@@ -99,7 +99,8 @@
         body.chill .flower-icon,
         body.chill .mp-disc-btn.active .mp-disc,
         body.chill .cat-sprite,
-        body.chill .eyelid { animation-play-state: paused !important; }
+        body.chill .eyelid,
+        body.chill .nick-amazing-glow { animation-play-state: paused !important; }
         @keyframes spin-slow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         .main-container {
@@ -326,6 +327,21 @@
         .bio-space { min-height: 20px; user-select: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
         .nick-zombie { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
         .nick-avastar { background: #dbeafe; color: #1e3a8a; border: 1.5px solid #60a5fa; border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
+        .nick-amazing-glow {
+            background: #fef9c3;
+            color: #854d0e;
+            border: 1.5px solid #fde047;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.7), 0 0 20px rgba(245, 158, 11, 0.45);
+            animation: amazing-pulse 2.4s ease-in-out infinite;
+        }
+        @keyframes amazing-pulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(250, 204, 21, 0.6), 0 0 16px rgba(245, 158, 11, 0.35); }
+            50% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.95), 0 0 26px rgba(245, 158, 11, 0.65); }
+        }
         .hobby-chip { border-radius: 999px; padding: 2px 10px; font-size: 0.86rem; font-weight: 700; }
         .hobby-drawing { background: #fae8ff; color: #86198f; border: 1.5px solid #e879f9; }
         .hobby-photography { background: #ffedd5; color: #9a3412; border: 1.5px solid #fb923c; }
@@ -456,14 +472,14 @@
         <div class="bio-box">
             <div class="basics-grid">
                 <div class="bio-row"><span class="bio-label">✿ name:</span><div class="bio-space">Aya</div></div>
-                <div class="bio-row"><span class="bio-label">✿ nickname:</span><div class="bio-space"><span class="nick-zombie">zombie</span><span class="nick-avastar">ava★</span></div></div>
+                <div class="bio-row"><span class="bio-label">✿ nickname:</span><div class="bio-space"><span class="nick-zombie">zombie</span><span class="nick-avastar">ava★</span><span class="nick-amazing-glow">amazing</span></div></div>
                 <div class="bio-row"><span class="bio-label">✿ age / bday:</span><div class="bio-space">19</div></div>
                 <div class="bio-row"><span class="bio-label">✿ height:</span><div class="bio-space">163</div></div>
                 <div class="bio-row"><span class="bio-label">✿ weight:</span><div class="bio-space">62 kg</div></div>
                 <div class="bio-row"><span class="bio-label">✿ fav color:</span><div class="bio-space">blue</div></div>
                 <div class="bio-row"><span class="bio-label">✿ mbti / zodiac:</span><div class="bio-space"></div></div>
             </div>
-            <div class="bio-row"><span class="bio-label">✿ about aya:</span><div class="bio-space"></div></div>
+            <div class="bio-row"><span class="bio-label">✿ about aya:</span><div class="bio-space">amazing woman</div></div>
             <div class="bio-row"><span class="bio-label">✿ occupation:</span><div class="bio-space">student</div></div>
             <div class="bio-row"><span class="bio-label">✿ hobbies:</span><div class="bio-space"><span class="hobby-chip hobby-drawing">drawing</span><span class="hobby-chip hobby-photography">photography</span><span class="hobby-chip hobby-nature">nature lover</span><span class="hobby-chip hobby-reading">reading books</span></div></div>
             <div class="bio-row">
