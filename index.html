@@ -207,23 +207,24 @@
             display: none;
             flex-direction: column;
             gap: 10px;
+            padding: 10px;
         }
         .top-showcase.open .scene-photo-wrap { display: none; }
         .top-showcase.open .gift-panel { display: flex; }
         .flower-tabs {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
         .flower-tab {
             font-family: var(--font-main);
-            font-size: 0.84rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: #ede9fe;
             background: rgba(109, 40, 217, 0.35);
             border: 1px solid rgba(196, 181, 253, 0.55);
             border-radius: 999px;
-            padding: 5px 13px;
+            padding: 4px 10px;
             cursor: pointer;
         }
         .flower-tab.active {
@@ -257,20 +258,18 @@
 
         .interactive-area {
             display: flex;
+            flex-wrap: nowrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-            padding: 20px 24px;
+            gap: 10px;
+            padding: 18px 18px;
             background-image: radial-gradient(color-mix(in srgb, var(--accent) 26%, transparent) 1.5px, transparent 1.5px);
             background-size: 18px 18px;
         }
-        @media (max-width: 600px) {
-            .interactive-area { flex-wrap: wrap; justify-content: center; padding: 16px 12px; }
-            .cat-sprite { height: 84px; }
-        }
         .cat-sprite {
-            height: 108px;
+            height: 102px;
             width: auto;
+            flex: 0 0 auto;
             shape-rendering: crispEdges;
             cursor: pointer;
             filter: drop-shadow(0 5px 9px color-mix(in srgb, var(--accent) 28%, rgba(0, 0, 0, 0.25)));
@@ -279,6 +278,12 @@
         }
         .cat-sprite:hover { transform: scale(1.06) translateY(-3px); }
         .cat-sprite.right { animation-delay: 1.1s; }
+        @media (max-width: 600px) {
+            .interactive-area { padding: 14px 10px; gap: 6px; }
+            .cat-sprite { height: 74px; }
+            .cool-btn { padding: 10px 18px; font-size: 1rem; }
+            .cool-count { font-size: 0.78rem; padding: 3px 9px; }
+        }
         @keyframes cat-breathe {
             0%, 100% { transform: translate(0px, 0px); }
             50% { transform: translate(2px, -3px); }
@@ -294,19 +299,20 @@
             94%, 97% { transform: scaleY(1); opacity: 1; }
         }
 
-        .cool-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .cool-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; }
         .cool-btn {
             background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
             color: #ffffff;
             border: 2px solid var(--border-soft);
-            padding: 12px 34px;
+            padding: 12px 30px;
             font-family: var(--font-main);
             font-size: 1.2rem;
             font-weight: 700;
             border-radius: 30px;
             cursor: pointer;
+            white-space: nowrap;
         }
-        .cool-count { font-size: 0.9rem; font-weight: 700; background: var(--card-bg); border: 1.5px solid var(--border-soft); padding: 4px 12px; border-radius: 20px; }
+        .cool-count { font-size: 0.9rem; font-weight: 700; background: var(--card-bg); border: 1.5px solid var(--border-soft); padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
 
         .meow-pop {
             position: fixed;
@@ -386,9 +392,33 @@
         .extra-square-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
         .meow-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .surprise-btn { font-family: var(--font-main); font-size: 0.92rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%); border: 1.5px solid var(--border-soft); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-        .surprise-stage { background: var(--card-bg); border: 1.5px solid var(--border-soft); border-radius: var(--radius-card); padding: 14px; min-height: 76px; display: flex; flex-direction: column; gap: 8px; }
-        .surprise-banner { font-weight: 700; font-size: 1rem; }
-        .surprise-quote { font-size: 0.9rem; opacity: 0.92; line-height: 1.4; }
+        .surprise-stage {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            padding: 14px;
+            min-height: 92px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .surprise-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+        .surprise-banner { font-weight: 700; font-size: 1.03rem; }
+        .surprise-quote { font-size: 0.92rem; opacity: 0.95; line-height: 1.45; }
+        .surprise-stamps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+        .surprise-stamp { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--surface-bg); border: 1px solid var(--border-soft); }
+        .sparkle-burst {
+            position: absolute;
+            pointer-events: none;
+            font-size: 0.95rem;
+            animation: burst-float 0.9s ease-out forwards;
+        }
+        @keyframes burst-float {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+            100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -36px)) scale(1.3); }
+        }
 
         .comments-box { display: flex; flex-direction: column; gap: 14px; }
         .comment-form { display: flex; flex-direction: column; gap: 10px; }
@@ -438,10 +468,10 @@
             </div>
             <div class="showcase-stage">
                 <div class="scene-photo-wrap" id="scenePhotoWrap">
-                    <img id="holidayPhoto" class="scene-photo" src="126583_2.jpg" alt="Oh, hey. Merry Christmas. I'm just... hanging out with the tree. It's pret">
+                    <img id="holidayPhoto" class="scene-photo" src="126602.jpg" alt="Oh, hey. Merry Christmas. I'm just... hanging out with the tree. It's pret">
                     <div class="photo-fallback">
-                        <strong>126583_2.jpg not found yet</strong>
-                        <span>Put <code>126583_2.jpg</code> right next to <code>index.html</code> (exact case) and redeploy.</span>
+                        <strong>126602.jpg not found yet</strong>
+                        <span>Put <code>126602.jpg</code> right next to <code>index.html</code> (exact case) and redeploy.</span>
                     </div>
                     <button type="button" class="gift-box-hit" id="giftBoxHit" aria-label="Open gift box"></button>
                 </div>
@@ -616,8 +646,13 @@
                 <button type="button" class="surprise-btn" onclick="triggerSurprise(event)">✦ open surprise ✦</button>
             </div>
             <div id="surpriseStage" class="surprise-stage">
-                <div class="surprise-banner">✿ hidden starlight &amp; case-file vault</div>
-                <div class="surprise-quote">press "open surprise" for a secret note, chime, and cosmic burst~</div>
+                <div class="surprise-meta">
+                    <span id="surpriseStreak">streak: 0</span>
+                    <span id="surpriseVaultCount">stamps: 0 / 6</span>
+                </div>
+                <div class="surprise-banner">✿ midnight vault — crack open a drop</div>
+                <div class="surprise-quote">each pull plays a chord, shoots sparkles, and unlocks a collectible stamp.</div>
+                <div class="surprise-stamps" id="surpriseStamps"></div>
             </div>
         </div>
 
@@ -692,18 +727,25 @@
             spawnPopupAt(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
         }
 
-        // Photo fallback if 126583_2.jpg is missing or still uploading
+        // Photo fallback for 126602.jpg
         const holidayPhoto = document.getElementById('holidayPhoto');
         const scenePhotoWrap = document.getElementById('scenePhotoWrap');
         holidayPhoto.addEventListener('error', () => scenePhotoWrap.classList.add('missing'));
         holidayPhoto.addEventListener('load', () => scenePhotoWrap.classList.remove('missing'));
 
-        // Separate shiny, flowing flower slides inside the gift (lavender first)
+        // 11 separate flower designs inside the gift (lavender first)
         const FLOWER_SLIDES = [
-            { id: 'lavender', label: 'lavender', bg0: '#25154a', bg1: '#070510', stem: 'rgba(110, 156, 134, 0.72)', hueBase: 262, hueSpan: 34, ribbon: '#7c3aed', glow: 'rgba(196, 181, 253, 0.45)', style: 'lavender' },
-            { id: 'sakura', label: 'sakura', bg0: '#461534', bg1: '#0c0510', stem: 'rgba(134, 168, 122, 0.68)', hueBase: 332, hueSpan: 28, ribbon: '#db2777', glow: 'rgba(251, 207, 232, 0.45)', style: 'blossom' },
-            { id: 'bluebell', label: 'bluebell', bg0: '#10294a', bg1: '#050b16', stem: 'rgba(92, 168, 146, 0.68)', hueBase: 204, hueSpan: 26, ribbon: '#0284c7', glow: 'rgba(186, 230, 253, 0.45)', style: 'bell' },
-            { id: 'marigold', label: 'sunflower', bg0: '#472909', bg1: '#0e0904', stem: 'rgba(118, 154, 72, 0.7)', hueBase: 40, hueSpan: 20, ribbon: '#d97706', glow: 'rgba(254, 240, 138, 0.45)', style: 'sun' }
+            { id: 'lavender', label: 'lavender', bg0: '#25154a', bg1: '#070510', stem: '#5d8a72', petal: '#a78bfa', alt: '#c4b5fd', center: '#ede9fe', ribbon: '#7c3aed', glow: 'rgba(196,181,253,0.42)' },
+            { id: 'rose', label: 'rose', bg0: '#4c0d22', bg1: '#120308', stem: '#2f7a4e', petal: '#fb7185', alt: '#e11d48', center: '#ffe4e6', ribbon: '#be123c', glow: 'rgba(251,113,133,0.42)' },
+            { id: 'tulip', label: 'tulip', bg0: '#4a1936', bg1: '#11050d', stem: '#3d8b5a', petal: '#f472b6', alt: '#ec4899', center: '#fef08a', ribbon: '#db2777', glow: 'rgba(244,114,182,0.42)' },
+            { id: 'sakura', label: 'sakura', bg0: '#4a183b', bg1: '#0d0510', stem: '#7c9a72', petal: '#fbcfe8', alt: '#f9a8d4', center: '#be185d', ribbon: '#ec4899', glow: 'rgba(251,207,232,0.45)' },
+            { id: 'bluebell', label: 'bluebell', bg0: '#0f2b4d', bg1: '#050b16', stem: '#4d8c78', petal: '#38bdf8', alt: '#60a5fa', center: '#e0f2fe', ribbon: '#0284c7', glow: 'rgba(125,211,252,0.42)' },
+            { id: 'sunflower', label: 'sunflower', bg0: '#4a2c08', bg1: '#0e0904', stem: '#5b8a36', petal: '#facc15', alt: '#f59e0b', center: '#451a03', ribbon: '#d97706', glow: 'rgba(254,240,138,0.44)' },
+            { id: 'lily', label: 'lily', bg0: '#2e164d', bg1: '#090512', stem: '#4b8a64', petal: '#f5d0fe', alt: '#e879f9', center: '#facc15', ribbon: '#a21caf', glow: 'rgba(240,171,252,0.42)' },
+            { id: 'iris', label: 'iris', bg0: '#1c1852', bg1: '#060614', stem: '#4d7c6f', petal: '#818cf8', alt: '#4f46e5', center: '#fde047', ribbon: '#4338ca', glow: 'rgba(165,180,252,0.42)' },
+            { id: 'peony', label: 'peony', bg0: '#4f162c', bg1: '#12040a', stem: '#487a58', petal: '#fda4af', alt: '#f43f5e', center: '#fff1f2', ribbon: '#e11d48', glow: 'rgba(253,164,175,0.42)' },
+            { id: 'cosmos', label: 'cosmos', bg0: '#3f154c', bg1: '#0c0412', stem: '#538a67', petal: '#e879f9', alt: '#c084fc', center: '#fef08a', ribbon: '#9333ea', glow: 'rgba(232,121,249,0.42)' },
+            { id: 'camellia', label: 'camellia', bg0: '#47121b', bg1: '#0e0306', stem: '#2c6e49', petal: '#ff8fab', alt: '#fb6f92', center: '#fff0f3', ribbon: '#c9184a', glow: 'rgba(255,143,171,0.42)' }
         ];
 
         const bouquetCanvas = document.getElementById('lavenderCanvas');
@@ -728,73 +770,103 @@
             const s = bgCanvas.getContext('2d');
 
             const bg = s.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, w * 0.68);
-            bg.addColorStop(0, spec.bg0);
-            bg.addColorStop(1, spec.bg1);
-            s.fillStyle = bg;
-            s.fillRect(0, 0, w, h);
+            bg.addColorStop(0, spec.bg0); bg.addColorStop(1, spec.bg1);
+            s.fillStyle = bg; s.fillRect(0, 0, w, h);
 
+            // Stems & leaves
             const stems = [];
-            for (let i = 0; i < 46; i++) {
-                const t = i / 45;
-                const spread = (t - 0.5) * 410;
-                const tipX = w * 0.5 + spread + Math.sin(i * 2.3) * 24;
-                const tipY = 92 + Math.abs(t - 0.5) * 130 + (i % 5) * 12;
-                const ctrlX = w * 0.5 + spread * 0.55;
-                const ctrlY = 315;
-                const depth = 0.45 + 0.55 * Math.cos((t - 0.5) * Math.PI);
+            const count = spec.id === 'lavender' ? 38 : 13;
+            for (let i = 0; i < count; i++) {
+                const t = count === 1 ? 0.5 : i / (count - 1);
+                const spread = (t - 0.5) * 420;
+                const tipX = w * 0.5 + spread + Math.sin(i * 2.1) * 18;
+                const tipY = 120 + Math.abs(t - 0.5) * 115 + (i % 3) * 16;
+                const ctrlX = w * 0.5 + spread * 0.55, ctrlY = 340;
+                const depth = 0.55 + 0.45 * Math.cos((t - 0.5) * Math.PI);
 
                 s.strokeStyle = spec.stem;
-                s.lineWidth = 2.2 + depth * 2.1;
+                s.lineWidth = spec.id === 'lavender' ? 2.4 : 4.2;
                 s.beginPath();
-                s.moveTo(w * 0.5, 555);
+                s.moveTo(w * 0.5, 560);
                 s.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
                 s.stroke();
-
-                const florets = [];
-                if (spec.style === 'lavender') {
-                    for (let f = 0; f < 13; f++) {
-                        const along = f / 12;
-                        florets.push({
-                            fx: tipX + (ctrlX - tipX) * along * 0.36,
-                            fy: tipY + along * 82,
-                            r: (1 - along * 0.45) * (5.2 + depth * 4.2),
-                            color: `hsl(${spec.hueBase + (i * 5 + f * 3) % spec.hueSpan}, 80%, ${48 + (1 - along) * 32}%)`,
-                            kind: 'orb'
-                        });
-                    }
-                } else {
-                    const count = spec.style === 'sun' ? 10 : 6;
-                    for (let f = 0; f < count; f++) {
-                        const angle = (f / count) * Math.PI * 2;
-                        const dist = spec.style === 'sun' ? 15 : 12;
-                        florets.push({
-                            fx: tipX + Math.cos(angle) * dist,
-                            fy: tipY + Math.sin(angle) * dist,
-                            r: 6 + depth * 4.5,
-                            color: `hsl(${spec.hueBase + (i * 4 + f * 5) % spec.hueSpan}, 84%, ${56 + (f % 3) * 10}%)`,
-                            kind: 'petal'
-                        });
-                    }
-                    florets.push({ fx: tipX, fy: tipY, r: 7 + depth * 3, color: '#fef08a', kind: 'center' });
-                }
-                stems.push({ depth, florets, phase: i * 0.37, tipX, tipY });
+                stems.push({ tipX, tipY, depth, phase: i * 0.55 });
             }
 
+            // Ribbon wrap
             s.fillStyle = spec.ribbon;
             s.beginPath();
-            s.roundRect(w * 0.5 - 66, 428, 132, 34, 14);
+            s.roundRect(w * 0.5 - 74, 442, 148, 36, 14);
             s.fill();
 
-            const motes = Array.from({ length: 42 }, (_, i) => ({
-                x: (i * 97) % w,
-                y: (i * 71) % h,
-                r: 1.6 + (i % 3) * 1.6,
-                vy: 0.38 + (i % 4) * 0.2,
-                phase: i * 0.62
+            const motes = Array.from({ length: 44 }, (_, i) => ({
+                x: (i * 97) % w, y: (i * 71) % h, r: 1.5 + (i % 3) * 1.5, vy: 0.36 + (i % 4) * 0.2, phase: i * 0.62
             }));
             const baked = { bgCanvas, stems, motes, spec };
             slideCache.set(idx, baked);
             return baked;
+        }
+
+        function drawSingleFlower(ctx, id, spec, x, y, scale, sway) {
+            ctx.save();
+            ctx.translate(x + sway, y);
+            ctx.scale(scale, scale);
+
+            if (id === 'lavender') {
+                for (let k = 0; k < 9; k++) {
+                    const yy = -k * 9;
+                    const r = 10 - k * 0.65;
+                    ctx.fillStyle = k % 2 === 0 ? spec.petal : spec.alt;
+                    ctx.beginPath(); ctx.ellipse(-7, yy, r * 0.75, r * 0.55, -0.3, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.ellipse(7, yy, r * 0.75, r * 0.55, 0.3, 0, Math.PI * 2); ctx.fill();
+                }
+            } else if (id === 'rose' || id === 'camellia' || id === 'peony') {
+                const rings = id === 'peony' ? 3 : 2;
+                for (let ring = rings; ring >= 1; ring--) {
+                    const petals = ring * 6;
+                    for (let p = 0; p < petals; p++) {
+                        const a = (p / petals) * Math.PI * 2 + ring * 0.4;
+                        ctx.save();
+                        ctx.rotate(a);
+                        ctx.fillStyle = ring === 1 ? spec.center : (p % 2 === 0 ? spec.petal : spec.alt);
+                        ctx.beginPath();
+                        ctx.ellipse(0, -ring * 8.5, 11, 15, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+            } else if (id === 'tulip') {
+                ctx.fillStyle = spec.alt;
+                ctx.beginPath(); ctx.moveTo(-22, 10); ctx.quadraticCurveTo(-28, -28, 0, -34); ctx.quadraticCurveTo(28, -28, 22, 10); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = spec.petal;
+                ctx.beginPath(); ctx.moveTo(-14, 12); ctx.quadraticCurveTo(-12, -32, 0, -38); ctx.quadraticCurveTo(12, -32, 14, 12); ctx.closePath(); ctx.fill();
+            } else if (id === 'sunflower') {
+                for (let p = 0; p < 16; p++) {
+                    ctx.save(); ctx.rotate((p / 16) * Math.PI * 2);
+                    ctx.fillStyle = p % 2 === 0 ? spec.petal : spec.alt;
+                    ctx.beginPath(); ctx.ellipse(0, -24, 6.5, 15, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = spec.center; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+            } else if (id === 'lily' || id === 'iris') {
+                for (let p = 0; p < 6; p++) {
+                    ctx.save(); ctx.rotate((p / 6) * Math.PI * 2);
+                    ctx.fillStyle = p % 2 === 0 ? spec.petal : spec.alt;
+                    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-15, -22, 0, -36); ctx.quadraticCurveTo(15, -22, 0, 0); ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = spec.center; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+            } else {
+                // sakura / bluebell / cosmos star-bell blooms
+                for (let p = 0; p < 5; p++) {
+                    ctx.save(); ctx.rotate((p / 5) * Math.PI * 2);
+                    ctx.fillStyle = id === 'bluebell' ? spec.alt : spec.petal;
+                    ctx.beginPath(); ctx.ellipse(0, -17, 10, 14, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+                ctx.fillStyle = spec.center; ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
         }
 
         function drawFlowerSlide(now) {
@@ -803,7 +875,6 @@
             bCtx.clearRect(0, 0, w, h);
             bCtx.drawImage(bgCanvas, 0, 0);
 
-            // Flowing shimmer ribbon overlay
             if (!chillMode) {
                 const sweep = ((now * 0.00022) % 1.4) - 0.2;
                 const grad = bCtx.createLinearGradient(w * (sweep - 0.25), 0, w * (sweep + 0.25), h);
@@ -816,20 +887,13 @@
 
             for (const st of stems) {
                 const sway = chillMode ? 0 : Math.sin(now * 0.0019 + st.phase) * (5 + st.depth * 8);
-                for (const fl of st.florets) {
-                    bCtx.fillStyle = fl.color;
-                    bCtx.beginPath();
-                    bCtx.arc(fl.fx + sway, fl.fy, fl.r, 0, Math.PI * 2);
-                    bCtx.fill();
-                }
+                drawSingleFlower(bCtx, spec.id, spec, st.tipX, st.tipY, 0.72 + st.depth * 0.35, sway);
             }
             for (const m of motes) {
                 if (!chillMode && !bouquetPaused) { m.y -= m.vy; if (m.y < -12) m.y = h + 12; }
                 const alpha = 0.32 + 0.52 * Math.abs(Math.sin(now * 0.0032 + m.phase));
                 bCtx.fillStyle = `rgba(255, 250, 235, ${alpha.toFixed(3)})`;
-                bCtx.beginPath();
-                bCtx.arc(m.x + Math.sin(now * 0.0016 + m.phase) * 12, m.y, m.r, 0, Math.PI * 2);
-                bCtx.fill();
+                bCtx.beginPath(); bCtx.arc(m.x + Math.sin(now * 0.0016 + m.phase) * 12, m.y, m.r, 0, Math.PI * 2); bCtx.fill();
             }
             if (giftOpen && !bouquetPaused) bouquetRafId = requestAnimationFrame(drawFlowerSlide);
         }
@@ -860,8 +924,7 @@
             bouquetToggle.style.display = showNav;
             if (bouquetRafId) { cancelAnimationFrame(bouquetRafId); bouquetRafId = null; }
             if (open) {
-                bouquetPaused = false;
-                bouquetToggle.textContent = 'pause';
+                bouquetPaused = false; bouquetToggle.textContent = 'pause';
                 selectFlowerSlide(activeFlowerIdx);
                 bouquetRafId = requestAnimationFrame(drawFlowerSlide);
             }
@@ -995,16 +1058,69 @@
         function resetRealChess() { realGrid = initRealChess(); realSelected = null; realTurn = 'w'; realOver = false; realStatusEl.textContent = '✿ 8×8 chess: your turn (white)'; renderRealChess(); }
         resetRealChess();
 
-        // Surprise
-        const surprises = [{ title: '✦ Case File #019: Midnight Observation ✦', note: 'Even Patrick Jane would admit: blue + cats + butterflies is an undefeated combo.' }, { title: '✦ Secret Starlight Blessing ✦', note: 'A tiny constellation just lit up for Aya—plus 10 bonus cool points in spirit!' }, { title: '✦ Cat Council Decree ✦', note: 'All cats officially declare this page 100% certified cozy.' }];
-        let surpriseIdx = 0;
+        // Upgraded Surprise Vault
+        const surprises = [
+            { id: 'tea', tag: '🫖 Tea Clue', title: 'Case File #019: Cold Cup', note: 'Jane left his mug on the desk again—blue ink, zero regrets.' },
+            { id: 'star', tag: '✦ Nova', title: 'Orbit Ping', note: 'A comet brushed past the New Year tab and dropped +25 aura.' },
+            { id: 'cat', tag: '🐱 Council', title: 'Executive Purr', note: 'The ragdoll voted yes. The duo blinked twice. Motion passed.' },
+            { id: 'film', tag: '🎞 35mm', title: 'Roll #04', note: 'Light leak in the corner, sharp focus on the quietest frame.' },
+            { id: 'rain', tag: '☔ Static', title: '2:14 AM Radio', note: 'Rain on glass + one clean synth loop until morning.' },
+            { id: 'crown', tag: '♛ Vault', title: 'Full Deck Stamp', note: 'Every hidden card in this box is now officially logged.' }
+        ];
+        let surpriseIdx = 0, surpriseStreak = 0;
+        const unlockedStamps = new Set();
+
+        function renderSurpriseStamps() {
+            document.getElementById('surpriseStreak').textContent = `streak: ${surpriseStreak}`;
+            document.getElementById('surpriseVaultCount').textContent = `stamps: ${unlockedStamps.size} / ${surprises.length}`;
+            document.getElementById('surpriseStamps').innerHTML = surprises
+                .filter(s => unlockedStamps.has(s.id))
+                .map(s => `<span class="surprise-stamp">${escapeHTML(s.tag)}</span>`)
+                .join('');
+        }
+
         function triggerSurprise(e) {
             const item = surprises[surpriseIdx++ % surprises.length];
-            document.getElementById('surpriseStage').innerHTML = `<div class="surprise-banner">${escapeHTML(item.title)}</div><div class="surprise-quote">${escapeHTML(item.note)}</div>`;
-            try { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) { const ctx = new Ctx(); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.06, ctx.currentTime + i * 0.08); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.08 + 0.35); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.36); }); } } catch {}
-            spawnPopupAt(e.clientX, e.clientY, 'surprise! ✦');
-            if (!chillMode) confetti({ particleCount: 85, spread: 95, origin: { y: 0.78 }, colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff'] });
+            surpriseStreak++;
+            unlockedStamps.add(item.id);
+            const stage = document.getElementById('surpriseStage');
+            stage.querySelector('.surprise-banner').textContent = item.title;
+            stage.querySelector('.surprise-quote').textContent = item.note;
+            renderSurpriseStamps();
+
+            if (!chillMode) {
+                for (let i = 0; i < 7; i++) {
+                    const sp = document.createElement('span');
+                    sp.className = 'sparkle-burst';
+                    sp.textContent = i % 2 ? '✦' : '✿';
+                    sp.style.right = (14 + (i * 19) % 120) + 'px';
+                    sp.style.top = (18 + (i * 11) % 45) + 'px';
+                    sp.style.setProperty('--dx', ((i - 3) * 18) + 'px');
+                    sp.style.setProperty('--dy', (-28 - (i % 3) * 14) + 'px');
+                    stage.appendChild(sp);
+                    setTimeout(() => sp.remove(), 900);
+                }
+                confetti({ particleCount: 95, spread: 100, origin: { y: 0.78 }, colors: ['#38bdf8', '#a855f7', '#f472b6', '#fbbf24', '#ffffff'] });
+            }
+            try {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) {
+                    const ctx = new Ctx();
+                    [587.33, 739.99, 880, 1174.66].forEach((f, i) => {
+                        const o = ctx.createOscillator(), g = ctx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.value = f;
+                        g.gain.setValueAtTime(0.055, ctx.currentTime + i * 0.065);
+                        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.065 + 0.34);
+                        o.connect(g).connect(ctx.destination);
+                        o.start(ctx.currentTime + i * 0.065);
+                        o.stop(ctx.currentTime + i * 0.065 + 0.35);
+                    });
+                }
+            } catch {}
+            spawnPopupAt(e.clientX, e.clientY, `${item.tag}`);
         }
+        renderSurpriseStamps();
 
         // Comments (reset to 0)
         const commentList = document.getElementById('commentList'), postBtn = document.getElementById('postBtn');
